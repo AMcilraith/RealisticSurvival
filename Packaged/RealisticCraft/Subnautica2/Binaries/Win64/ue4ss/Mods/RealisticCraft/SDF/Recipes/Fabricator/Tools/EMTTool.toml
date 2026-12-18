@@ -1,0 +1,15 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "EMTTool"
+category = "PersonalTool"
+ordering_index = 70
+crafting_time = 4.0
+[[recipe_modify.ingredients]]
+PlasteelIngot = 2
+AdvancedWiringKit = 1
+TarGraphene = 3
+HydraulicBulb = 1
+BasicBattery = 1
+Rubber = 1
+[[recipe_modify.outputs]]
+EMTTool = 1

@@ -115,3 +115,17 @@ id = "Tailing_Table"
 asset = "/Game/Data/ScanData/Basebuilding/Axum/DA_Tailing_Table_ScanData.DA_Tailing_Table_ScanData"
 scan_duration = 2.5
 num_required = 1
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "Axum_Barrel"
+asset = "/Game/Data/ScanData/Basebuilding/Axum/DA_Axum_Barrel_ScanData.DA_Axum_Barrel_ScanData"
+scan_duration = 2.5
+num_required = 1
+
+[[scan_modify]]
+id = "Axum_Crate"
+asset = "/Game/Data/ScanData/Basebuilding/Axum/DA_Axum_Crate_ScanData.DA_Axum_Crate_ScanData"
+scan_duration = 2.5
+num_required = 1

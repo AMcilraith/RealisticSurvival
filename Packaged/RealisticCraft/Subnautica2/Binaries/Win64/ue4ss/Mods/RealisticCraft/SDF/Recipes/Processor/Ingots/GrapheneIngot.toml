@@ -1,0 +1,10 @@
+# Cooked package: /Game/Blueprints/Items/Resources/DA_GrapheneIngot_Processor_Recipe
+# Not under /Game/Data/CraftingRecipes and not named DA_{id}Recipe, so register it by path.
+[[recipe_register]]
+id = "GrapheneIngot"
+path = "/Game/Blueprints/Items/Resources/DA_GrapheneIngot_Processor_Recipe.DA_GrapheneIngot_Processor_Recipe"
+
+[[recipe_modify]]
+id = "GrapheneIngot"
+category = "Processor_SpecialisedIngots"
+ordering_index = 43

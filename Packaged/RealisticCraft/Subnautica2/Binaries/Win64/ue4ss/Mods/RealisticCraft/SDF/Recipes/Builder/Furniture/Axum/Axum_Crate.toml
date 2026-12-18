@@ -1,0 +1,11 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "Axum_Crate"
+category = "BuilderFurniture_Axum_Category"
+ordering_index = 5
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Copper = 3
+Titanium = 1
+[[recipe_modify.outputs]]
+Axum_Crate = 1

@@ -1,11 +1,8 @@
 [[recipe_modify]]
 id = "ThermalPlant"
-name = "ThermalPlant"
-description = "ThermalPlantDescription"
 category = "BuilderPowerExternalCategory"
 ordering_index = 2
 DuplicatesBuilderActionData = true
-
 [[recipe_modify.ingredients]]
 Titanium = 6
 Lead = 4
@@ -13,6 +10,5 @@ Grease = 2
 Glass = 1
 ComputerChip = 1
 CopperWire = 1
-
 [[recipe_modify.outputs]]
 ThermalPlant = 1

@@ -1,0 +1,9 @@
+# Vanilla ItemType food/water/health values from RealisticCraft ItemOverrides.
+# Applied at runtime via SDF item_modify (no cooked pak).
+
+[[item_modify]]
+id = "CookedSpineytail_Variant01"
+path = "/Game/Data/ItemType/DA_CookedSpineytail_Variant01_ItemType.DA_CookedSpineytail_Variant01_ItemType"
+
+[[item_modify.tunable_data]]
+Food = 20.0

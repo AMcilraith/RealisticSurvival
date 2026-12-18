@@ -1,0 +1,34 @@
+[[item_type_register]]
+id = "Celestine"
+path = "/Game/Data/ItemType/Resource/DA_Celestine_ItemType.DA_Celestine_ItemType"
+
+[[item_type_register]]
+id = "Strontium"
+path = "/Game/Data/ItemType/DA_Strontium_ItemType.DA_Strontium_ItemType"
+
+# 5.7 keeps the ingot under /Game/Blueprints, where name-based lookup does not find it.
+[[item_type_register]]
+id = "GrapheneIngot"
+path = "/Game/Blueprints/Items/Resources/DA_GrapheneIngot_ItemType.DA_GrapheneIngot_ItemType"
+
+[[item_type_register]]
+id = "StrongAcid"
+path = "/Game/Data/ItemType/DA_StrongAcid_ItemType.DA_StrongAcid_ItemType"
+
+# Display names (Descriptions_P is not shipped; SetName at runtime).
+[[item_type_modify]]
+id = "Strontium"
+path = "/Game/Data/ItemType/DA_Strontium_ItemType.DA_Strontium_ItemType"
+name = "Strontium Ingot"
+# 5.7 ships the ingot icons but the cooked item types point at the default image.
+icon = "PATH /Game/Utility/Editor/IconBaker/IconTextures/IconBaker_Misc/T_StrontiumIngot_Icon.T_StrontiumIngot_Icon"
+
+[[item_type_modify]]
+id = "AxumAlloyIngot"
+path = "/Game/Data/ItemType/DA_AxumAlloyIngot_ItemType.DA_AxumAlloyIngot_ItemType"
+icon = "PATH /Game/Utility/Editor/IconBaker/IconTextures/IconBaker_Misc/T_MangalloyIngot_Icon.T_MangalloyIngot_Icon"
+
+[[item_type_modify]]
+id = "GermaniumIngot"
+path = "/Game/Data/ItemType/Resource/DA_GermaniumIngot_ItemType.DA_GermaniumIngot_ItemType"
+name = "Germanium Ingot"

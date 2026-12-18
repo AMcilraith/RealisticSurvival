@@ -1,0 +1,252 @@
+# Build SDF and ProximityVoice, validate and package every mod, then (on a v* tag) publish a GitHub release
+# and push each file to Nexus Mods as a new version of its existing file.
+#
+# Pins: every action is pinned to a commit SHA, runners to a fixed image, Rust/Ninja/Python to
+# exact versions, and RE-UE4SS / tomlplusplus / UTF-N to the submodule commits in this repo.
+#
+# Secrets (Settings -> Secrets and variables -> Actions):
+#   NEXUSMODS_API_KEY  - personal API key from https://www.nexusmods.com/settings/api-keys
+#                        (put it on the "nexus" environment to require approval before uploads)
+#   UE4SS_DEPS_TOKEN   - optional. A GitHub token for an account linked to Epic Games, needed to
+#                        clone RE-UE4SS's private UEPseudo submodule. Without it, CI ships the
+#                        pinned main.dll files under Packaged/ instead of compiling them.
+name: Build and release
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish after building (only from a v* tag ref)"
+        type: choice
+        options: [none, github, github+nexus]
+        default: none
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  RUST_VERSION: "1.99.1"
+  NINJA_VERSION: "1.13.0"
+
+jobs:
+  build-native:
+    name: Build SDF + ProximityVoice (UE4SS C++)
+    runs-on: windows-2022
+    env:
+      UE4SS_DEPS_TOKEN: ${{ secrets.UE4SS_DEPS_TOKEN }}
+    outputs:
+      built: ${{ steps.result.outputs.built }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.UE4SS_DEPS_TOKEN != ''
+        with:
+          submodules: false
+
+      - name: Fetch pinned submodules (UE4SS needs the Epic-linked token)
+        if: env.UE4SS_DEPS_TOKEN != ''
+        shell: bash
+        run: |
+          git config --global url."https://x-access-token:${UE4SS_DEPS_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git config --global --add url."https://x-access-token:${UE4SS_DEPS_TOKEN}@github.com/".insteadOf "https://github.com/"
+          git submodule update --init --recursive --depth 1 SDF/libs/UTF-N SDF/libs/tomlplusplus third_party/RE-UE4SS-v4
+
+      - name: Install pinned toolchain
+        if: env.UE4SS_DEPS_TOKEN != ''
+        shell: bash
+        run: |
+          rustup toolchain install "$RUST_VERSION" --profile minimal
+          rustup default "$RUST_VERSION"
+          python -m pip install "ninja==$NINJA_VERSION"
+
+      - uses: ilammy/msvc-dev-cmd@a102174a2b586eec2ea151a69e6fd14404a8ce7c # v1.13.0
+        if: env.UE4SS_DEPS_TOKEN != ''
+        with:
+          arch: x64
+
+      - name: Configure and build
+        if: env.UE4SS_DEPS_TOKEN != ''
+        shell: bash
+        run: |
+          cmake -S SDF -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 \
+            -DUE4SS_ROOT="$GITHUB_WORKSPACE/third_party/RE-UE4SS-v4" \
+            -DSDF_USE_PREBUILT_UE4SS=OFF
+          cmake --build build --target SDF
+          cmake -S ProximityVoice -B build-pv -G Ninja \
+            -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 \
+            -DUE4SS_ROOT="$GITHUB_WORKSPACE/third_party/RE-UE4SS-v4"
+          cmake --build build-pv --target ProximityVoice
+          mkdir -p out/sdf out/proximity_voice
+          cp build/bin/main.dll out/sdf/main.dll
+          cp build-pv/bin/main.dll out/proximity_voice/main.dll
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: env.UE4SS_DEPS_TOKEN != ''
+        with:
+          name: native-dlls
+          path: out/
+          if-no-files-found: error
+
+      - id: result
+        shell: bash
+        run: |
+          if [ -n "$UE4SS_DEPS_TOKEN" ]; then echo "built=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::UE4SS_DEPS_TOKEN not set; packaging the pinned SDF and ProximityVoice DLLs from Packaged/."
+          fi
+
+  package:
+    name: Validate and package
+    needs: build-native
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Validate TOML and release config
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, sys, tomllib
+          bad = 0
+          for p in pathlib.Path("Packaged").rglob("*.toml"):
+              if any(part.startswith((".bak-", "_parked")) for part in p.parts):
+                  continue
+              try:
+                  tomllib.loads(p.read_text(encoding="utf-8"))
+              except Exception as e:
+                  print(f"::error file={p}::{e}"); bad += 1
+          cfg = json.loads(pathlib.Path("release.json").read_text(encoding="utf-8"))
+          import re
+          for m in cfg["mods"]:
+              if not re.fullmatch(r"[A-Za-z0-9.-]{1,50}", m["version"]):
+                  print(f"::error::{m['key']}: Nexus rejects version {m['version']!r}"); bad += 1
+              if len(m["description"]) > 255:
+                  print(f"::error::{m['key']}: description over 255 chars"); bad += 1
+          sys.exit(1 if bad else 0)
+          EOF
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: needs.build-native.outputs.built == 'true'
+        with:
+          name: native-dlls
+          path: native
+
+      - name: Package zips
+        run: |
+          args=()
+          for key in sdf proximity_voice; do
+            if [ -f "native/$key/main.dll" ]; then args+=(--dll "$key=native/$key/main.dll"); fi
+          done
+          python3 Tools/package.py --out dist "${args[@]}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-zips
+          path: dist/
+          if-no-files-found: error
+
+  github-release:
+    name: GitHub release
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'push' || inputs.publish != 'none')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-zips
+          path: dist
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --title "Realistic Survival $TAG" --notes-file CHANGELOG.md
+          fi
+
+  nexus-matrix:
+    name: Nexus file list
+    needs: github-release
+    if: github.event_name == 'push' || inputs.publish == 'github+nexus'
+    runs-on: ubuntu-24.04
+    outputs:
+      mods: ${{ steps.m.outputs.mods }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - id: m
+        run: echo "mods=$(jq -c '[.mods[] | select(.nexus_file_version_id != "")]' release.json)" >> "$GITHUB_OUTPUT"
+
+  nexus:
+    name: Nexus upload (${{ matrix.mod.display_name }})
+    needs: nexus-matrix
+    runs-on: ubuntu-24.04
+    environment: nexus
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mod: ${{ fromJSON(needs.nexus-matrix.outputs.mods) }}
+    env:
+      NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+    steps:
+      - name: Require API key
+        run: |
+          if [ -z "$NEXUSMODS_API_KEY" ]; then
+            echo "::error::Add the NEXUSMODS_API_KEY secret (repo or 'nexus' environment) to upload to Nexus."; exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-zips
+          path: dist
+
+      # release.json stores the public file id from the mod page; the v3 API wants the mod file id.
+      - name: Resolve Nexus file id
+        id: file
+        env:
+          GAME: subnautica2
+          FILE_VERSION: ${{ matrix.mod.nexus_file_version_id }}
+        run: |
+          id=$(curl -fsS -H "apikey: $NEXUSMODS_API_KEY" \
+            "https://api.nexusmods.com/v3/games/$GAME/mod-file-versions/$FILE_VERSION" | jq -er '.data.file.id')
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Changelog for the primary file
+        id: notes
+        if: matrix.mod.nexus_primary
+        run: |
+          {
+            echo "text<<__CHANGELOG__"
+            cat CHANGELOG.md
+            echo "__CHANGELOG__"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ steps.file.outputs.id }}
+          filename: dist/${{ matrix.mod.zip }}
+          version: ${{ matrix.mod.version }}
+          display_name: ${{ matrix.mod.display_name }}
+          description: ${{ matrix.mod.description }}
+          category: ${{ matrix.mod.nexus_category }}
+          archive_existing_version: true
+          primary_mod_manager_download: ${{ matrix.mod.nexus_primary }}
+          update_mod_version: ${{ matrix.mod.nexus_primary }}
+          mod_id: ${{ matrix.mod.nexus_primary && '39505109188824' || '' }}
+          changelog: ${{ steps.notes.outputs.text }}

@@ -6,6 +6,8 @@ category = "ResourcesBasicMaterials"
 DefaultRecipeState = "Unlocked"
 icon = "ITEM StrongAcid"
 ordering_index = 2
+# Without an explicit time the recipe used the ~2 s default.
+crafting_time = 60.0
 
 [[recipe.ingredients]]
 Pent01a = 2

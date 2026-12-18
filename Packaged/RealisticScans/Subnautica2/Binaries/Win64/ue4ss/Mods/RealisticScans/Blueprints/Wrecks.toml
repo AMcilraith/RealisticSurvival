@@ -115,3 +115,11 @@ id = "WorkshopCompartment"
 asset = "/Game/Data/ScanData/Wreck/DA_WorkshopCompartment_ScanData.DA_WorkshopCompartment_ScanData"
 scan_duration = 4.0
 num_required = 1
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "Tadpole_Seafrog_Fragment"
+asset = "/Game/Data/ScanData/Wreck/DA_Tadpole_Seafrog_Fragment_ScanData.DA_Tadpole_Seafrog_Fragment_ScanData"
+scan_duration = 6.0
+num_required = 1

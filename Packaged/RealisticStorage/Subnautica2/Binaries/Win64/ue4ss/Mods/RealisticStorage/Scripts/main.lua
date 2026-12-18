@@ -2,6 +2,13 @@ local PlayerInventory = require("PlayerInventory")
 local Hotbar = require("Hotbar")
 local PassiveBiomods = require("PassiveBiomods")
 local Storage = require("Storage")
+local StorageUI = require("StorageUI")
+local config = require("config")
+
+-- Expose RealisticStorage global API for interop
+_G.RealisticStorage = _G.RealisticStorage or {}
+_G.RealisticStorage.GetPlayerBaseSlots = PlayerInventory.GetBaseSlots
+_G.RealisticStorage.GetContainerTarget = Storage.GetContainerTarget
 
 local activeLockers = {}
 local activeStations = {}
@@ -17,64 +24,8 @@ setmetatable(activePlayers, {
     __mode = "k"
 })
 
-local STORAGE_MAPPING = {{
-    paths = {"/Game/Blueprints/BaseBuilding/BP_Locker_Floor.BP_Locker_Floor_C",
-             "/Game/Blueprints/Basebuilding/BP_Locker_Floor.BP_Locker_Floor_C"},
-    rows = 9,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/BaseBuilding/BP_Locker_Wall.BP_Locker_Wall_C",
-             "/Game/Blueprints/Basebuilding/BP_Locker_Wall.BP_Locker_Wall_C"},
-    rows = 7,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/BaseBuilding/BP_Storage_Cache.BP_Storage_Cache_C",
-             "/Game/Blueprints/Basebuilding/BP_Storage_Cache.BP_Storage_Cache_C",
-             "/Game/Blueprints/BaseBuilding/BP_StorageCache.BP_StorageCache_C",
-             "/Game/Blueprints/Basebuilding/BP_StorageCache.BP_StorageCache_C"},
-    rows = 8,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/BaseBuilding/Tailing/BP_Tailing_Chest.BP_Tailing_Chest_C",
-             "/Game/Blueprints/Basebuilding/Tailing/BP_Tailing_Chest.BP_Tailing_Chest_C",
-             "/Game/Blueprints/BaseBuilding/BP_Tailing_Chest.BP_Tailing_Chest_C",
-             "/Game/Blueprints/Basebuilding/BP_Tailing_Chest.BP_Tailing_Chest_C"},
-    rows = 6,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/Items/Deployables/BP_FloatingLocker_Carryable.BP_FloatingLocker_Carryable_C",
-             "/Game/Blueprints/Items/Deployables/BP_FloatingLockerCarryable.BP_FloatingLockerCarryable_C"},
-    rows = 5,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/Items/Deployables/BP_HeavyFloatingLocker_Carryable.BP_HeavyFloatingLocker_Carryable_C",
-             "/Game/Blueprints/Items/Deployables/BP_HeavyFloatingLockerCarryable.BP_HeavyFloatingLockerCarryable_C",
-             "/Game/Blueprints/Items/Deployables/BP_HeavyPortableLocker.BP_HeavyPortableLocker_C"},
-    rows = 6,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/Items/Deployables/BP_SuperHeavyFloatingLocker_Carryable.BP_SuperHeavyFloatingLocker_Carryable_C",
-             "/Game/Blueprints/Items/Deployables/BP_SuperHeavyFloatingLockerCarryable.BP_SuperHeavyFloatingLockerCarryable_C",
-             "/Game/Blueprints/Items/Deployables/BP_SuperheavyPortableLocker.BP_SuperheavyPortableLocker_C"},
-    rows = 7,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/Vehicle/Tadpole/BP_Haul_TadpoleChassis.BP_Haul_TadpoleChassis_C"},
-    rows = 10,
-    cols = 5
-}, {
-    paths = {"/Game/Blueprints/BaseBuilding/BP_Bioreactor.BP_Bioreactor_C",
-             "/Game/Blueprints/Basebuilding/BP_Bioreactor.BP_Bioreactor_C"},
-    rows = 2,
-    cols = 5
-}}
-
-local STATION_MAPPING = {{
-    paths = {"/Game/Blueprints/Fabricator/BP_ProcessorStation.BP_ProcessorStation_C",
-             "/Game/Blueprints/Crafting/BP_ProcessorStation.BP_ProcessorStation_C"},
-    rows = 4,
-    cols = 5
-}}
+local STORAGE_MAPPING = Storage.STORAGE_MAPPING
+local STATION_MAPPING = Storage.STATION_MAPPING
 
 NotifyOnNewObject("/Game/Blueprints/Core/BP_SN2PlayerCharacter.BP_SN2PlayerCharacter_C", function(player)
     if not player or not player:IsValid() then
@@ -123,7 +74,11 @@ for _, entry in ipairs(STATION_MAPPING) do
     end
 end
 
-LoopAsync(1000, function()
+-- LoopAsync fires on a UE4SS worker thread; touching player inventories there races
+-- map-load GC (crash in push_softobjectproperty). Run the tick on the game thread.
+local tickPending = false
+local function storageTick()
+    tickPending = false
     for player, _ in pairs(activePlayers) do
         local ok, valid = pcall(function() return player:IsValid() end)
         if ok and valid then
@@ -163,5 +118,40 @@ LoopAsync(1000, function()
             end
         end
     end
+end
+
+LoopAsync(1000, function()
+    if not tickPending then
+        tickPending = true
+        ExecuteInGameThread(storageTick)
+    end
     return false
 end)
+
+-- Container panel scrollbar: polled faster than the storage tick so a freshly opened locker
+-- gets its full grid within ~0.4 s. Widget work must stay on the game thread.
+local uiPending = false
+local uiErrorsSeen = {}
+LoopAsync(400, function()
+    if not uiPending then
+        uiPending = true
+        ExecuteInGameThread(function()
+            uiPending = false
+            local ok, err = pcall(StorageUI.Tick)
+            -- Log each distinct error once; this runs every 0.4 s.
+            if not ok and not uiErrorsSeen[tostring(err)] then
+                uiErrorsSeen[tostring(err)] = true
+                print("[RealisticStorage:UI] tick error: " .. tostring(err) .. "\n")
+            end
+        end)
+    end
+    return false
+end)
+
+if type(RegisterKeyBind) == "function" then
+    pcall(function()
+        RegisterKeyBind(Key.F10, function()
+            if config.ui and config.ui.Debug then ExecuteInGameThread(StorageUI.Dump) end
+        end)
+    end)
+end

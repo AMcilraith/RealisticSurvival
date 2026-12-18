@@ -325,3 +325,203 @@ id = "YellowTubeSponge"
 asset = "/Game/Data/ScanData/Flora/DA_YellowTubeSponge_ScanData.DA_YellowTubeSponge_ScanData"
 scan_duration = 2.0
 num_required = 1
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "AmberEyedKelp"
+asset = "/Game/Data/ScanData/Flora/DA_AmberEyedKelp_ScanData.DA_AmberEyedKelp_ScanData"
+scan_duration = 2.5
+num_required = 3
+
+[[scan_modify]]
+id = "CopperbladeKelp"
+asset = "/Game/Data/ScanData/Flora/DA_CopperbladeKelp_ScanData.DA_CopperbladeKelp_ScanData"
+scan_duration = 2.5
+num_required = 3
+
+[[scan_modify]]
+id = "StaghornCoral"
+asset = "/Game/Data/ScanData/Flora/DA_StaghornCoral_ScanData.DA_StaghornCoral_ScanData"
+scan_duration = 2.5
+num_required = 3
+
+[[scan_modify]]
+id = "JarSponge"
+asset = "/Game/Data/ScanData/Flora/DA_JarSponge_ScanData.DA_JarSponge_ScanData"
+scan_duration = 2.0
+num_required = 1
+
+[[scan_modify]]
+id = "BlisterOolapu"
+asset = "/Game/Data/ScanData/Flora/DA_BlisterOolapu_ScanData.DA_BlisterOolapu_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "BundleRaion"
+asset = "/Game/Data/ScanData/Flora/DA_BundleRaion_ScanData.DA_BundleRaion_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "CoralCactus"
+asset = "/Game/Data/ScanData/Flora/DA_CoralCactus_ScanData.DA_CoralCactus_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "CoralOblast"
+asset = "/Game/Data/ScanData/Flora/DA_CoralOblast_ScanData.DA_CoralOblast_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "CoralShavings"
+asset = "/Game/Data/ScanData/Flora/DA_CoralShavings_ScanData.DA_CoralShavings_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "FlatTop"
+asset = "/Game/Data/ScanData/Flora/DA_FlatTop_ScanData.DA_FlatTop_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "Frondy"
+asset = "/Game/Data/ScanData/Flora/DA_Frondy_ScanData.DA_Frondy_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "Ginseng"
+asset = "/Game/Data/ScanData/Flora/DA_Ginseng_ScanData.DA_Ginseng_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "InstablePlant"
+asset = "/Game/Data/ScanData/Flora/DA_InstablePlant_ScanData.DA_InstablePlant_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PebbledSporalTower"
+asset = "/Game/Data/ScanData/Flora/DA_PebbledSporalTower_ScanData.DA_PebbledSporalTower_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PedigreeSlugstar"
+asset = "/Game/Data/ScanData/Flora/DA_PedigreeSlugstar_ScanData.DA_PedigreeSlugstar_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PendentCandle"
+asset = "/Game/Data/ScanData/Flora/DA_PendentCandle_ScanData.DA_PendentCandle_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PlantVase"
+asset = "/Game/Data/ScanData/Flora/DA_PlantVase_ScanData.DA_PlantVase_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PomePlant"
+asset = "/Game/Data/ScanData/Flora/DA_PomePlant_ScanData.DA_PomePlant_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PopoverSporal"
+asset = "/Game/Data/ScanData/Flora/DA_PopoverSporal_ScanData.DA_PopoverSporal_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PufferPipes"
+asset = "/Game/Data/ScanData/Flora/DA_PufferPipes_ScanData.DA_PufferPipes_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "PumpkinPod"
+asset = "/Game/Data/ScanData/Flora/DA_PumpkinPod_ScanData.DA_PumpkinPod_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "RibcagePlant"
+asset = "/Game/Data/ScanData/Flora/DA_RibcagePlant_ScanData.DA_RibcagePlant_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "SameStack"
+asset = "/Game/Data/ScanData/Flora/DA_SameStack_ScanData.DA_SameStack_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "ShellCactus"
+asset = "/Game/Data/ScanData/Flora/DA_ShellCactus_ScanData.DA_ShellCactus_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "SpikeyArtichoke"
+asset = "/Game/Data/ScanData/Flora/DA_SpikeyArtichoke_ScanData.DA_SpikeyArtichoke_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "TrustGrowth"
+asset = "/Game/Data/ScanData/Flora/DA_TrustGrowth_ScanData.DA_TrustGrowth_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "TufaAlgae"
+asset = "/Game/Data/ScanData/Flora/DA_TufaAlgae_ScanData.DA_TufaAlgae_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "TummyBulb"
+asset = "/Game/Data/ScanData/Flora/DA_TummyBulb_ScanData.DA_TummyBulb_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "Unopus"
+asset = "/Game/Data/ScanData/Flora/DA_Unopus_ScanData.DA_Unopus_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "WallLantern"
+asset = "/Game/Data/ScanData/Flora/DA_WallLantern_ScanData.DA_WallLantern_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "WaterfallSlime"
+asset = "/Game/Data/ScanData/Flora/DA_WaterfallSlime_ScanData.DA_WaterfallSlime_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "WitchHand"
+asset = "/Game/Data/ScanData/Flora/DA_WitchHand_ScanData.DA_WitchHand_ScanData"
+scan_duration = 2.0
+num_required = 2
+
+[[scan_modify]]
+id = "ZapGrass"
+asset = "/Game/Data/ScanData/Flora/DA_ZapGrass_ScanData.DA_ZapGrass_ScanData"
+scan_duration = 2.0
+num_required = 2

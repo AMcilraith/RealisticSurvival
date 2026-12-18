@@ -1,0 +1,6 @@
+[[item_type_modify]]
+id = "FirstAidKit_Enhanced"
+path = "/Game/Data/ItemType/DA_FirstAidKit_Enhanced_ItemType.DA_FirstAidKit_Enhanced_ItemType"
+
+[[item_type_modify.tunable_data]]
+Health = 80.0

@@ -1,0 +1,6 @@
+[[item_type_modify]]
+id = "CoralCookie"
+path = "/Game/Data/ItemType/DA_CoralCookie_ItemType.DA_CoralCookie_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 40.0

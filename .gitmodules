@@ -1,0 +1,9 @@
+[submodule "SDF/libs/UTF-N"]
+	path = SDF/libs/UTF-N
+	url = https://github.com/Fischsalat/UTF-N.git
+[submodule "SDF/libs/tomlplusplus"]
+	path = SDF/libs/tomlplusplus
+	url = https://github.com/marzer/tomlplusplus.git
+[submodule "third_party/RE-UE4SS-v4"]
+	path = third_party/RE-UE4SS-v4
+	url = https://github.com/UE4SS-RE/RE-UE4SS.git

@@ -1,9 +1,10 @@
 {
   "$type": "UAssetAPI.UAsset, UAssetAPI",
-  "Info": "Serialized with UAssetAPI 1.1.0 (8b8687a)",
+  "Info": "Serialized with UAssetAPI 1.1.0 (7353081)",
   "NameMap": [
     "Comment",
     "Locked",
+    "ReleaseVersion",
     "ST_Recipes",
     "/Game/StringTables/ST_Recipes",
     "/Script/CoreUObject",
@@ -174,20 +175,20 @@
             "Silver processed from aurostibite gold ore."
           ],
           [
-            "GermaniumFromLead",
-            "Germanium\r\n(from Lead, Atacamite)"
-          ],
-          [
             "GermaniumFromLeadDescription",
             "Lead and Atacamite processed into a semiconducting Germanium substitute. A heavier, corrosion-resistant alternative for advanced fabrication."
           ],
           [
-            "CopperFromSilver",
-            "Copper \r\n(from Silver)"
+            "GermaniumFromLead",
+            "Germanium Ingot\r\n(from Lead, Atacamite)"
           ],
           [
             "CopperFromSilverDescription",
             "Copper processed from argentite silver ore."
+          ],
+          [
+            "CopperFromSilver",
+            "Copper \r\n(from Silver)"
           ],
           [
             "GreaseFromHalfmoon",
@@ -199,7 +200,7 @@
           ],
           [
             "GermaniumfromSilver",
-            "Germanium\r\n(from Silver, Celestine)"
+            "Germanium Ingot\r\n(from Silver, Celestine)"
           ],
           [
             "GermaniumfromSilverDescription",
@@ -226,48 +227,16 @@
             "Mild Acid \r\n(from Pents)"
           ],
           [
-            "PentToMildAcidDescription",
-            "Weak acid extracted from Pent biological matter in the Processor. Comparable yield to Acid Sac method. Useful alternate source during early surface operations."
-          ],
-          [
             "SulfurGoldToStrongAcid",
             "Strong Acid \r\n(from Gold, Sulfur, Lead)"
-          ],
-          [
-            "SulfurGoldToStrongAcidDescription",
-            "Gold, Sulfur and Lead reduction creating Strong Acids capable for use in etching electronic components and other useful industrial tasks."
-          ],
-          [
-            "NecroleiToStrongAcid",
-            "Strong Acid \r\n(from Necrolei Cyst, Lead)"
-          ],
-          [
-            "NecroleiToStrongAcidDescription",
-            "Necrolei Cyst and Lead reduction creating Strong Acids capable for use in etching electronic components and other useful industrial tasks."
           ],
           [
             "WaterFromPlantMatter",
             "Water and Salt\r\n(from Fibrous Pulp)"
           ],
           [
-            "WaterFromPlantMatterDescription",
-            "Fibrous plant-like matter compressed and heated to extract cellular moisture. This process also yields 2 units of Salt. Less efficient than Water Slug processing, but uses widely available plant-like biomass."
-          ],
-          [
-            "WaterProcessorDescription",
-            "Fibrous plant-like matter compressed and heated to extract cellular moisture. This process also yields 2 units of Salt. Less efficient than Water Slug processing, but uses widely available plant-like biomass."
-          ],
-          [
             "MildAcidFromAcidAnemonesProcessor",
             "Mild Acid \r\n(from Acidic Raion)"
-          ],
-          [
-            "MildAcidFromAcidAnemonesProcessorDescription",
-            "Acidic Raion Sac extract batch-processed under Processor pressure using Copper as a catalyst. Higher per-unit purity than Fabricator method. Preferred for downstream chemistry and electrochemical work."
-          ],
-          [
-            "MildAcidProcessorConversionDescription",
-            "Acidic Raion Sac extract batch-processed under Processor pressure using Copper as a catalyst. Higher per-unit purity than Fabricator method. Preferred for downstream chemistry and electrochemical work."
           ],
           [
             "BiofuelBlockFromPents",
@@ -300,6 +269,38 @@
           [
             "GlassFromSaltDescription",
             "Lead and Salt, pressure-fused into Glass through silication. Hard, clear, and structurally tough. Alternative to Quartz Glass when Lead and Salt are more readily available."
+          ],
+          [
+            "PentToMildAcidDescription",
+            "Weak acid extracted from Pent biological matter in the Processor. Comparable yield to Acid Sac method. Useful alternate source during early surface operations."
+          ],
+          [
+            "SulfurGoldToStrongAcidDescription",
+            "Gold, Sulfur and Lead reduction creating Strong Acids capable for use in etching electronic components and other useful industrial tasks."
+          ],
+          [
+            "NecroleiToStrongAcid",
+            "Strong Acid \r\n(from Necrolei Cyst, Lead)"
+          ],
+          [
+            "NecroleiToStrongAcidDescription",
+            "Necrolei Cyst and Lead reduction creating Strong Acids capable for use in etching electronic components and other useful industrial tasks."
+          ],
+          [
+            "WaterFromPlantMatterDescription",
+            "Fibrous plant-like matter compressed and heated to extract cellular moisture. This process also yields 2 units of Salt. Less efficient than Water Slug processing, but uses widely available plant-like biomass."
+          ],
+          [
+            "WaterProcessorDescription",
+            "Fibrous plant-like matter compressed and heated to extract cellular moisture. This process also yields 2 units of Salt. Less efficient than Water Slug processing, but uses widely available plant-like biomass."
+          ],
+          [
+            "MildAcidFromAcidAnemonesProcessorDescription",
+            "Acidic Raion Sac extract batch-processed under Processor pressure using Copper as a catalyst. Higher per-unit purity than Fabricator method. Preferred for downstream chemistry and electrochemical work."
+          ],
+          [
+            "MildAcidProcessorConversionDescription",
+            "Acidic Raion Sac extract batch-processed under Processor pressure using Copper as a catalyst. Higher per-unit purity than Fabricator method. Preferred for downstream chemistry and electrochemical work."
           ]
         ]
       },
@@ -314,8 +315,8 @@
       "SuperIndex": 0,
       "TemplateIndex": -3,
       "ObjectFlags": "RF_Public, RF_Standalone, RF_Transactional",
-      "SerialSize": 3824,
-      "SerialOffset": 696,
+      "SerialSize": 4725,
+      "SerialOffset": 719,
       "ScriptSerializationStartOffset": 0,
       "ScriptSerializationEndOffset": 0,
       "bForcedExport": false,
@@ -329,9 +330,12 @@
       "GeneratePublicHash": false,
       "SerializationBeforeSerializationDependencies": [],
       "CreateBeforeSerializationDependencies": [],
-      "SerializationBeforeCreateDependencies": [-1, -3],
+      "SerializationBeforeCreateDependencies": [
+        -1,
+        -3
+      ],
       "CreateBeforeCreateDependencies": [],
-      "Extras": "HwAAAAoAAABQaW5SZWNpcGUAAQAAAAEAAAAAAAAABQAAAFRydWUADAAAAFVucGluUmVjaXBlAAEAAAABAAAAAAAAAAUAAABUcnVlAAwAAABDcmFmdFJlY2lwZQABAAAAAQAAAAAAAAAFAAAAVHJ1ZQAJAAAAVW5waW5BbGwAAQAAAAEAAAAAAAAABQAAAFRydWUAHQAAAFVXRVN1cnZpdmFsQXR0cmlidXRlU2V0LkZvb2QAAQAAAAEAAAAAAAAABQAAAFRydWUAHgAAAFVXRVN1cnZpdmFsQXR0cmlidXRlU2V0LldhdGVyAAEAAAABAAAAAAAAAAUAAABUcnVlAB8AAABVV0VTdXJ2aXZhbEF0dHJpYnV0ZVNldC5IZWFsdGgAAQAAAAEAAAAAAAAABQAAAFRydWUAHQAAAFVXRUhlYWx0aEF0dHJpYnV0ZVNldC5IZWFsdGgAAQAAAAEAAAAAAAAABQAAAFRydWUAFAAAAFRpdGFuaXVtRnJvbVNhbHZhZ2UAAQAAAAEAAAAAAAAABQAAAFRydWUAHwAAAFRpdGFuaXVtRnJvbVNhbHZhZ2VEZXNjcmlwdGlvbgABAAAAAQAAAAAAAAAFAAAAVHJ1ZQAPAAAAU2lsdmVyRnJvbUdvbGQAAQAAAAEAAAAAAAAABQAAAFRydWUAGgAAAFNpbHZlckZyb21Hb2xkRGVzY3JpcHRpb24AAQAAAAEAAAAAAAAABQAAAFRydWUAHQAAAEdlcm1hbml1bUZyb21MZWFkRGVzY3JpcHRpb24AAQAAAAEAAAAAAAAABQAAAFRydWUAEgAAAEdlcm1hbml1bUZyb21MZWFkAAEAAAABAAAAAAAAAAUAAABUcnVlABwAAABDb3BwZXJGcm9tU2lsdmVyRGVzY3JpcHRpb24AAQAAAAEAAAAAAAAABQAAAFRydWUAEQAAAENvcHBlckZyb21TaWx2ZXIAAQAAAAEAAAAAAAAABQAAAFRydWUAEwAAAEdyZWFzZUZyb21IYWxmbW9vbgABAAAAAQAAAAAAAAAFAAAAVHJ1ZQAeAAAAR3JlYXNlRnJvbUhhbGZtb29uRGVzY3JpcHRpb24AAQAAAAEAAAAAAAAABQAAAFRydWUAFAAAAEdlcm1hbml1bWZyb21TaWx2ZXIAAQAAAAEAAAAAAAAABQAAAFRydWUAHwAAAEdlcm1hbml1bWZyb21TaWx2ZXJEZXNjcmlwdGlvbgABAAAAAQAAAAAAAAAFAAAAVHJ1ZQATAAAAQ29wcGVyZnJvbVRpdGFuaXVtAAEAAAABAAAAAAAAAAUAAABUcnVlAB4AAABDb3BwZXJmcm9tVGl0YW5pdW1EZXNjcmlwdGlvbgABAAAAAQAAAAAAAAAFAAAAVHJ1ZQAjAAAATG9ja2VyVW5sb2NrZWROb3RpZmljYXRpb25PdmVycmlkZQABAAAAAQAAAAAAAAAFAAAAVHJ1ZQAvAAAAUG9saXRpY2FsQ29uc2Npb3VzbmVzc1JlY2lwZVVubG9ja05vdGlmaWNhdGlvbgABAAAAAQAAAAAAAAAFAAAAVHJ1ZQAPAAAAUGVudFRvTWlsZEFjaWQAAQAAAAEAAAAAAAAABQAAAFRydWUAFwAAAFN1bGZ1ckdvbGRUb1N0cm9uZ0FjaWQAAQAAAAEAAAAAAAAABQAAAFRydWUAFQAAAFdhdGVyRnJvbVBsYW50TWF0dGVyAAEAAAABAAAAAAAAAAUAAABUcnVlACIAAABNaWxkQWNpZEZyb21BY2lkQW5lbW9uZXNQcm9jZXNzb3IAAQAAAAEAAAAAAAAABQAAAFRydWUAIQAAAEJpb2Z1ZWxCbG9ja0Zyb21QZW50c0Rlc2NyaXB0aW9uAAEAAAAAAAAAAAAAAAAAAAAWAAAAQmlvZnVlbEJsb2NrRnJvbVBlbnRzAAEAAAAAAAAAAAAAAAAAAAAcAAAAQmlvZnVlbEJsb2NrRnJvbUZpYnJvdXNQdWxwAAEAAAAAAAAAAAAAAAAAAAA="
+      "Extras": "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"
     }
   ],
   "SearchableNames": null,
@@ -375,7 +379,9 @@
       "bImportOptional": false
     }
   ],
-  "DependsMap": [[]],
+  "DependsMap": [
+    []
+  ],
   "SoftPackageReferenceList": null,
   "AssetRegistryDependencyDataOffset": -1,
   "AssetRegistryRecords": [],
@@ -391,7 +397,7 @@
     {
       "$type": "UAssetAPI.FGenerationInfo, UAssetAPI",
       "ExportCount": 1,
-      "NameCount": 10
+      "NameCount": 11
     }
   ],
   "PackageGuid": "{00000000-0000-0000-0000-000000000000}",
@@ -417,7 +423,7 @@
   "FolderName": "/Game/StringTables/ST_Recipes",
   "LocalizationId": null,
   "SoftObjectPathsCount": 0,
-  "SoftObjectPathsOffset": 488,
+  "SoftObjectPathsOffset": 511,
   "SearchableNamesOffset": 0,
   "ThumbnailTableOffset": 0,
   "ImportTypeHierarchiesCount": 0,
@@ -425,7 +431,7 @@
   "SavedHash": "AAAAAAAAAAAAAAAAAAAAAAAAAAA=",
   "CompressionFlags": 0,
   "AdditionalPackagesToCook": [],
-  "NamesReferencedFromExportDataCount": 4,
+  "NamesReferencedFromExportDataCount": 5,
   "PayloadTocOffset": -1,
   "DataResourceOffset": -1,
   "doWeHaveAssetRegistryData": true,

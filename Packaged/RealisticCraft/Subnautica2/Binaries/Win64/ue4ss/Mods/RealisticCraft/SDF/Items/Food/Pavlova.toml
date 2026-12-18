@@ -1,0 +1,11 @@
+# Vanilla ItemType food/water/health values from RealisticCraft ItemOverrides.
+# Applied at runtime via SDF item_modify (no cooked pak).
+
+[[item_modify]]
+id = "Pavlova"
+path = "/Game/Data/ItemType/DA_Pavlova_ItemType.DA_Pavlova_ItemType"
+
+[[item_modify.tunable_data]]
+Food = 80.0
+Health = 40.0
+Water = 60.0

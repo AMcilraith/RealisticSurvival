@@ -1,15 +1,27 @@
 local config = {
     inventory = {
-        StartingSlots = 15,
+        -- RealisticStorage: 20 base slots at game start, +5 per endurance biobed upgrade (up to 35 max).
+        StartingSlots = 20,
         MaxSlots = 35,
         Increment = 5,
-        MaxUpgrades = 3
+        -- Three endurance biobeds grant 3 upgrades (20 -> 25 -> 30 -> 35).
+        MaxUpgrades = 3,
+        -- Vanilla Subnautica 2 starting slots and per-terminal increment
+        VanillaBaseSlots = 20,
+        VanillaIncrement = 3
     },
     hotbar = {
         StartingSlots = 6,
         MaxSlots = 8,
         Increment = 1,
         MaxUpgrades = 2
+    },
+    ui = {
+        -- Grow container panels to their real row count and add a scrollbar when they exceed
+        -- the vanilla panel height (otherwise overflow slots are clipped and unreachable).
+        ScrollBar = true,
+        -- Log panel sizes; F10 dumps every inventory panel's layout to UE4SS.log.
+        Debug = false
     },
     biomods = {
         -- Inventory starting amount, max, etc.

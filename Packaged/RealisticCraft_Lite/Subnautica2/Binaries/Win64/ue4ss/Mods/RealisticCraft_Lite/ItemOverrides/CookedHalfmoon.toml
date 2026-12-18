@@ -1,0 +1,6 @@
+[[item_type_modify]]
+id = "CookedHalfmoon"
+path = "/Game/Data/ItemType/DA_CookedHalfmoon_ItemType.DA_CookedHalfmoon_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 20.0

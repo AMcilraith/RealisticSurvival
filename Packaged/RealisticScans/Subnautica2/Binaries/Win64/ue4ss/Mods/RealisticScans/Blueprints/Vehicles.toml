@@ -19,3 +19,17 @@ id = "Tadpole_ScoutRay"
 asset = "/Game/Data/ScanData/Vehicles/DA_Tadpole_ScoutRay_ScanData.DA_Tadpole_ScoutRay_ScanData"
 scan_duration = 5.0
 num_required = 2
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "Tadpole_Seafrog"
+asset = "/Game/Data/ScanData/Vehicles/DA_Tadpole_Seafrog_ScanData.DA_Tadpole_Seafrog_ScanData"
+scan_duration = 5.0
+num_required = 2
+
+[[scan_modify]]
+id = "TridentCore"
+asset = "/Game/Data/ScanData/Vehicles/DA_TridentCore_ScanData.DA_TridentCore_ScanData"
+scan_duration = 5.0
+num_required = 2

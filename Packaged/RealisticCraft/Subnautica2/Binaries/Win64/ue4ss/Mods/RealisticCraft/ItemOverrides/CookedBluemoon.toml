@@ -1,0 +1,7 @@
+[[item_type_modify]]
+id = "CookedBluemoon"
+path = "/Game/Data/ItemType/DA_CookedBluemoon_ItemType.DA_CookedBluemoon_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 20.0
+Water = 20.0

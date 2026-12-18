@@ -10,7 +10,7 @@ ordering_index = 1
 [[category]]
 id = "Processor_ValuableIngots"
 name = "Valuable Ingots"
-description = "Refine germanium substitutes and advanced alloys—plasteel and semiconducting feedstock—for high-tier electronics and fabrication."
+description = "Refine strontium from celestine and germanium via the atacamite processing route for high-tier electronics and fabrication."
 crafted_by = "Processor"
 ordering_index = 2
 

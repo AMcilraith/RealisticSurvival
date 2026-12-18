@@ -1,0 +1,14 @@
+
+[[scan_data]]
+id = "CustomScan"
+scan_duration = 2.5
+num_required = 1
+is_fragment = false
+# Link to a databank entry id (created via [[databank_entry]]) and/or a story goal.
+encyclopedia = "CustomDatabankEntry"
+unlock_story_goal = "CustomStoryGoal"
+
+# Recipes can unlock from this scan with:
+# [[recipe.unlocking_rule]]
+# set_id = "ScanDataSet"
+# scan_data = [ "CustomScan" ]

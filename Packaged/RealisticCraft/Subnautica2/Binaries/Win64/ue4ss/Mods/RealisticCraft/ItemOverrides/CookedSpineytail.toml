@@ -1,0 +1,6 @@
+[[item_type_modify]]
+id = "CookedSpineytail"
+path = "/Game/Data/ItemType/DA_CookedSpineytail_ItemType.DA_CookedSpineytail_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 20.0

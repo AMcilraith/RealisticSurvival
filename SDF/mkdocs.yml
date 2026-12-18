@@ -1,0 +1,48 @@
+# MkDocs site for the SDF reference. Built by docs/build_site.py (do not run `mkdocs` directly:
+# the page sources in build/docs-src are generated from docs/SDF-TOML-Reference.md).
+site_name: SDF Reference
+site_description: Subnautica Data Framework (SDF) TOML and Lua reference, derived from the source code
+site_url: https://addi-bot.ca/SDF/
+docs_dir: build/docs-src
+site_dir: build/docs-site
+use_directory_urls: true
+
+theme:
+  name: material
+  palette:
+    - scheme: slate
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Light mode
+    - scheme: default
+      primary: teal
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Dark mode
+  features:
+    - navigation.instant
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.details
+
+plugins:
+  - search

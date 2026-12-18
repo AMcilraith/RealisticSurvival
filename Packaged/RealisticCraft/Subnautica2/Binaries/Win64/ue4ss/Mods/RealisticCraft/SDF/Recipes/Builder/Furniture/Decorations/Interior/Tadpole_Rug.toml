@@ -1,0 +1,9 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "Tadpole_Rug"
+category = "BuilderFurnitureCategory"
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Fiber = 2
+[[recipe_modify.outputs]]
+Tadpole_Rug = 1

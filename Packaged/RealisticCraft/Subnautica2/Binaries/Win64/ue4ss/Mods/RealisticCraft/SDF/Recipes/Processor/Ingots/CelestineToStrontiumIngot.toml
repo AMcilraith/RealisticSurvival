@@ -1,0 +1,17 @@
+# Cooked package: /Game/Data/CraftingRecipes/Processor/Ingots/DA_CelestineToStrontiumIngotRecipe
+# searchRecipe resolves DA_{id}Recipe → DA_CelestineToStrontiumIngotRecipe
+[[recipe_register]]
+id = "CelestineToStrontiumIngot"
+path = "/Game/Data/CraftingRecipes/Processor/Ingots/DA_CelestineToStrontiumIngotRecipe.DA_CelestineToStrontiumIngotRecipe"
+
+[[recipe_modify]]
+id = "CelestineToStrontiumIngot"
+category = "Processor_SpecialisedIngots"
+ordering_index = 42
+crafting_time = 30.0
+icon = "PATH /Game/Utility/Editor/IconBaker/IconTextures/IconBaker_Misc/T_StrontiumIngot_Icon.T_StrontiumIngot_Icon"
+[[recipe_modify.ingredients]]
+Celestine = 4
+StrongAcid = 1
+[[recipe_modify.outputs]]
+Strontium = 1

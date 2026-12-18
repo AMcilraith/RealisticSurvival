@@ -1,0 +1,12 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "Tadpole_Leapfrog"
+category = "TadpoleUpgrades"
+ordering_index = 10000
+[[recipe_modify.ingredients]]
+GrapheneIngot = 4
+HydraulicBulb = 3
+WiringKit = 1
+Grease = 2
+[[recipe_modify.outputs]]
+Tadpole_Leapfrog = 1

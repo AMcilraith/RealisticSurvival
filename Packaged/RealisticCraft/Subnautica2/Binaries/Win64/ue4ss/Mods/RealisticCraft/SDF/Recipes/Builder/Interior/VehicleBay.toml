@@ -1,10 +1,7 @@
 [[recipe_modify]]
 id = "VehicleBay"
-name = "VehicleFabricator"
-description = "VehicleFabricatorDescription"
 category = "BuilderVehiclesCategory"
 DuplicatesBuilderActionData = true
-
 [[recipe_modify.ingredients]]
 TitaniumIngot = 2
 Sulfur = 2

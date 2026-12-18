@@ -1,0 +1,19 @@
+[[recipe]]
+# Own id: sharing "StrongAcid_Fab" with the Fabricator recipe made the two overwrite one object.
+id = "StrongAcid_Pent"
+name = "Strong Acid \n(from Pent, Sulfur, Lead)"
+description = "Traditional Sulfuric Acid reduction using Pent, Sulfur, and Lead reduction creating Strong Acids capable for use in etching electronic components and other useful industrial tasks."
+category = "ProcessorExtraction"
+DefaultRecipeState = "Unlocked"
+icon = "ITEM StrongAcid"
+ordering_index = 2
+# Same as the Gold/Sulfur/Lead processor route; without it the recipe used the ~2 s default.
+crafting_time = 60.0
+
+[[recipe.ingredients]]
+Pent01a = 2
+Lead = 1
+Sulfur = 1
+
+[[recipe.outputs]]
+StrongAcid = 1

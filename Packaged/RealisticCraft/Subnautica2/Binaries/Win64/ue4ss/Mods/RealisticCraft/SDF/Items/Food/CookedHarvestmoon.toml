@@ -1,0 +1,10 @@
+# Vanilla ItemType food/water/health values from RealisticCraft ItemOverrides.
+# Applied at runtime via SDF item_modify (no cooked pak).
+
+[[item_modify]]
+id = "CookedHarvestmoon"
+path = "/Game/Data/ItemType/DA_CookedHarvestmoon_ItemType.DA_CookedHarvestmoon_ItemType"
+
+[[item_modify.tunable_data]]
+Food = 20.0
+Health = 20.0

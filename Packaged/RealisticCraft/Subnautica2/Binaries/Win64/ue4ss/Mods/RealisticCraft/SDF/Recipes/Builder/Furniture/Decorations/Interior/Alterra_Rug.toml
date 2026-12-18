@@ -1,0 +1,9 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "Alterra_Rug"
+category = "BuilderFurnitureCategory"
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Fiber = 3
+[[recipe_modify.outputs]]
+Alterra_Rug = 1

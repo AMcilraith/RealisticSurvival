@@ -1,14 +1,10 @@
 [[recipe_modify]]
 id = "ChairLab"
-name = "LabChair"
-description = "LabChairDescription"
 category = "BuilderFurnitureCategory"
 ordering_index = 1
 DuplicatesBuilderActionData = true
-
 [[recipe_modify.ingredients]]
 Titanium = 2
 Rubber = 1
-
 [[recipe_modify.outputs]]
 ChairLab = 1

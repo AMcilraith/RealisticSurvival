@@ -1,0 +1,12 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "LavaLampFloor"
+category = "BuilderBaseObject_Lighting"
+ordering_index = 11
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Titanium = 1
+CopperWire = 1
+Glass = 1
+[[recipe_modify.outputs]]
+LavaLampFloor = 1

@@ -8,6 +8,14 @@ Packaged/SN2-DF/**/SN2-DF_RELEASE.txt
 # retoc downloaded by CI/local packaging script
 tools/retoc/
 
+# Discord Social SDK (portal download; not redistributable)
+ProximityVoice/native/third_party/
+ProximityVoice/native/build*/
+ProximityVoice/native/build/
+
+# Local Discord OAuth tokens (written next to config.toml at runtime)
+**/discord_token.cache
+
 # Debug session logs
 debug-*.log
 
@@ -20,3 +28,37 @@ Desktop.ini
 # Python
 __pycache__/
 *.pyc
+
+# --- Build outputs and local toolchains (CI rebuilds these) ---
+**/build/
+**/build-*/
+_build/
+.xwin-cache/
+third_party/xwin/
+third_party/RE-UE4SS/
+third_party/UE4SSCPPTemplate/
+
+# Discord Social SDK binaries anywhere (not redistributable) and runtime auth logs
+**/discord_partner_sdk.dll
+**/discord_partner_sdk.lib
+ProximityVoice/discord_auth.txt
+**/discord_authorize.url
+
+# Backups, scratch and extracted game data (do not publish game assets)
+**/.bak-*/
+**/_parked*/
+Packaged/_Disabled/
+Packaged/Release/
+RSBackup/
+Source/*_bak/
+ManualEdit/_extract/
+test_pack.*
+read_dmp.py
+pakstore.json
+.claude/settings.local.json
+
+# Pinned SDF loader binary is tracked (CI fallback when UE4SS can't be built)
+!Packaged/SN2-DF/**/dlls/main.dll
+
+# Local build config (copy from config.cmake.example)
+SDF/config.cmake

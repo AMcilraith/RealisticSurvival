@@ -1,0 +1,12 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "PoolTable"
+category = "BuilderFurnitureCategory"
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Titanium = 2
+Rubber = 2
+Quartz = 1
+Fiber = 2
+[[recipe_modify.outputs]]
+PoolTable = 1

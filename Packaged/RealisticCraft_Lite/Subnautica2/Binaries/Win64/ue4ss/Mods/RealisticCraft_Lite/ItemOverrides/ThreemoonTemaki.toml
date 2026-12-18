@@ -1,0 +1,8 @@
+[[item_type_modify]]
+id = "ThreemoonTemaki"
+path = "/Game/Data/ItemType/DA_ThreemoonTemaki_ItemType.DA_ThreemoonTemaki_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 80.0
+Health = 20.0
+Water = 40.0

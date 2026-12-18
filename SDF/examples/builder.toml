@@ -1,0 +1,31 @@
+
+[[recipe]]
+id = "CustomBuilderRecipe"
+name = "Custom Builder Piece"
+description = "Example Habitat Builder recipe wired to a custom construct action"
+
+category = "CustomBuilderActions"
+crafting_time = 3.0
+
+[[recipe.ingredients]]
+Titanium = 3
+Copper = 1
+
+[[recipe.outputs]]
+Titanium = 1
+
+
+[[builder_action]]
+id = "CustomBuilderAction"
+recipe = "CustomBuilderRecipe"
+
+secondary_description = "Placeable test piece from SDF"
+power_drain = "3"
+category = "base"
+spawn_as_dynamic = true
+deconstruct_only = false
+snapping = "base"
+location_snap_size = 100.0
+interact_distance = 500.0
+# Optional cooked soft path (package.asset). Leave unset to copy from a vanilla template.
+# ghost_mesh = "PATH /Game/Environment/Architecture/Example/SM_Example.SM_Example"

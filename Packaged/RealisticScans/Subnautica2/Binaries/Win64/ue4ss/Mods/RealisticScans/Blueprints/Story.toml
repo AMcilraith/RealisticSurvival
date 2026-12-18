@@ -589,3 +589,89 @@ id = "ZooScanExample"
 asset = "/Game/Data/ScanData/DA_ZooScanExample_ScanData.DA_ZooScanExample_ScanData"
 scan_duration = 4.0
 num_required = 1
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "Scorpius_BigSubRepairBuilderProject"
+asset = "/Game/Data/ScanData/BuilderProject/DA_Scorpius_BigSubRepairBuilderProject_ScanData.DA_Scorpius_BigSubRepairBuilderProject_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "AxumBarricade"
+asset = "/Game/Data/ScanData/Scorpius/DA_AxumBarricade_ScanData.DA_AxumBarricade_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "AxumFreightContainer"
+asset = "/Game/Data/ScanData/Scorpius/DA_AxumFreightContainer_ScanData.DA_AxumFreightContainer_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "AxumHarp"
+asset = "/Game/Data/ScanData/Scorpius/DA_AxumHarp_ScanData.DA_AxumHarp_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "AxumHarp_Knob"
+asset = "/Game/Data/ScanData/Scorpius/DA_AxumHarp_Knob_ScanData.DA_AxumHarp_Knob_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "AxumShed"
+asset = "/Game/Data/ScanData/Scorpius/DA_AxumShed_ScanData.DA_AxumShed_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "AxumShed_PowerScrewup"
+asset = "/Game/Data/ScanData/Scorpius/DA_AxumShed_PowerScrewup_ScanData.DA_AxumShed_PowerScrewup_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "Builder_Blockoff"
+asset = "/Game/Data/ScanData/Scorpius/DA_Builder_Blockoff_ScanData.DA_Builder_Blockoff_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "CollectorPavilion"
+asset = "/Game/Data/ScanData/Scorpius/DA_CollectorPavilion_ScanData.DA_CollectorPavilion_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "CollectorPearl"
+asset = "/Game/Data/ScanData/Scorpius/DA_CollectorPearl_ScanData.DA_CollectorPearl_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "CorrodedDiveElevator"
+asset = "/Game/Data/ScanData/Scorpius/DA_CorrodedDiveElevator_ScanData.DA_CorrodedDiveElevator_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "FuelCellContainer"
+asset = "/Game/Data/ScanData/Scorpius/DA_FuelCellContainer_ScanData.DA_FuelCellContainer_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "JawFarms"
+asset = "/Game/Data/ScanData/Scorpius/DA_JawFarms_ScanData.DA_JawFarms_ScanData"
+scan_duration = 4.0
+num_required = 1
+
+[[scan_modify]]
+id = "ShatteredDam"
+asset = "/Game/Data/ScanData/Scorpius/DA_ShatteredDam_ScanData.DA_ShatteredDam_ScanData"
+scan_duration = 4.0
+num_required = 1

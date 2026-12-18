@@ -3,6 +3,11 @@
 [[category]]
 id = "ProcessorRawMaterials"
 name = "Raw Materials"
-description = "Break machined ingots back down into ore and mineral feedstock."
 crafted_by = "Processor"
 ordering_index = 8
+
+[[category]]
+id = "ProcessorRefinement"
+name = "Refined Materials"
+crafted_by = "Processor"
+ordering_index = 4

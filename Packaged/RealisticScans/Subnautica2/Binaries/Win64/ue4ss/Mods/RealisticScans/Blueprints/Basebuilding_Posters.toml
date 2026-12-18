@@ -37,3 +37,11 @@ id = "Poster_Zezura_02"
 asset = "/Game/Data/ScanData/Basebuilding/Posters/DA_Poster_Zezura_02_ScanData.DA_Poster_Zezura_02_ScanData"
 scan_duration = 1.8
 num_required = 1
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "BasePiece_WantedPoster"
+asset = "/Game/Data/ScanData/Basebuilding/Posters/DA_BasePiece_WantedPoster_ScanData.DA_BasePiece_WantedPoster_ScanData"
+scan_duration = 1.8
+num_required = 1

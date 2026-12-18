@@ -1,0 +1,15 @@
+# Cooked Seafrog assets:
+#   UWEItemType            /Game/Data/ItemType/DA_Seafrog_ItemType.DA_Seafrog_ItemType
+#   UWEVehicleChassisData  /Game/Data/VehicleChassis/DA_Seafrog_TadpoleChassis.DA_Seafrog_TadpoleChassis
+#   Blueprint              /Game/Blueprints/Vehicle/Tadpole/BP_Seafrog_TadpoleChassis.BP_Seafrog_TadpoleChassis_C
+
+[[item_type_register]]
+id = "Seafrog"
+path = "/Game/Data/ItemType/DA_Seafrog_ItemType.DA_Seafrog_ItemType"
+
+[[item_type_modify]]
+id = "Seafrog"
+name = "Seafrog"
+description = "Bipedal mechsuit for walking the seafloor and exploring deep underwater caverns at crush depth."
+published = true
+actor_path = "/Game/Blueprints/Vehicle/Tadpole/BP_Seafrog_TadpoleChassis.BP_Seafrog_TadpoleChassis_C"

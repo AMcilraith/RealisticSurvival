@@ -1,0 +1,5 @@
+[[item_type_modify]]
+id = "TrackingTag"
+path = "/Game/Data/ItemType/DA_TrackingTag_ItemType.DA_TrackingTag_ItemType"
+name = "Locator Tag"
+description = "Sealed titanium capsule with a quartz-timed radio/acoustic beacon and a copper-wire antenna. Drop it in a locker, vehicle, or (if it comes to that) on your own remains. Pair with the PDA to plot a return bearing."

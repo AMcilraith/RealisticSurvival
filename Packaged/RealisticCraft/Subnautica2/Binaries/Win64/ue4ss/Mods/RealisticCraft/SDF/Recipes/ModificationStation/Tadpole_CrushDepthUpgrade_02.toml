@@ -1,9 +1,53 @@
+# Bind cooked ItemTypes so pickup EventAsset resolves even if searchItem
+# still looks up DA_{id}_ItemType (L1 key already contains ItemType).
+[[item_type_register]]
+id = "Tadpole_CrushDepthUpgrade01_ItemType_01"
+path = "/Game/Data/ItemType/Modifications/DA_Tadpole_CrushDepthUpgrade01_ItemType_01.DA_Tadpole_CrushDepthUpgrade01_ItemType_01"
+
+[[item_type_register]]
+id = "Atacamite"
+path = "/Game/Data/ItemType/Resource/DA_Atacamite_ItemType.DA_Atacamite_ItemType"
+
+[[item_type_register]]
+id = "GermaniumIngot"
+path = "/Game/Data/ItemType/Resource/DA_GermaniumIngot_ItemType.DA_GermaniumIngot_ItemType"
+
+[[item_type_register]]
+id = "AxumAlloyIngot"
+path = "/Game/Data/ItemType/DA_AxumAlloyIngot_ItemType.DA_AxumAlloyIngot_ItemType"
+
+[[item_type_register]]
+id = "EnameledGlass"
+path = "/Game/Data/ItemType/DA_EnameledGlass_ItemType.DA_EnameledGlass_ItemType"
+
+[[item_type_register]]
+id = "ComputerChipMk2"
+path = "/Game/Data/ItemType/DA_ComputerChipMk2_ItemType.DA_ComputerChipMk2_ItemType"
+
+[[item_type_register]]
+id = "WiringKit"
+path = "/Game/Data/ItemType/DA_WiringKit_ItemType.DA_WiringKit_ItemType"
+
 [[recipe_modify]]
 id = "Tadpole_CrushDepthUpgrade_02"
-name = "Tadpole Depth Module Mk. 2"
-description = "Germanium and Plasteel fused to an Enameled Glass hull insert, processed by a Dedicated Core. This one doubles the active pressure compensation allowing for significantly deeper operation. Does not stack with itself."
 category = "TadpoleUpgrades"
 ordering_index = 10000
+# Vanilla cooked unlocks have EventAsset=none (never fire). Always clear them
+# even if some pickup ids fail to resolve.
+remove_unlocking_rules = true
+DefaultRecipeState = "Locked"
+
+[[recipe_modify.unlocking_rule]]
+set_id = "DefaultRuleSet"
+pickup_items = [
+    "Tadpole_CrushDepthUpgrade01_ItemType_01",
+    "AxumAlloyIngot",
+    "EnameledGlass",
+    "GermaniumIngot",
+    "Atacamite",
+    "ComputerChipMk2",
+    "WiringKit",
+]
 
 [[recipe_modify.ingredients]]
 AxumAlloyIngot = 2

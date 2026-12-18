@@ -1,0 +1,5 @@
+[[item_type_modify]]
+id = "FalseOysterRaion_Nodule"
+path = "/Game/Data/ItemType/Resource/DA_FalseOysterRaion_Nodule_ItemType.DA_FalseOysterRaion_Nodule_ItemType"
+name = "Necrolei Cyst"
+description = "A massive nodule of acidic compounds harvested from necrolei flora. High energy potential and useful for refining strong acid."

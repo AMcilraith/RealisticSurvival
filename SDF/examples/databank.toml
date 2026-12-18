@@ -1,0 +1,30 @@
+
+[[story_goal]]
+id = "CustomStoryGoal"
+type = "Databank"
+
+
+[[databank_entry]]
+id = "CustomDatabankEntry"
+
+icon = "PATH /Game/UI/Materials_test/Glitch/T_UI_Alterra_LOgo.T_UI_Alterra_LOgo"
+title = "Custom Databank Entry"
+text = """
+This is a custom databank entry for testing SDF PDA support, including optional audio logs.
+
+Have fun with custom databank entries!
+"""
+categories = [
+    "A Category",
+    "Another Category"
+]
+
+unlocked_by = "'CustomStoryGoal'"
+hidden_by = "Rebreather_Crafted"
+
+# Cooked soft path to a USoundWave / USoundBase (preferred). SDF probes live property
+# names (EntryAudio, Audio, VoiceOver, ...) and assigns the first that exists.
+# audio = "PATH /Game/Audio/Dialogue/Example/SW_ExampleLog.SW_ExampleLog"
+
+# Optional dialogue story event soft path (if the entry drives PDA VO through dialogue).
+# triggered_dialogue = "PATH /Game/Data/Dialogue/DA_Example_DialogueStoryEvent.DA_Example_DialogueStoryEvent"

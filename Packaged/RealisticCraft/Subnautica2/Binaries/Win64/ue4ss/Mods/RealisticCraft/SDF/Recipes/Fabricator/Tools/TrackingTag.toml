@@ -1,0 +1,12 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "TrackingTag"
+category = "PersonalTool"
+ordering_index = 75
+crafting_time = 2.0
+[[recipe_modify.ingredients]]
+Copper = 1
+Quartz = 1
+CopperWire = 1
+[[recipe_modify.outputs]]
+TrackingTag = 2

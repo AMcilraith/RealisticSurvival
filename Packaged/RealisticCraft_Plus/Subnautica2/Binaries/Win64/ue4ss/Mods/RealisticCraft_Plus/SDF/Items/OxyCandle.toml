@@ -1,15 +1,17 @@
+# UE 5.7: built entirely by SDF (no pak). The template only lends the consume ability and world actor;
+# deprecated templates carry the T_DefaultImage placeholder icon and invalid PickupDestination values.
 [[item_type]]
 id = "OxyCandle"
 name = "Oxy-Candle"
 description = "A portable, single-use chemical oxygen generator. Rapidly produces a concentrated stream of breathable O2 directly into your reserves without using a thermal flame."
 template = "FirstAidKit_Basic"
-icon = "FILE MOD Icons/T_OxyCandle_Icon.png"
-type_tag = "ItemType.Custom.OxyCandle"
-equipment_slot = "Character.Slot.Tool"
+published = true
 use_from_inventory = true
 tool = true
+equipment_slot = "Character.Slot.Tool"
 pickup_cue_tag = "GameplayCue.Pickup.Plastic"
 drop_cue_tag = "GameplayCue.Drop.Plastic"
+icon = "FILE MOD Icons/T_OxyCandle_Icon.png"
 
-[item_type.tunable_data]
-"ItemType.TunableData.Oxygen" = 60.0
+[[item_type.replace_tunable_data]]
+Oxygen = 60.0

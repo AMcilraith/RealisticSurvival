@@ -1,0 +1,7 @@
+[[item_type_modify]]
+id = "CherimoyaSmoothie"
+path = "/Game/Data/ItemType/Resource/DA_Lead_ItemType.DA_CherimoyaSmoothie_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 20.0
+Water = 40.0

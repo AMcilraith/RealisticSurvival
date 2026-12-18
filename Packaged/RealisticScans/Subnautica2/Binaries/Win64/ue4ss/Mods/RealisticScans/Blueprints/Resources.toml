@@ -247,3 +247,71 @@ id = "Troilite"
 asset = "/Game/Data/ScanData/Resource/DA_Troilite_ScanData.DA_Troilite_ScanData"
 scan_duration = 2.8
 num_required = 1
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "AxumBacterialCulture"
+asset = "/Game/Data/ScanData/Resource/DA_AxumBacterialCulture_ScanData.DA_AxumBacterialCulture_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "BigSubPowerCoreKeyItem"
+asset = "/Game/Data/ScanData/Resource/DA_BigSubPowerCoreKeyItem_ScanData.DA_BigSubPowerCoreKeyItem_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "CausticLye"
+asset = "/Game/Data/ScanData/Resource/DA_CausticLye_ScanData.DA_CausticLye_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "CollectorCurio"
+asset = "/Game/Data/ScanData/Resource/DA_CollectorCurio_ScanData.DA_CollectorCurio_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "DeepwingBrooderEggClump"
+asset = "/Game/Data/ScanData/Resource/DA_DeepwingBrooderEggClump_ScanData.DA_DeepwingBrooderEggClump_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "HydraulicBulb"
+asset = "/Game/Data/ScanData/Resource/DA_HydraulicBulb_ScanData.DA_HydraulicBulb_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "IgnisCoil"
+asset = "/Game/Data/ScanData/Resource/DA_IgnisCoil_ScanData.DA_IgnisCoil_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "MegaAcidSac"
+asset = "/Game/Data/ScanData/Resource/DA_MegaAcidSac_ScanData.DA_MegaAcidSac_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "MethaneClathrate"
+asset = "/Game/Data/ScanData/Resource/DA_MethaneClathrate_ScanData.DA_MethaneClathrate_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "TarGraphene"
+asset = "/Game/Data/ScanData/Resource/DA_TarGraphene_ScanData.DA_TarGraphene_ScanData"
+scan_duration = 2.8
+num_required = 1
+
+[[scan_modify]]
+id = "Tar"
+asset = "/Game/Data/ScanData/Resource/DA_Tar_ScanData.DA_Tar_ScanData"
+scan_duration = 2.8
+num_required = 1

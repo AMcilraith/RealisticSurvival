@@ -1,0 +1,10 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "MethaneClathrates_to_BiofuelBlock_Processor"
+category = "ProcessorBiofuel"
+ordering_index = 110
+crafting_time = 120.0
+[[recipe_modify.ingredients]]
+MethaneClathrate = 2
+[[recipe_modify.outputs]]
+BiofuelBlock = 1

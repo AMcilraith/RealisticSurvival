@@ -1,0 +1,96 @@
+{
+  "nexus": {
+    "game_domain": "subnautica2",
+    "mod_id": "39505109188824",
+    "mod_page": "https://www.nexusmods.com/subnautica2/mods/216"
+  },
+  "changelog_title": "Realistic Survival — Subnautica 2 UE 5.7 update",
+  "mods": [
+    {
+      "key": "sdf",
+      "display_name": "SDF Repack",
+      "zip": "SDF.zip",
+      "source": "Packaged/SN2-DF",
+      "version": "2.0",
+      "changelog_heading": "SDF Repack",
+      "nexus_category": "main",
+      "nexus_primary": false,
+      "nexus_file_version_id": "1245",
+      "description": "Subnautica Data Framework (UE4SS C++ mod) rebuilt for UE 5.7. Required by every RealisticSurvival file.",
+      "dll": "Subnautica2/Binaries/Win64/ue4ss/Mods/SDF/dlls/main.dll"
+    },
+    {
+      "key": "craft",
+      "display_name": "RealisticCraft",
+      "zip": "RealisticCraft.zip",
+      "source": "Packaged/RealisticCraft",
+      "version": "2.0",
+      "changelog_heading": "RealisticCraft",
+      "nexus_category": "main",
+      "nexus_primary": true,
+      "nexus_file_version_id": "1303",
+      "description": "Full realistic recipe overhaul. Requires SDF Repack. Delete old ~mods/RealisticCraft paks before updating."
+    },
+    {
+      "key": "craft_lite",
+      "display_name": "RealisticCraft Lite",
+      "zip": "RealisticCraft_Lite.zip",
+      "source": "Packaged/RealisticCraft_Lite",
+      "version": "2.0",
+      "changelog_heading": "RealisticCraft Lite",
+      "nexus_category": "miscellaneous",
+      "nexus_primary": false,
+      "nexus_file_version_id": "1304",
+      "description": "Category and text changes only; vanilla ingredients. Requires SDF Repack. Use instead of RealisticCraft."
+    },
+    {
+      "key": "craft_plus",
+      "display_name": "RealisticCraft Plus",
+      "zip": "RealisticCraft_Plus.zip",
+      "source": "Packaged/RealisticCraft_Plus",
+      "version": "2.0",
+      "changelog_heading": "RealisticCraft Plus",
+      "nexus_category": "optional",
+      "nexus_primary": false,
+      "nexus_file_version_id": "1305",
+      "description": "Extra consumables (Oxy-Candle, PFC Emulsion, Cherimoya Smoothie) and Strong Acid recipes. Requires SDF Repack."
+    },
+    {
+      "key": "scans",
+      "display_name": "RealisticScans",
+      "zip": "RealisticScans.zip",
+      "source": "Packaged/RealisticScans",
+      "version": "2.0",
+      "changelog_heading": "RealisticScans",
+      "nexus_category": "optional",
+      "nexus_primary": false,
+      "nexus_file_version_id": "1306",
+      "description": "Longer scan times and more fragments per blueprint, including all UE 5.7 content. Requires SDF Repack."
+    },
+    {
+      "key": "storage",
+      "display_name": "RealisticStorage",
+      "zip": "RealisticStorage.zip",
+      "source": "Packaged/RealisticStorage",
+      "version": "2.0",
+      "changelog_heading": "RealisticStorage",
+      "nexus_category": "optional",
+      "nexus_primary": false,
+      "nexus_file_version_id": "1307",
+      "description": "Realistic inventory and container sizes with scrolling container panels. UE4SS Lua mod."
+    },
+    {
+      "key": "proximity_voice",
+      "display_name": "ProximityVoice",
+      "zip": "ProximityVoice.zip",
+      "source": "Packaged/ProximityVoice",
+      "version": "2.0",
+      "changelog_heading": "ProximityVoice",
+      "nexus_category": "optional",
+      "nexus_primary": false,
+      "nexus_file_version_id": "",
+      "dll": "Subnautica2/Binaries/Win64/ue4ss/Mods/ProximityVoice/dlls/main.dll",
+      "description": "Proximity voice with underwater, base, vehicle and radio acoustics on the game's built-in voice chat. UE4SS C++/Lua mod."
+    }
+  ]
+}

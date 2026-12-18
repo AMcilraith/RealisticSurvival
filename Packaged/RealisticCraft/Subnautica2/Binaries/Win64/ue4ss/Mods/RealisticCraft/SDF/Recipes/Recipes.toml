@@ -1,0 +1,663 @@
+# RealisticCraft recipe metadata only (category / display name).
+# Ingredients and unlocks stay vanilla — categories defined in SDF/Categories/.
+# Regenerated from RSBackup recipe uassets + prior RealisticCraft category remaps.
+
+# === Fabricator ===
+
+[[recipe_modify]]
+id = "AdvancedWiringKit"
+category = "ResourcesElectronics"
+
+[[recipe_modify]]
+id = "AirBladder"
+category = "PersonalFins"
+
+[[recipe_modify]]
+id = "BasicBattery"
+category = "ResourcesPower"
+
+[[recipe_modify]]
+id = "BatteryV2"
+category = "ResourcesPower"
+
+[[recipe_modify]]
+id = "Beacon"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "FirstAidKit_Enhanced"
+category = "Consumables"
+
+[[recipe_modify]]
+id = "BasicFirstAidKit"
+category = "Consumables"
+
+[[recipe_modify]]
+id = "BuilderTool"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "CherimoyaChutney"
+name = "Cherimoya Salad"
+category = "SustenanceSalads"
+
+[[recipe_modify]]
+id = "ComputerChip"
+category = "ResourcesElectronics"
+
+[[recipe_modify]]
+id = "ComputerChipMk2"
+category = "ResourcesElectronics"
+
+[[recipe_modify]]
+id = "CopperWire"
+category = "ResourcesElectronics"
+
+[[recipe_modify]]
+id = "CoralCookie"
+category = "SustenanceProcessedFood"
+
+[[recipe_modify]]
+id = "EnameledGlass"
+category = "ResourcesRawMaterials"
+
+[[recipe_modify]]
+id = "Fiber"
+category = "ResourcesAdvancedMaterials"
+
+[[recipe_modify]]
+id = "Fins"
+category = "PersonalFins"
+
+[[recipe_modify]]
+id = "Flashlight"
+name = "Portable Flashlight"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "Glass"
+category = "ResourcesRawMaterials"
+
+[[recipe_modify]]
+id = "Grease"
+category = "ResourcesBasicMaterials"
+
+[[recipe_modify]]
+id = "HalfmoonJerky"
+category = "SustenanceMeals"
+
+[[recipe_modify]]
+id = "HoverthornSouvlaki"
+category = "SustenanceMeals"
+
+[[recipe_modify]]
+id = "ImprovedFins"
+category = "PersonalFins"
+
+[[recipe_modify]]
+id = "IsotonicDrink"
+category = "SustenanceWater"
+
+[[recipe_modify]]
+id = "LargeAirTank"
+category = "PersonalOxygenTanks"
+
+[[recipe_modify]]
+id = "MediumAirTank"
+category = "PersonalOxygenTanks"
+
+[[recipe_modify]]
+id = "MetalSalvage"
+category = "ResourcesRawMaterials"
+
+[[recipe_modify]]
+id = "MildAcid"
+category = "ResourcesBasicMaterials"
+
+[[recipe_modify]]
+id = "NutrientBlock"
+category = "SustenanceProcessedFood"
+
+[[recipe_modify]]
+id = "OilySalad"
+category = "SustenanceSalads"
+
+[[recipe_modify]]
+id = "Pavlova"
+category = "SustenanceSalads"
+
+[[recipe_modify]]
+id = "PowerCell"
+category = "ResourcesPower"
+
+[[recipe_modify]]
+id = "PowerCellV2"
+category = "ResourcesPower"
+
+[[recipe_modify]]
+id = "Rebreather"
+name = "Rebreather/Regulator"
+category = "PersonalOxygenTanks"
+
+[[recipe_modify]]
+id = "RepairTool"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "Rubber"
+category = "ResourcesAdvancedMaterials"
+
+[[recipe_modify]]
+id = "Scanner"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "SmallAirTank"
+category = "PersonalOxygenTanks"
+
+[[recipe_modify]]
+id = "SonicResonator"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "SugarAnalog"
+category = "SustenanceProcessedFood"
+
+[[recipe_modify]]
+id = "SurvivalMultiTool"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "ThreemoonTemaki"
+category = "SustenanceMeals"
+
+[[recipe_modify]]
+id = "Wakemaker"
+category = "PersonalTool"
+
+[[recipe_modify]]
+id = "WiringKit"
+category = "ResourcesElectronics"
+
+# === Builder ===
+
+[[recipe_modify]]
+id = "AxumWallLamp"
+category = "BuilderBaseObject_Lighting"
+
+[[recipe_modify]]
+id = "Axum_Drums"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Axum_Jar"
+category = "BuilderFurniture_Axum_Category"
+
+[[recipe_modify]]
+id = "Axum_Jar_Small"
+category = "BuilderFurniture_Axum_Category"
+
+[[recipe_modify]]
+id = "Axum_Jar_Tall"
+category = "BuilderFurniture_Axum_Category"
+
+[[recipe_modify]]
+id = "BaseSignal"
+category = "BuilderUtilityExternalCategory"
+
+[[recipe_modify]]
+id = "BasicBatteryTerminal"
+category = "BuilderBaseObject_Power"
+
+[[recipe_modify]]
+id = "BeaconCarryable"
+category = "BuilderTool_Carryable_Category"
+
+[[recipe_modify]]
+id = "BedSingle"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "BioBed"
+category = "BuilderHabitatSystemsCategory"
+
+[[recipe_modify]]
+id = "Biolab"
+category = "BuilderToolProductionResearchCategory"
+
+[[recipe_modify]]
+id = "Bioreactor"
+category = "BuilderBaseObject_Power"
+
+[[recipe_modify]]
+id = "CeilingLight_Rect_A"
+category = "BuilderBaseObject_Lighting"
+
+[[recipe_modify]]
+id = "ChairDining"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "ChairLab"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "ComputerCore"
+category = "BuilderHabitatSystemsCategory"
+
+[[recipe_modify]]
+id = "Crate_01"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "DeployableElevator"
+category = "BuilderTool_Carryable_Category"
+
+[[recipe_modify]]
+id = "Display_TimeOfDay"
+category = "BuilderHabitatSystemsCategory"
+
+[[recipe_modify]]
+id = "Fabricator"
+category = "BuilderToolProductionResearchCategory"
+
+[[recipe_modify]]
+id = "FloatingLockerCarryable"
+name = "FloatingLocker"
+category = "BuilderTool_Carryable_Category"
+
+[[recipe_modify]]
+id = "FloorLocker"
+category = "BuilderBaseObject_Storage"
+
+[[recipe_modify]]
+id = "Greeble_RoofAntenna_A"
+category = "BuilderExteriorGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_RoofAntenna_B"
+category = "BuilderExteriorGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_RoofAntenna_C"
+category = "BuilderExteriorGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_RoofCylinder"
+category = "BuilderExteriorGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_RoofFan_Double"
+category = "BuilderExteriorGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_RoofFan_Single"
+category = "BuilderExteriorGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_RoofPanel_A"
+category = "BuilderExteriorGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_WallPanel_A"
+category = "BuilderGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_WallUnit_A"
+category = "BuilderGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_WallUnit_B"
+category = "BuilderGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_WallVent"
+category = "BuilderGreebleCategory"
+
+[[recipe_modify]]
+id = "Greeble_WallVent_B"
+category = "BuilderGreebleCategory"
+
+[[recipe_modify]]
+id = "HydroelectricTurbine"
+category = "BuilderPowerExternalCategory"
+
+[[recipe_modify]]
+id = "LampCeilingBulb"
+category = "BuilderBaseObject_Lighting"
+
+[[recipe_modify]]
+id = "LampExteriorWallBulb"
+category = "BuilderLightingExternalCategory"
+
+[[recipe_modify]]
+id = "Light_Wall_Large"
+category = "BuilderBaseObject_Lighting"
+
+[[recipe_modify]]
+id = "Light_Wall_Small"
+category = "BuilderBaseObject_Lighting"
+
+[[recipe_modify]]
+id = "MetalFarm"
+category = "BuilderFarmingStructures_Category"
+
+[[recipe_modify]]
+id = "ModificationStation"
+category = "BuilderToolProductionResearchCategory"
+
+[[recipe_modify]]
+id = "OxygenGeneratorCarryable"
+name = "OxygenGenerator"
+category = "BuilderTool_Carryable_Category"
+
+[[recipe_modify]]
+id = "PosterCommunity01"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "PosterCommunity02"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "PosterKeepCalm"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "PosterPaintedTree"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "PosterWanted"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "PosterZezura"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_KeepSwimming"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_PioneerProgram"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_Preorder_01"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_Preorder_02"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_Preorder_03"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_Preorder_04"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_Reprinting"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_ScoutRay"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_Zezura_01"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "Poster_Zezura_02"
+category = "BuilderPostersCategory"
+
+[[recipe_modify]]
+id = "PowerCellTerminal"
+category = "BuilderBaseObject_Power"
+
+[[recipe_modify]]
+id = "PowerGridCapacitor"
+category = "BuilderBaseObject_Power"
+
+[[recipe_modify]]
+id = "PowerTransmitter"
+category = "BuilderTool_Carryable_Category"
+
+[[recipe_modify]]
+id = "Processor"
+category = "BuilderToolProductionResearchCategory"
+
+[[recipe_modify]]
+id = "Reaper_Preorder_01"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "ScannerStation_LongRange"
+category = "BuilderHabitatSystemsCategory"
+
+[[recipe_modify]]
+id = "SensorPod"
+category = "BuilderHabitatSystemsCategory"
+
+[[recipe_modify]]
+id = "ShelfS"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "Sign"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "SolarPanel"
+category = "BuilderPowerExternalCategory"
+
+[[recipe_modify]]
+id = "Spotlight"
+category = "BuilderLightingExternalCategory"
+
+[[recipe_modify]]
+id = "Stool"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "StorageCache"
+category = "BuilderBaseObject_Storage"
+
+[[recipe_modify]]
+id = "TableDining"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "Tailing_Barrel"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Tailing_Chest"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Tailing_Jar"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Tailing_Jar_Coral"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Tailing_Jar_Coral_Small"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Tailing_Jar_Hanging"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Tailing_Rug"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "Tailing_Table"
+category = "BuilderFurniture_Tailing_Category"
+
+[[recipe_modify]]
+id = "ThermalPlant"
+category = "BuilderPowerExternalCategory"
+
+[[recipe_modify]]
+id = "Trashcan"
+category = "BuilderFurnitureCategory"
+
+[[recipe_modify]]
+id = "VehicleBay"
+category = "BuilderVehiclesCategory"
+
+[[recipe_modify]]
+id = "VehicleDock"
+category = "BuilderVehiclesCategory"
+
+[[recipe_modify]]
+id = "WallLocker"
+category = "BuilderBaseObject_Storage"
+
+[[recipe_modify]]
+id = "WorkLightCarryable"
+name = "WorkLight"
+category = "BuilderTool_Carryable_Category"
+
+# === Processor ===
+
+[[recipe_modify]]
+id = "AnemoneAcid_to_FirstAidKit"
+category = "ProcessorAlternateRecipes"
+
+[[recipe_modify]]
+id = "AcidSacToMildAcid"
+name = "Mild Acid \n(from Acidic Raion)"
+category = "ProcessorExtraction"
+
+[[recipe_modify]]
+id = "AxumAlloyIngot"
+category = "Processor_SpecialisedIngots"
+
+[[recipe_modify]]
+id = "CelestineToStrontiumIngot"
+category = "Processor_SpecialisedIngots"
+
+[[recipe_modify]]
+id = "CopperToCopperIngot"
+category = "Processor_Ingots"
+
+[[recipe_modify]]
+id = "CrabFeces_to_BiofuelBlock_Processor"
+category = "ProcessorBiofuel"
+
+[[recipe_modify]]
+id = "GoldToGoldIngot"
+category = "Processor_Ingots"
+
+[[recipe_modify]]
+id = "HalfmoontoGrease"
+category = "ProcessorExtraction"
+
+[[recipe_modify]]
+id = "LeadToGermaniumIngot"
+name = "Germanium Ingot\n(from Lead, Atacamite)"
+category = "Processor_ValuableIngots"
+
+[[recipe_modify]]
+id = "Pents_To_Biofuel_Block_Processor"
+category = "ProcessorBiofuel"
+
+[[recipe_modify]]
+id = "PlantFIber_To_Biofuel_Block_Processor"
+category = "ProcessorBiofuel"
+
+[[recipe_modify]]
+id = "PlantFiber_to_Water_Processor"
+name = "Water and Salt\n(from Fibrous Pulp)"
+category = "ProcessorAlternateRecipes"
+
+[[recipe_modify]]
+id = "PlasteelIngot_Processor"
+category = "Processor_ValuableIngots"
+
+[[recipe_modify]]
+id = "Salt_To_Glass_Processor"
+name = "Glass \n(from Salt, Lead)"
+category = "ProcessorRefinement"
+
+[[recipe_modify]]
+id = "SilverToGermaniumIngot"
+name = "Germanium Ingot\n(from Silver, Celestine)"
+category = "Processor_ValuableIngots"
+
+[[recipe_modify]]
+id = "SilverToSIlverIngot"
+category = "Processor_Ingots"
+
+[[recipe_modify]]
+id = "StrongAcid"
+name = "Strong Acid \n(from Necrolei Bud, Lead)"
+category = "ResourcesBasicMaterials"
+
+[[recipe_modify]]
+id = "StrongAcidRecipe_SulfurGold"
+name = "Strong Acid \n(from Gold, Sulfur, Lead)"
+category = "ProcessorExtraction"
+
+[[recipe_modify]]
+id = "TitaniumToTitaniumIngot"
+category = "Processor_Ingots"
+
+# === ModificationStation ===
+
+[[recipe_modify]]
+id = "ScannerV2"
+category = "ToolUpgrades"
+
+[[recipe_modify]]
+id = "SonicResonatorV2"
+category = "ToolUpgrades"
+
+[[recipe_modify]]
+id = "Tadpole_CrushDepthUpgrade_01"
+category = "TadpoleUpgrades"
+
+[[recipe_modify]]
+id = "Tadpole_CrushDepthUpgrade_02"
+category = "TadpoleUpgrades"
+
+[[recipe_modify]]
+id = "Tadpole_EngineEfficiency"
+category = "TadpoleUpgrades"
+
+[[recipe_modify]]
+id = "Tadpole_HullReinforcement"
+category = "TadpoleUpgrades"
+
+[[recipe_modify]]
+id = "Tadpole_HydraulicMuffler"
+category = "TadpoleUpgrades"
+
+[[recipe_modify]]
+id = "Tadpole_PhotovoltaicCharger"
+category = "TadpoleUpgrades"
+
+# === VehicleCrafter ===
+
+[[recipe_modify]]
+id = "Tadpole"
+category = "Vehicles"
+
+[[recipe_modify]]
+id = "Tadpole_HAUL_Chassis"
+category = "Vehicles"
+
+[[recipe_modify]]
+id = "Tadpole_ScoutRay_Chassis"
+category = "Vehicles"
+

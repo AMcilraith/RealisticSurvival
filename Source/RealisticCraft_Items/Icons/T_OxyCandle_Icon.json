@@ -1,0 +1,421 @@
+{
+  "$type": "UAssetAPI.UAsset, UAssetAPI",
+  "Info": "Serialized with UAssetAPI 1.1.0 (7353081)",
+  "NameMap": [
+    "None",
+    "PF_DXT5",
+    "/Game/Mods/RealisticCraft_Plus/Icons/T_OxyCandle_Icon",
+    "/Script/CoreUObject",
+    "/Script/Engine",
+    "Class",
+    "Default__Texture2D",
+    "Package",
+    "T_OxyCandle_Icon",
+    "Texture2D"
+  ],
+  "CustomSerializationFlags": "None",
+  "UseSeparateBulkDataFiles": true,
+  "IsUnversioned": true,
+  "FileVersionLicenseeUE": 0,
+  "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+  "ObjectVersionUE5": "OS_SUB_OBJECT_SHADOW_SERIALIZATION",
+  "CustomVersionContainer": [
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{375EC13C-06E4-48FB-B500-84F0262A717E}",
+      "FriendlyName": "FCoreObjectVersion",
+      "Version": 4,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{E4B068ED-F494-42E9-A231-DA0B2E46BB41}",
+      "FriendlyName": "FEditorObjectVersion",
+      "Version": 40,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{CFFC743F-43B0-4480-9391-14DF171D2073}",
+      "FriendlyName": "FFrameworkObjectVersion",
+      "Version": 37,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{7B5AE74C-D270-4C10-A958-57980B212A5A}",
+      "FriendlyName": "FSequencerObjectVersion",
+      "Version": 13,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{29E575DD-E0A3-4627-9D10-D276232CDCEA}",
+      "FriendlyName": "FAnimPhysObjectVersion",
+      "Version": 17,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{601D1886-AC64-4F84-AA16-D3DE0DEAC7D6}",
+      "FriendlyName": "FFortniteMainBranchObjectVersion",
+      "Version": 207,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC}",
+      "FriendlyName": "FNiagaraObjectVersion",
+      "Version": 1,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{717F9EE7-E9B0-493A-88B3-91321B388107}",
+      "FriendlyName": "FAssetRegistryVersion",
+      "Version": 17,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{9C54D522-A826-4FBE-9421-074661B482D0}",
+      "FriendlyName": "FReleaseObjectVersion",
+      "Version": 44,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{E7086368-6B23-4C58-8439-1B7016265E91}",
+      "FriendlyName": "FFortniteReleaseBranchCustomObjectVersion",
+      "Version": 17,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{D89B5E42-24BD-4D46-8412-ACA8DF641779}",
+      "FriendlyName": "FUE5ReleaseStreamObjectVersion",
+      "Version": 56,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{FCF57AFA-5076-4283-B9A9-E658FFA02D32}",
+      "FriendlyName": "FNiagaraCustomVersion",
+      "Version": 92,
+      "IsSerialized": false
+    }
+  ],
+  "SoftObjectPathList": [],
+  "GatherableTextData": null,
+  "Exports": [
+    {
+      "$type": "UAssetAPI.ExportTypes.NormalExport, UAssetAPI",
+      "Data": [
+        {
+          "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
+          "StructType": "IntPoint",
+          "SerializeNone": true,
+          "StructGUID": "{00000000-0000-0000-0000-000000000000}",
+          "SerializationControl": "NoExtension",
+          "Operation": "None",
+          "Name": "ImportedSize",
+          "ArrayIndex": 0,
+          "PropertyGuid": null,
+          "IsZero": false,
+          "PropertyTagFlags": "None",
+          "PropertyTypeName": null,
+          "PropertyTagExtensions": "NoExtension",
+          "Value": [
+            {
+              "$type": "UAssetAPI.PropertyTypes.Structs.IntPointPropertyData, UAssetAPI",
+              "Name": "ImportedSize",
+              "ArrayIndex": 0,
+              "PropertyGuid": null,
+              "IsZero": false,
+              "PropertyTagFlags": "None",
+              "PropertyTypeName": null,
+              "PropertyTagExtensions": "NoExtension",
+              "Value": [
+                256,
+                256
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
+          "StructType": "Guid",
+          "SerializeNone": true,
+          "StructGUID": "{00000000-0000-0000-0000-000000000000}",
+          "SerializationControl": "NoExtension",
+          "Operation": "None",
+          "Name": "LightingGuid",
+          "ArrayIndex": 0,
+          "PropertyGuid": null,
+          "IsZero": false,
+          "PropertyTagFlags": "None",
+          "PropertyTypeName": null,
+          "PropertyTagExtensions": "NoExtension",
+          "Value": [
+            {
+              "$type": "UAssetAPI.PropertyTypes.Structs.GuidPropertyData, UAssetAPI",
+              "Name": "LightingGuid",
+              "ArrayIndex": 0,
+              "PropertyGuid": null,
+              "IsZero": false,
+              "PropertyTagFlags": "None",
+              "PropertyTypeName": null,
+              "PropertyTagExtensions": "NoExtension",
+              "Value": "{E8F0DBCA-4260-7526-3D39-86B5D8B916E9}"
+            }
+          ]
+        }
+      ],
+      "ObjectGuid": null,
+      "SerializationControl": "NoExtension",
+      "Operation": "None",
+      "HasLeadingFourNullBytes": false,
+      "ObjectName": "T_OxyCandle_Icon",
+      "OuterIndex": 0,
+      "ClassIndex": -1,
+      "SuperIndex": 0,
+      "TemplateIndex": -3,
+      "ObjectFlags": "RF_Public, RF_Standalone",
+      "SerialSize": 5750,
+      "SerialOffset": 1157,
+      "ScriptSerializationStartOffset": 0,
+      "ScriptSerializationEndOffset": 0,
+      "bForcedExport": false,
+      "bNotForClient": false,
+      "bNotForServer": false,
+      "PackageGuid": "{00000000-0000-0000-0000-000000000000}",
+      "IsInheritedInstance": false,
+      "PackageFlags": "PKG_None",
+      "bNotAlwaysLoadedForEditorGame": true,
+      "bIsAsset": true,
+      "GeneratePublicHash": false,
+      "SerializationBeforeSerializationDependencies": [],
+      "CreateBeforeSerializationDependencies": [],
+      "SerializationBeforeCreateDependencies": [
+        -1,
+        -3
+      ],
+      "CreateBeforeCreateDependencies": [],
+      "Extras": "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"
+    }
+  ],
+  "SearchableNames": null,
+  "ImportTypeHierarchies": null,
+  "MetaData": null,
+  "Thumbnails": null,
+  "WorldTileInfo": null,
+  "AppendedNullBytes": 0,
+  "OtherAssetsFailedToAccess": [],
+  "LegacyFileVersion": -9,
+  "DataResourceVersion": "AddedCookedIndex",
+  "DataResources": [
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 0,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 65536,
+      "RawSize": 65536,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 66817
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 65536,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16384,
+      "RawSize": 16384,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 66817
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 142,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 4096,
+      "RawSize": 4096,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 4254,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 1024,
+      "RawSize": 1024,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5294,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 256,
+      "RawSize": 256,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5566,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 64,
+      "RawSize": 64,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5646,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16,
+      "RawSize": 16,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5678,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16,
+      "RawSize": 16,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5710,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16,
+      "RawSize": 16,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    }
+  ],
+  "UsesEventDrivenLoader": true,
+  "WillSerializeNameHashes": true,
+  "Imports": [
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Texture2D",
+      "OuterIndex": -2,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Class",
+      "PackageName": null,
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "/Script/Engine",
+      "OuterIndex": 0,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Package",
+      "PackageName": null,
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Default__Texture2D",
+      "OuterIndex": -2,
+      "ClassPackage": "/Script/Engine",
+      "ClassName": "Texture2D",
+      "PackageName": null,
+      "bImportOptional": false
+    }
+  ],
+  "DependsMap": [
+    []
+  ],
+  "SoftPackageReferenceList": null,
+  "AssetRegistryDependencyDataOffset": -1,
+  "AssetRegistryRecords": [],
+  "ImportBits": null,
+  "SoftPackageBits": null,
+  "ExtraPackageDependencies": null,
+  "BulkData": null,
+  "AdditionalFiles": "wYMqng==",
+  "Trailer": null,
+  "ValorantGarbageData": null,
+  "SeaOfThievesGarbageData": null,
+  "Generations": [
+    {
+      "$type": "UAssetAPI.FGenerationInfo, UAssetAPI",
+      "ExportCount": 1,
+      "NameCount": 10
+    }
+  ],
+  "PackageGuid": "{00000000-0000-0000-0000-000000000000}",
+  "PersistentGuid": "{00000000-0000-0000-0000-000000000000}",
+  "RecordedEngineVersion": {
+    "$type": "UAssetAPI.FEngineVersion, UAssetAPI",
+    "Major": 0,
+    "Minor": 0,
+    "Patch": 0,
+    "Changelist": 0,
+    "Branch": null
+  },
+  "RecordedCompatibleWithEngineVersion": {
+    "$type": "UAssetAPI.FEngineVersion, UAssetAPI",
+    "Major": 0,
+    "Minor": 0,
+    "Patch": 0,
+    "Changelist": 0,
+    "Branch": null
+  },
+  "ChunkIDs": [],
+  "PackageSource": 3058566819,
+  "FolderName": "/Game/Mods/RealisticCraft_Plus/Icons/T_OxyCandle_Icon",
+  "LocalizationId": null,
+  "SoftObjectPathsCount": 0,
+  "SoftObjectPathsOffset": 536,
+  "SearchableNamesOffset": 0,
+  "ThumbnailTableOffset": 0,
+  "ImportTypeHierarchiesCount": 0,
+  "ImportTypeHierarchiesOffset": 0,
+  "SavedHash": "69D2v+IFbgRb00Yr/0wllitelsQ=",
+  "CompressionFlags": 0,
+  "AdditionalPackagesToCook": [],
+  "NamesReferencedFromExportDataCount": 2,
+  "PayloadTocOffset": -1,
+  "DataResourceOffset": 744,
+  "doWeHaveAssetRegistryData": true,
+  "doWeHaveWorldTileInfo": false,
+  "PackageFlags": "PKG_Cooked, PKG_UnversionedProperties, PKG_FilterEditorOnly",
+  "HasUnversionedProperties": true,
+  "IsFilterEditorOnly": true,
+  "IsPreDependencyFormat": true
+}

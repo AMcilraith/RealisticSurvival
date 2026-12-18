@@ -1,0 +1,12 @@
+[[recipe_modify]]
+id = "StorageCache"
+category = "BuilderBaseObject_Storage"
+ordering_index = 2
+crafting_time = 3.0
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Titanium = 1
+Quartz = 1
+Copper = 1
+[[recipe_modify.outputs]]
+StorageCache = 1

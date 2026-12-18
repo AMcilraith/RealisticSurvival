@@ -1,0 +1,45 @@
+# Proximity Voice Chat (Native Subnautica 2 UWEVoiceChat + FMOD DSP)
+# Distances are Unreal units (1 m ≈ 100 uu).
+
+proximity_min = 500.0
+proximity_max = 4000.0
+underwater_max = 1800.0
+interior_radius = 2500.0
+vehicle_cabin_radius = 850.0
+cross_medium_attenuation = 0.25
+wall_attenuation = 0.12
+
+radio_key = "B"
+mute_key = "M"
+
+# Radio & Vehicle Radio Acoustics
+radio_noise_level = 0.14
+radio_distortion = 2.4
+radio_static_bed = 0.04
+radio_click_ms = 70
+radio_bandpass_low_hz = 300.0
+radio_bandpass_high_hz = 2800.0
+vehicle_radio_band_low_hz = 240.0
+vehicle_radio_band_high_hz = 3300.0
+radio_max = 50000.0
+vehicle_radio_max = 150000.0
+base_radio_max = 250000.0
+radio_unlimited_range = true
+
+# Underwater / Habitat Interior / Vehicle Cabin / Surface Acoustics
+underwater_lowpass_hz = 900.0
+underwater_gain = 0.85
+cross_medium_lpf_hz = 600.0
+wall_lpf_hz = 400.0
+interior_highpass_hz = 140.0
+interior_reverb_mix = 0.22
+vehicle_cabin_hpf_hz = 150.0
+vehicle_cabin_reverb_mix = 0.14
+surface_long_range_highshelf_hz = 3000.0
+
+lobby_voice_fallback = true
+tick_ms = 100
+
+# Native Subnautica 2 /Script/UWEVoiceChat mode (no Discord SDK or external host needed)
+enable_discord = false
+voice_ipc = false

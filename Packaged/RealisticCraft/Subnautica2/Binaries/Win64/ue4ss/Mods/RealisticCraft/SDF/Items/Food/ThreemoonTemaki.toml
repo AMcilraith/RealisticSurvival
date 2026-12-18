@@ -1,0 +1,11 @@
+# Vanilla ItemType food/water/health values from RealisticCraft ItemOverrides.
+# Applied at runtime via SDF item_modify (no cooked pak).
+
+[[item_modify]]
+id = "ThreemoonTemaki"
+path = "/Game/Data/ItemType/DA_ThreemoonTemaki_ItemType.DA_ThreemoonTemaki_ItemType"
+
+[[item_modify.tunable_data]]
+Food = 80.0
+Health = 20.0
+Water = 40.0

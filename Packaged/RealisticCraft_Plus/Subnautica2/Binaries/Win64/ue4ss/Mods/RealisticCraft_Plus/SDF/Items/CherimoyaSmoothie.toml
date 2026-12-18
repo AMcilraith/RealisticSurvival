@@ -1,17 +1,23 @@
+# UE 5.7: built entirely by SDF (no pak). The template only lends the consume ability and world actor;
+# deprecated templates carry the T_DefaultImage placeholder icon and invalid PickupDestination values.
 [[item_type]]
 id = "CherimoyaSmoothie"
 name = "Cherimoya Smoothie"
 description = "Blended Cherimoya fruit and Water Slug. A hearty and refreshing smoothie, but very slimy."
 template = "IsotonicDrink"
-icon = "FILE MOD Icons/T_Smoothie_Icon.png"
-type_tag = "ItemType.Custom.CherimoyaSmoothie"
-equipment_slot = "Character.Slot.Tool"
+published = true
 use_from_inventory = true
+equipment_slot = "Character.Slot.Tool"
 pickup_cue_tag = "GameplayCue.Pickup.Liquid"
 drop_cue_tag = "GameplayCue.Drop.Liquid"
-adaptations = ["Stomach.RequiredToConsume"]
-gameplay_tags = ["ItemType.TunableData.BioFuelConsumption.Short"]
+icon = "FILE MOD Icons/T_Smoothie_Icon.png"
 
-[item_type.tunable_data]
-"ItemType.TunableData.Food" = 20.0
-"ItemType.TunableData.Water" = 40.0
+[[item_type.adaptation]]
+tag = "Stomach.RequiredToConsume"
+
+[[item_type.gameplay_tag]]
+tag = "ItemType.TunableData.BioFuelConsumption.Short"
+
+[[item_type.replace_tunable_data]]
+Food = 20.0
+Water = 40.0

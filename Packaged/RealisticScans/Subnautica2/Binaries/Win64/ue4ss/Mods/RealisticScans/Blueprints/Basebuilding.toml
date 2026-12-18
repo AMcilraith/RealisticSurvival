@@ -397,3 +397,65 @@ id = "VehicleBayScan"
 asset = "/Game/Data/ScanData/Basebuilding/DA_VehicleBayScan_ScanData.DA_VehicleBayScan_ScanData"
 scan_duration = 6.0
 num_required = 3
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "Alterra_Rug"
+asset = "/Game/Data/ScanData/Basebuilding/DA_Alterra_Rug_ScanData.DA_Alterra_Rug_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "Tadpole_Rug"
+asset = "/Game/Data/ScanData/Basebuilding/DA_Tadpole_Rug_ScanData.DA_Tadpole_Rug_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "CoatRack"
+asset = "/Game/Data/ScanData/Basebuilding/DA_CoatRack_ScanData.DA_CoatRack_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "PoolTable"
+asset = "/Game/Data/ScanData/Basebuilding/DA_PoolTable_ScanData.DA_PoolTable_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "LavaLampFloorLight"
+asset = "/Game/Data/ScanData/Basebuilding/DA_LavaLampFloorLight_ScanData.DA_LavaLampFloorLight_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "BasePiece_StorageCache"
+asset = "/Game/Data/ScanData/Basebuilding/DA_BasePiece_StorageCache_ScanData.DA_BasePiece_StorageCache_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "RoundRoom"
+asset = "/Game/Data/ScanData/DA_RoundRoom_ScanData.DA_RoundRoom_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "BasePiece_Community03Poster"
+asset = "/Game/Data/ScanData/Basebuilding/Posters/DA_BasePiece_Community03Poster_ScanData.DA_BasePiece_Community03Poster_ScanData"
+scan_duration = 2.5
+num_required = 2
+
+[[scan_modify]]
+id = "BasePiece_SolarPanel_V2"
+asset = "/Game/Data/ScanData/Basebuilding/DA_BasePiece_SolarPanel_V2_ScanData.DA_BasePiece_SolarPanel_V2_ScanData"
+scan_duration = 4.5
+num_required = 2
+
+[[scan_modify]]
+id = "BasePiece_ResourceCrusher"
+asset = "/Game/Data/ScanData/Basebuilding/DA_BasePiece_ResourceCrusher_ScanData.DA_BasePiece_ResourceCrusher_ScanData"
+scan_duration = 6.0
+num_required = 3

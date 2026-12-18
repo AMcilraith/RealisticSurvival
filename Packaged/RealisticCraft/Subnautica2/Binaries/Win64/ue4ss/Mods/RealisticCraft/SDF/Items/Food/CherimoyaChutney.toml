@@ -1,0 +1,10 @@
+# Vanilla ItemType food/water/health values from RealisticCraft ItemOverrides.
+# Applied at runtime via SDF item_modify (no cooked pak).
+
+[[item_modify]]
+id = "CherimoyaChutney"
+path = "/Game/Data/ItemType/DA_CherimoyaChutney_ItemType.DA_CherimoyaChutney_ItemType"
+
+[[item_modify.tunable_data]]
+Food = 40.0
+Water = 20.0

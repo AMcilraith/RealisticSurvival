@@ -1,0 +1,5 @@
+# User-specific CMake overrides (copy to config.cmake — gitignored).
+# Optional: when unset, builds copy into ../Packaged/SN2-DF.
+# set(SN2_LOCATION "/path/to/Steam/steamapps/common/Subnautica2")
+# Optional: extra roots that also receive main.dll after every build.
+# set(SDF_EXTRA_COPY_LOCATIONS "/path/to/Sub2Pack")

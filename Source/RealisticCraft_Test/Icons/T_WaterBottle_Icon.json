@@ -1,0 +1,421 @@
+{
+  "$type": "UAssetAPI.UAsset, UAssetAPI",
+  "Info": "Serialized with UAssetAPI 1.1.0 (7353081)",
+  "NameMap": [
+    "None",
+    "PF_DXT5",
+    "/Game/Mods/RealisticCraft_Plus/Icons/T_WaterBottle_Icon",
+    "/Script/CoreUObject",
+    "/Script/Engine",
+    "Class",
+    "Default__Texture2D",
+    "Package",
+    "T_WaterBottle_Icon",
+    "Texture2D"
+  ],
+  "CustomSerializationFlags": "None",
+  "UseSeparateBulkDataFiles": true,
+  "IsUnversioned": true,
+  "FileVersionLicenseeUE": 0,
+  "ObjectVersion": "VER_UE4_CORRECT_LICENSEE_FLAG",
+  "ObjectVersionUE5": "OS_SUB_OBJECT_SHADOW_SERIALIZATION",
+  "CustomVersionContainer": [
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{375EC13C-06E4-48FB-B500-84F0262A717E}",
+      "FriendlyName": "FCoreObjectVersion",
+      "Version": 4,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{E4B068ED-F494-42E9-A231-DA0B2E46BB41}",
+      "FriendlyName": "FEditorObjectVersion",
+      "Version": 40,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{CFFC743F-43B0-4480-9391-14DF171D2073}",
+      "FriendlyName": "FFrameworkObjectVersion",
+      "Version": 37,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{7B5AE74C-D270-4C10-A958-57980B212A5A}",
+      "FriendlyName": "FSequencerObjectVersion",
+      "Version": 13,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{29E575DD-E0A3-4627-9D10-D276232CDCEA}",
+      "FriendlyName": "FAnimPhysObjectVersion",
+      "Version": 17,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{601D1886-AC64-4F84-AA16-D3DE0DEAC7D6}",
+      "FriendlyName": "FFortniteMainBranchObjectVersion",
+      "Version": 207,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{F2AED0AC-9AFE-416F-8664-AA7FFA26D6FC}",
+      "FriendlyName": "FNiagaraObjectVersion",
+      "Version": 1,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{717F9EE7-E9B0-493A-88B3-91321B388107}",
+      "FriendlyName": "FAssetRegistryVersion",
+      "Version": 17,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{9C54D522-A826-4FBE-9421-074661B482D0}",
+      "FriendlyName": "FReleaseObjectVersion",
+      "Version": 44,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{E7086368-6B23-4C58-8439-1B7016265E91}",
+      "FriendlyName": "FFortniteReleaseBranchCustomObjectVersion",
+      "Version": 17,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{D89B5E42-24BD-4D46-8412-ACA8DF641779}",
+      "FriendlyName": "FUE5ReleaseStreamObjectVersion",
+      "Version": 56,
+      "IsSerialized": false
+    },
+    {
+      "$type": "UAssetAPI.CustomVersion, UAssetAPI",
+      "Name": null,
+      "Key": "{FCF57AFA-5076-4283-B9A9-E658FFA02D32}",
+      "FriendlyName": "FNiagaraCustomVersion",
+      "Version": 92,
+      "IsSerialized": false
+    }
+  ],
+  "SoftObjectPathList": [],
+  "GatherableTextData": null,
+  "Exports": [
+    {
+      "$type": "UAssetAPI.ExportTypes.NormalExport, UAssetAPI",
+      "Data": [
+        {
+          "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
+          "StructType": "IntPoint",
+          "SerializeNone": true,
+          "StructGUID": "{00000000-0000-0000-0000-000000000000}",
+          "SerializationControl": "NoExtension",
+          "Operation": "None",
+          "Name": "ImportedSize",
+          "ArrayIndex": 0,
+          "PropertyGuid": null,
+          "IsZero": false,
+          "PropertyTagFlags": "None",
+          "PropertyTypeName": null,
+          "PropertyTagExtensions": "NoExtension",
+          "Value": [
+            {
+              "$type": "UAssetAPI.PropertyTypes.Structs.IntPointPropertyData, UAssetAPI",
+              "Name": "ImportedSize",
+              "ArrayIndex": 0,
+              "PropertyGuid": null,
+              "IsZero": false,
+              "PropertyTagFlags": "None",
+              "PropertyTypeName": null,
+              "PropertyTagExtensions": "NoExtension",
+              "Value": [
+                256,
+                256
+              ]
+            }
+          ]
+        },
+        {
+          "$type": "UAssetAPI.PropertyTypes.Structs.StructPropertyData, UAssetAPI",
+          "StructType": "Guid",
+          "SerializeNone": true,
+          "StructGUID": "{00000000-0000-0000-0000-000000000000}",
+          "SerializationControl": "NoExtension",
+          "Operation": "None",
+          "Name": "LightingGuid",
+          "ArrayIndex": 0,
+          "PropertyGuid": null,
+          "IsZero": false,
+          "PropertyTagFlags": "None",
+          "PropertyTypeName": null,
+          "PropertyTagExtensions": "NoExtension",
+          "Value": [
+            {
+              "$type": "UAssetAPI.PropertyTypes.Structs.GuidPropertyData, UAssetAPI",
+              "Name": "LightingGuid",
+              "ArrayIndex": 0,
+              "PropertyGuid": null,
+              "IsZero": false,
+              "PropertyTagFlags": "None",
+              "PropertyTypeName": null,
+              "PropertyTagExtensions": "NoExtension",
+              "Value": "{B366892C-4142-661B-ABC8-79B901B46CCF}"
+            }
+          ]
+        }
+      ],
+      "ObjectGuid": null,
+      "SerializationControl": "NoExtension",
+      "Operation": "None",
+      "HasLeadingFourNullBytes": false,
+      "ObjectName": "T_WaterBottle_Icon",
+      "OuterIndex": 0,
+      "ClassIndex": -1,
+      "SuperIndex": 0,
+      "TemplateIndex": -3,
+      "ObjectFlags": "RF_Public, RF_Standalone",
+      "SerialSize": 5750,
+      "SerialOffset": 1163,
+      "ScriptSerializationStartOffset": 0,
+      "ScriptSerializationEndOffset": 0,
+      "bForcedExport": false,
+      "bNotForClient": false,
+      "bNotForServer": false,
+      "PackageGuid": "{00000000-0000-0000-0000-000000000000}",
+      "IsInheritedInstance": false,
+      "PackageFlags": "PKG_None",
+      "bNotAlwaysLoadedForEditorGame": true,
+      "bIsAsset": true,
+      "GeneratePublicHash": false,
+      "SerializationBeforeSerializationDependencies": [],
+      "CreateBeforeSerializationDependencies": [],
+      "SerializationBeforeCreateDependencies": [
+        -1,
+        -3
+      ],
+      "CreateBeforeCreateDependencies": [],
+      "Extras": "BQAFAAEAAAABAAAAAQAAAAAAAAA8FgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAEAAAEAAAAIAAAAUEZfRFhUNQAAAAAACQAAAAAAAAAAAQAAAAEAAAEAAAABAAAAgAAAAIAAAAABAAAAAgAAAAABAAAAAAAAziGtGf2/r6sAAQAAAAAAAM4hrRkqCgIAAAEAAAAAAADuKe8ZqqqqqgABAAAAAAAADyruIf+/q6oAAQAAAAAAAO4pUCKqqqqqAAEAAAAAAAAvKg8qVVX9/wABAAAAAAAALyoPKlVVX38A6QAAAIC0/JyeDyJVVfUCBPy2bduC/VRdfg8qVVVXYAABAAAAAAAALyoPKlX9//8AAQAAAAAAAC8qDypVVX//AAEAAAAAAADuKVAiqqqqqgABAAAAAAAADyruIf/+6qoAAQAAAAAAAO4p7xmqqqqqAAEAAAAAAADOIa0ZqKCAAAABAAAAAAAAziGtGX/++uoAAQAAAAAAAM4hrRkqCgIAAAEAAAAAAADuKe8ZqqqqqgABAAAAAAAADyruIa+rKgoAAQAAAAAAAC8qDypV1b2vAAEAAAAAAABPKtApqqqqqgABAAAAAAAAMDIvKvX//6oubbZhe7ZnO9dcLyrVlZUVAAH/////////jnAKqHpeVu3u//P/////Ol1PCnx1VVUPQLAd27Fd2/Iyzin//v7+AAEAAAAAAAAwMi8qf//+qgABAAAAAAAATyrQKaqqqqoAAQAAAAAAAC8qDypVV376AAEAAAAAAAAPKu4h+uqooAABAAAAAAAA7invGaqqqqoAAQAAAAAAAM4hrRmooIAAAAEAAAAAAADuKe8ZqqqqqgABAAAAAAAADyruIa+rKgoAAQAAAAAAAC8qDyrVta2rAAEAAAAAAAAvOhASqqqqqgABAAAAAAAAUDIPKq+rqioAAQAAAAAAAHAy7ymqqqqq6AFJkARJmMQ7llAyFRWVlQAB////////GbawElZeXqAAAf///////zWlLgpVVbUKMqyxHduwbdsyS+8h/f/8/wABAAAAAAAAUDIvKqqqqoAAAQAAAAAAAFAyDyr66qqoAAEAAAAAAAAvOhASqqqqqgABAAAAAAAALyoPKldeeuoAAQAAAAAAAA8q7iH66qigAAEAAAAAAADuKe8ZqqqqqgABAAAAAAAADyruIb+vr6sAAQAAAAAAAC8qDyrV9bWtAAEAAAAAAAAvOhASqqqqqgABAAAAAAAAcDLvKauqqqoAAQAAAAAAAFAyMCoqCgAAAAEAAAAAAABQMjAqoICAgB3Ftmc7tm7nHd9QMpUVNQUAAf///////z3f05RcWFhYAAH///////82nXKEJQ21tRPpsD3bgX3a9ZRQMldWVFgAAQAAAAAAAHEyUDJVVX//AAEAAAAAAABQMjAqqKAAAAABAAAAAAAAcDLvKeqqqqoAAQAAAAAAAC86EBKqqqqqAAEAAAAAAAAvKg8qV19eegABAAAAAAAADyruIf76+uoAAQAAAAAAAO4pUCKqqqqqAAEAAAAAAABPKtApqqqqqgABAAAAAAAAUDIPKq+rqioAAQAAAAAAAFAyMCoKCgIAAAEAAAAAAABvMlEy/////wABAAAAAAAgcTJQMlVXV1cL3d6P/Puf/13nTzIJAQIAAAH////////cztOUWFhYXAAB////////1IxShCc3t7f+AMADMAAOgBWdMDJwYMCAAAEAAAAAAADROjAy/////wABAAAAAAAAzzoxMv////8AAQAAAAAAAFAyMCqgoIAAAAEAAAAAAABQMg8q+uqqqAABAAAAAAAATyrQKaqqqqoAAQAAAAAAAO4pUCKqqqqqAAEAAAAAAAAvKg8q1bW1rQABAAAAAAAAMDIvKr2/r68AAQAAAAAAADJKTyL/////AAEAAAAAAABvMlEy/////wABAAAAAAAA0TowMv////8G9bZlm7ZrI13nUDLVlRUVAAH///////9+53vG4OBgeAAB////////Ob6zlFxcXl4AAf///////7OMUoQ2Nj4+7u//8/////93pfSUra2trL0BSdIkS4IktYxuCf/+/PwAAQAAAAAAAFE6cDL/////AAEAAAAAAABvMlEy/////wABAAAAAAAAMkpPIv////8AAQAAAAAAADAyLyp+/vr6AAEAAAAAAAAvKg8qV15eegABAAAAAAAAUDIPKtXV9fUAAQAAAAAAAFAyDyqvr6urAAEAAAAAAABQMjAqCgoCAgABAAAAAAAA0TowMv////8AAQAAAAAAAFE6cDL/////Gy82bud2b/N951AyNTU1NQAB////////Pd+WreBgeHgAAf///////zWlk4z4+Pj6AAH///////+0jHKEP76urgAB////////Or7UlPz9/f3W4bAd27Ut21adDgH8/Pz8AAEAAAAAAABxOnAyqqqqqgABAAAAAAAA0TowMv////8AAQAAAAAAAFAyMCqgoICAAAEAAAAAAABQMg8q+vrq6gABAAAAAAAAUDIPKldXX18AAQAAAAAAAFAyDyr19fX1AAEAAAAAAABQMg8qq6urqwABAAAAAAAAUDIwKgICAgIAAQAAAAAAAFE6cDL/////AAEAAAAAAABwOnEyr7+/uxgidm73Nm7jXecwMjU1NTUAAf///////z3fNaV4eHh4AAH///////8UnVKEoKCAQAAB////////d6XsWqqqqqkAAf///////7et1JStra2tx9exTdu0Dds2nS4B/Pz8/AABAAAAAAAAcTqQMqqqqqoAAQAAAAAAAFE6cDL/////AAEAAAAAAABQMjAqgICAgAABAAAAAAAAUDIPKurq6uoAAQAAAAAAAFAyDypfX19fAAEAAAAAAABQMg8q9fX19QABAAAAAAAAUDIPKqurq6sAAQAAAAAAAFAyMCoCAgICAAEAAAAAAABROnAy/////wABAAAAAAAAcDpxMru7v78GEHZu57Zu437vkToVFRUVAAH///////8931WleHh4eAAB////////9JwAAMBgcFgAAf///////3OEAAAJBSUXAAH///////+4rfSUra2trbjHsT3bsw3bFpUuCfz8/PwAAQAAAAAAAHE6kDKqqqqqAAEAAAAAAABROnAy/////wABAAAAAAAAUDIwKoCAgIAAAQAAAAAAAFAyDyrq6urqAAEAAAAAAABQMg8qX19fXwABAAAAAAAAUDIPKvX11dUAAQAAAAAAAFAyDyqrq6+vAAEAAAAAAABQMjAqAgIKCgABAAAAAAAA0TowMv////8AAQAAAAAAAFE6cDL/////9Py2bzu2Zxt+51AyFRUVFQAB/////////N6Oa6DgYOAAAf///////+yjghAUD6IAAAH///////9pmyIA2MAAAAAB////////dqWrUgIBCQKotrFN27MN2/aUTgn8/Pz8AAEAAAAAAABxOnAyqqqqqgABAAAAAAAA0TowMv////8AAQAAAAAAAFAyMCqAgKCgAAEAAAAAAABQMg8q6ur6+gABAAAAAAAAUDIPKl9fV1cAAQAAAAAAAC8qDyqttbXVAAEAAAAAAAAwMi8qr6+/vQABAAAAAAAAMkpPIv////8AAQAAAAAAAG8yUTL/////AAEAAAAAAADROjAy/////+LvtmO7tmcbPd9QMhUVFRUAAf////////zWVaVwcHBwAAH///////8UnZOM4Oj4+AAB////////tIxyhK6ur68AAf///////7et1Iytra2tmKWxTduzDdu1jE4J/Pz8/AABAAAAAAAAUTpwMv////8AAQAAAAAAAG8yUTL/////AAEAAAAAAAAySk8i/////wABAAAAAAAAMDIvKvr6/n4AAQAAAAAAAC8qDyp6Xl5XAAEAAAAAAADuKVAiqqqqqgABAAAAAAAATyrQKaqqqqoAAQAAAAAAAFAyDyoqqquvAAEAAAAAAABQMjAqAAIKCgABAAAAAAAAcTJQMn9dVVXQ37Zjm7ZnG/zeUDIVFRUVAAH////////81jWlcHBwcAAB////////9JyzjHh4eHgAAf///////7SMcoS/t/f3AAH///////+XrdSMra2trYiUsU3bsw3bl61QMlZWVlYAAQAAAAAAAG86UTL/////AAEAAAAAAABQMjAqAICgoAABAAAAAAAAUDIPKqiq6voAAQAAAAAAAE8q0CmqqqqqAAEAAAAAAADuKVAiqqqqqgABAAAAAAAADyruIauvr78AAQAAAAAAAC8qDyqttfXVAAEAAAAAAAAvOhASqqqqqgABAAAAAAAAcDLvKaqqqqsAAQAAAAAAADJKTyL/////v8+2Y5u2Zxu71jAyFRUVFQAB/////////NY1pXBwcHAAAf///////9OUcFsAAMBgAAH///////+1tc0hqqqrrgAB////////Vp1zhAsLCwt4g7Fd27IN2zR8UDJUVFRUAAEAAAAAAABQMjAqAACgqgABAAAAAAAAcDLvKaqqquoAAQAAAAAAAC86EBKqqqqqAAEAAAAAAAAvKg8qel5fVwABAAAAAAAADyruIer6+v4AAQAAAAAAAO4p7xmqqqqqAAEAAAAAAAAPKu4hCiqrrwABAAAAAAAALyoPKquttdUAAQAAAAAAAC86EBKqqqqqAAEAAAAAAAAvMjAq/////rYASZBESZake7YvKhUVldUAAf////////zWNZ1wcHB+AAH////////TlJFjkJBggAAB////////coRwWyQkDQD9/v//////P/WUsSIAAIBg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"
+    }
+  ],
+  "SearchableNames": null,
+  "ImportTypeHierarchies": null,
+  "MetaData": null,
+  "Thumbnails": null,
+  "WorldTileInfo": null,
+  "AppendedNullBytes": 0,
+  "OtherAssetsFailedToAccess": [],
+  "LegacyFileVersion": -9,
+  "DataResourceVersion": "AddedCookedIndex",
+  "DataResources": [
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 0,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 65536,
+      "RawSize": 65536,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 66817
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 65536,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16384,
+      "RawSize": 16384,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 66817
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 142,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 4096,
+      "RawSize": 4096,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 4254,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 1024,
+      "RawSize": 1024,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5294,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 256,
+      "RawSize": 256,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5566,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 64,
+      "RawSize": 64,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5646,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16,
+      "RawSize": 16,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5678,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16,
+      "RawSize": 16,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    },
+    {
+      "$type": "UAssetAPI.UnrealTypes.FObjectDataResource, UAssetAPI",
+      "Flags": "None",
+      "CookedIndex": 0,
+      "SerialOffset": 5710,
+      "DuplicateSerialOffset": -1,
+      "SerialSize": 16,
+      "RawSize": 16,
+      "OuterIndex": 1,
+      "LegacyBulkDataFlags": 72
+    }
+  ],
+  "UsesEventDrivenLoader": true,
+  "WillSerializeNameHashes": true,
+  "Imports": [
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Texture2D",
+      "OuterIndex": -2,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Class",
+      "PackageName": null,
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "/Script/Engine",
+      "OuterIndex": 0,
+      "ClassPackage": "/Script/CoreUObject",
+      "ClassName": "Package",
+      "PackageName": null,
+      "bImportOptional": false
+    },
+    {
+      "$type": "UAssetAPI.Import, UAssetAPI",
+      "ObjectName": "Default__Texture2D",
+      "OuterIndex": -2,
+      "ClassPackage": "/Script/Engine",
+      "ClassName": "Texture2D",
+      "PackageName": null,
+      "bImportOptional": false
+    }
+  ],
+  "DependsMap": [
+    []
+  ],
+  "SoftPackageReferenceList": null,
+  "AssetRegistryDependencyDataOffset": -1,
+  "AssetRegistryRecords": [],
+  "ImportBits": null,
+  "SoftPackageBits": null,
+  "ExtraPackageDependencies": null,
+  "BulkData": null,
+  "AdditionalFiles": "wYMqng==",
+  "Trailer": null,
+  "ValorantGarbageData": null,
+  "SeaOfThievesGarbageData": null,
+  "Generations": [
+    {
+      "$type": "UAssetAPI.FGenerationInfo, UAssetAPI",
+      "ExportCount": 1,
+      "NameCount": 10
+    }
+  ],
+  "PackageGuid": "{00000000-0000-0000-0000-000000000000}",
+  "PersistentGuid": "{00000000-0000-0000-0000-000000000000}",
+  "RecordedEngineVersion": {
+    "$type": "UAssetAPI.FEngineVersion, UAssetAPI",
+    "Major": 0,
+    "Minor": 0,
+    "Patch": 0,
+    "Changelist": 0,
+    "Branch": null
+  },
+  "RecordedCompatibleWithEngineVersion": {
+    "$type": "UAssetAPI.FEngineVersion, UAssetAPI",
+    "Major": 0,
+    "Minor": 0,
+    "Patch": 0,
+    "Changelist": 0,
+    "Branch": null
+  },
+  "ChunkIDs": [],
+  "PackageSource": 1079018490,
+  "FolderName": "/Game/Mods/RealisticCraft_Plus/Icons/T_WaterBottle_Icon",
+  "LocalizationId": null,
+  "SoftObjectPathsCount": 0,
+  "SoftObjectPathsOffset": 542,
+  "SearchableNamesOffset": 0,
+  "ThumbnailTableOffset": 0,
+  "ImportTypeHierarchiesCount": 0,
+  "ImportTypeHierarchiesOffset": 0,
+  "SavedHash": "VU5z3kMw3Ci5I1i4Kn3vpvkmSjc=",
+  "CompressionFlags": 0,
+  "AdditionalPackagesToCook": [],
+  "NamesReferencedFromExportDataCount": 2,
+  "PayloadTocOffset": -1,
+  "DataResourceOffset": 750,
+  "doWeHaveAssetRegistryData": true,
+  "doWeHaveWorldTileInfo": false,
+  "PackageFlags": "PKG_Cooked, PKG_UnversionedProperties, PKG_FilterEditorOnly",
+  "HasUnversionedProperties": true,
+  "IsFilterEditorOnly": true,
+  "IsPreDependencyFormat": true
+}

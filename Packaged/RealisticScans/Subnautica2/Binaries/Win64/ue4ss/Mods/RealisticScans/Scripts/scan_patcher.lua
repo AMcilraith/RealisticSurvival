@@ -10,8 +10,18 @@ local function log(config, msg)
     end
 end
 
+local function isValid(obj)
+    if obj == nil then
+        return false
+    end
+    local ok, valid = pcall(function()
+        return obj:IsValid()
+    end)
+    return ok and valid == true
+end
+
 local function getAddr(obj)
-    if not obj then
+    if not isValid(obj) then
         return nil
     end
     local ok, addr = pcall(function()
@@ -21,44 +31,73 @@ local function getAddr(obj)
 end
 
 local function getObjectKey(scanData)
-    if not scanData or not scanData:IsValid() then
+    if not isValid(scanData) then
         return nil
     end
     local ok, fullName = pcall(function()
         return scanData:GetFullName()
     end)
-    if ok and fullName then
+    if ok and type(fullName) == "string" and fullName ~= "" then
         return fullName
-    end
-    return tostring(scanData)
-end
-
-function ScanPatcher.extractId(scanData)
-    if not scanData or not scanData:IsValid() then
-        return nil
-    end
-
-    local ok, name = pcall(function()
-        return scanData:GetName()
-    end)
-    if ok and name then
-        local id = name:match("^DA_(.+)_ScanData%d*$")
-        if id then
-            return id
-        end
-        return name
     end
     return nil
 end
 
+--- Prefer UE4SS-safe name APIs. Avoid :GetName() — it uses the Call metamethod and
+--- throws "UObject instance is nullptr" (and races badly from LoopAsync).
+local function objectShortName(scanData)
+    if not isValid(scanData) then
+        return nil
+    end
+
+    local okF, fname = pcall(function()
+        return scanData:GetFName()
+    end)
+    if okF and fname ~= nil then
+        local okS, name = pcall(function()
+            return fname:ToString()
+        end)
+        if okS and type(name) == "string" and name ~= "" and name ~= "None" then
+            return name
+        end
+    end
+
+    local okFull, fullName = pcall(function()
+        return scanData:GetFullName()
+    end)
+    if okFull and type(fullName) == "string" and fullName ~= "" then
+        -- "UWEScanData /Game/Path/DA_Foo_ScanData.DA_Foo_ScanData"
+        local short = fullName:match("([^%s./]+)$")
+        if short and short ~= "" then
+            return short
+        end
+    end
+    return nil
+end
+
+function ScanPatcher.extractId(scanData)
+    local name = objectShortName(scanData)
+    if not name then
+        return nil
+    end
+    -- Some UE scan-data UObject names can have trailing suffixes (e.g. "_C")
+    -- after the "_ScanData<digits>" portion. Avoid anchoring at end so we
+    -- still extract the expected TOML "id".
+    local id = name:match("^DA_(.+)_ScanData%d*")
+    if id then
+        return id
+    end
+    return name
+end
+
 function ScanPatcher.extractAssetPath(scanData)
-    if not scanData or not scanData:IsValid() then
+    if not isValid(scanData) then
         return nil
     end
     local ok, fullName = pcall(function()
         return scanData:GetFullName()
     end)
-    if not ok or not fullName then
+    if not ok or type(fullName) ~= "string" then
         return nil
     end
     local path = fullName:match("(/Game/[^%s]+)")
@@ -105,7 +144,7 @@ local function applyValues(scanData, override, original)
 end
 
 function ScanPatcher.apply(config, scanData)
-    if not scanData or not scanData:IsValid() then
+    if not isValid(scanData) then
         return false
     end
 
@@ -143,8 +182,8 @@ end
 function ScanPatcher.patchFromAssets(config)
     local count = 0
     for assetPath, _ in pairs(config.byAsset) do
-        local scanData = StaticFindObject(assetPath)
-        if scanData and scanData:IsValid() then
+        local okFind, scanData = pcall(StaticFindObject, assetPath)
+        if okFind and isValid(scanData) then
             if ScanPatcher.apply(config, scanData) then
                 count = count + 1
             end
@@ -156,10 +195,12 @@ end
 function ScanPatcher.patchAll(config)
     local count = ScanPatcher.patchFromAssets(config)
 
-    local assets = FindAllOf("UWEScanData") or {}
-    for _, scanData in ipairs(assets) do
-        if ScanPatcher.apply(config, scanData) then
-            count = count + 1
+    local okFind, assets = pcall(FindAllOf, "UWEScanData")
+    if okFind and type(assets) == "table" then
+        for _, scanData in pairs(assets) do
+            if ScanPatcher.apply(config, scanData) then
+                count = count + 1
+            end
         end
     end
     return count

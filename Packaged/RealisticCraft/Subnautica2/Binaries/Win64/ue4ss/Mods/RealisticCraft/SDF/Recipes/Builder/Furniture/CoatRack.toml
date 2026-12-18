@@ -1,0 +1,9 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "CoatRack"
+category = "BuilderFurnitureCategory"
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Titanium = 1
+[[recipe_modify.outputs]]
+CoatRack = 1

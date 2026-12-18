@@ -1,0 +1,15 @@
+# Added for the UE 5.7 update (CL 141370).
+[[recipe_modify]]
+id = "Tadpole_SeaFrog_Chassis"
+category = "Vehicles"
+ordering_index = 5
+crafting_time = 10.0
+[[recipe_modify.ingredients]]
+PlasteelIngot = 4
+GrapheneIngot = 3
+HydraulicBulb = 3
+FiberMesh = 2
+ComputerChipMk2 = 1
+Grease = 2
+[[recipe_modify.outputs]]
+Seafrog = 1

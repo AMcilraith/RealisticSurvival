@@ -115,3 +115,11 @@ id = "Tools_Wakemaker"
 asset = "/Game/Data/ScanData/Tools/DA_Tools_Wakemaker_ScanData.DA_Tools_Wakemaker_ScanData"
 scan_duration = 4.0
 num_required = 3
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "Tools_EMTTool"
+asset = "/Game/Data/ScanData/Tools/DA_Tools_EMTTool_ScanData.DA_Tools_EMTTool_ScanData"
+scan_duration = 3.0
+num_required = 2

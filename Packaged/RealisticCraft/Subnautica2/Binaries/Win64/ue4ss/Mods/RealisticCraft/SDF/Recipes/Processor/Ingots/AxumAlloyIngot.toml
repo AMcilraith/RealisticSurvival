@@ -1,3 +1,13 @@
 [[recipe_modify]]
 id = "AxumAlloyIngot"
 category = "Processor_SpecialisedIngots"
+ordering_index = 999
+crafting_time = 30.0
+icon = "PATH /Game/Utility/Editor/IconBaker/IconTextures/IconBaker_Misc/T_MangalloyIngot_Icon.T_MangalloyIngot_Icon"
+[[recipe_modify.ingredients]]
+Titanium = 4
+ConduitCrystal = 1
+Atacamite = 1
+Troilite = 1
+[[recipe_modify.outputs]]
+AxumAlloyIngot = 1

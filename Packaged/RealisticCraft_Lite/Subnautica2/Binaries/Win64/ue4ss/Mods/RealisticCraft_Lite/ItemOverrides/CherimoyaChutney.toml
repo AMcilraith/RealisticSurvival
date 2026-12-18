@@ -1,0 +1,7 @@
+[[item_type_modify]]
+id = "CherimoyaChutney"
+path = "/Game/Data/ItemType/DA_CherimoyaChutney_ItemType.DA_CherimoyaChutney_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 40.0
+Water = 20.0

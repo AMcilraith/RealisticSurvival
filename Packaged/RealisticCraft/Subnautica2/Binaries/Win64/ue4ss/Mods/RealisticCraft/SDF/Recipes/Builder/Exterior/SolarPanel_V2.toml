@@ -1,0 +1,15 @@
+# Added for the UE 5.7 update (CL 141370). In-game name: Radiothermal Generator.
+[[recipe_modify]]
+id = "SolarPanel_V2"
+category = "BuilderPowerExternalCategory"
+crafting_time = 3.0
+DuplicatesBuilderActionData = true
+[[recipe_modify.ingredients]]
+Titanium = 2
+Copper = 2
+Strontium = 1
+GrapheneIngot = 1
+CopperWire = 2
+EnameledGlass = 2
+[[recipe_modify.outputs]]
+SolarPanel_V2 = 1

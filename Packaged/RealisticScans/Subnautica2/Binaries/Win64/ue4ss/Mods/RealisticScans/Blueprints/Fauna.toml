@@ -283,3 +283,65 @@ id = "Waxmoon"
 asset = "/Game/Data/ScanData/Fauna/DA_Waxmoon_ScanData.DA_Waxmoon_ScanData"
 scan_duration = 2.2
 num_required = 4
+
+# === Added for the UE 5.7 update (CL 141370) ===
+
+[[scan_modify]]
+id = "TarCrab"
+asset = "/Game/Data/ScanData/Fauna/DA_TarCrab_ScanData.DA_TarCrab_ScanData"
+scan_duration = 2.2
+num_required = 4
+
+[[scan_modify]]
+id = "CanyonJelly"
+asset = "/Game/Data/ScanData/Fauna/DA_CanyonJelly_ScanData.DA_CanyonJelly_ScanData"
+scan_duration = 2.2
+num_required = 3
+
+[[scan_modify]]
+id = "CanyonJellyVariant"
+asset = "/Game/Data/ScanData/Fauna/DA_CanyonJellyVariant_ScanData.DA_CanyonJellyVariant_ScanData"
+scan_duration = 2.2
+num_required = 3
+
+[[scan_modify]]
+id = "NeedlerEgg"
+asset = "/Game/Data/ScanData/Fauna/DA_NeedlerEgg_ScanData.DA_NeedlerEgg_ScanData"
+scan_duration = 2.2
+num_required = 2
+
+[[scan_modify]]
+id = "TarEel"
+asset = "/Game/Data/ScanData/Fauna/DA_TarEel_ScanData.DA_TarEel_ScanData"
+scan_duration = 2.2
+num_required = 2
+
+[[scan_modify]]
+id = "Descender"
+asset = "/Game/Data/ScanData/Fauna/DA_Descender_ScanData.DA_Descender_ScanData"
+scan_duration = 3.0
+num_required = 2
+
+[[scan_modify]]
+id = "HillRay"
+asset = "/Game/Data/ScanData/Fauna/DA_HillRay_ScanData.DA_HillRay_ScanData"
+scan_duration = 3.0
+num_required = 2
+
+[[scan_modify]]
+id = "HillRayVariant"
+asset = "/Game/Data/ScanData/Fauna/DA_HillRayVariant_ScanData.DA_HillRayVariant_ScanData"
+scan_duration = 3.0
+num_required = 2
+
+[[scan_modify]]
+id = "Snorkelback"
+asset = "/Game/Data/ScanData/Fauna/DA_Snorkelback_ScanData.DA_Snorkelback_ScanData"
+scan_duration = 3.0
+num_required = 2
+
+[[scan_modify]]
+id = "DeadGreatJaw"
+asset = "/Game/Data/ScanData/Fauna/DA_DeadGreatJaw_ScanData.DA_DeadGreatJaw_ScanData"
+scan_duration = 5.0
+num_required = 1

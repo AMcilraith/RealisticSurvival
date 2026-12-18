@@ -1,0 +1,105 @@
+# Recipe names missing from the 5.7 string tables (see Items/ItemText.toml).
+
+[[recipe_register]]
+id = "Name_Axum_Jar_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Axum/DA_Axum_Jar_Recipe.DA_Axum_Jar_Recipe"
+
+[[recipe_modify]]
+id = "Name_Axum_Jar_Recipe"
+name = "Axum Jar"
+
+[[recipe_register]]
+id = "Name_Axum_Jar_Small_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Axum/DA_Axum_Jar_Small_Recipe.DA_Axum_Jar_Small_Recipe"
+
+[[recipe_modify]]
+id = "Name_Axum_Jar_Small_Recipe"
+name = "Small Axum Jar"
+
+[[recipe_register]]
+id = "Name_Axum_Jar_Tall_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Axum/DA_Axum_Jar_Tall_Recipe.DA_Axum_Jar_Tall_Recipe"
+
+[[recipe_modify]]
+id = "Name_Axum_Jar_Tall_Recipe"
+name = "Tall Axum Jar"
+
+[[recipe_register]]
+id = "Name_Tailing_Barrel_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Tailing/DA_Tailing_Barrel_Recipe.DA_Tailing_Barrel_Recipe"
+
+[[recipe_modify]]
+id = "Name_Tailing_Barrel_Recipe"
+name = "Tailing Barrel"
+
+[[recipe_register]]
+id = "Name_Tailing_Chest_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Tailing/DA_Tailing_Chest_Recipe.DA_Tailing_Chest_Recipe"
+
+[[recipe_modify]]
+id = "Name_Tailing_Chest_Recipe"
+name = "Tailing Chest"
+
+[[recipe_register]]
+id = "Name_Tailing_Jar_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Tailing/DA_Tailing_Jar_Recipe.DA_Tailing_Jar_Recipe"
+
+[[recipe_modify]]
+id = "Name_Tailing_Jar_Recipe"
+name = "Tailing Jar"
+
+[[recipe_register]]
+id = "Name_Tailing_Jar_Coral_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Tailing/DA_Tailing_Jar_Coral_Recipe.DA_Tailing_Jar_Coral_Recipe"
+
+[[recipe_modify]]
+id = "Name_Tailing_Jar_Coral_Recipe"
+name = "Coral Tailing Jar"
+
+[[recipe_register]]
+id = "Name_Tailing_Jar_Coral_Small_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Tailing/DA_Tailing_Jar_Coral_Small_Recipe.DA_Tailing_Jar_Coral_Small_Recipe"
+
+[[recipe_modify]]
+id = "Name_Tailing_Jar_Coral_Small_Recipe"
+name = "Small Coral Tailing Jar"
+
+[[recipe_register]]
+id = "Name_Tailing_Jar_Hanging_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Tailing/DA_Tailing_Jar_Hanging_Recipe.DA_Tailing_Jar_Hanging_Recipe"
+
+[[recipe_modify]]
+id = "Name_Tailing_Jar_Hanging_Recipe"
+name = "Hanging Tailing Jar"
+
+[[recipe_register]]
+id = "Name_Tailing_Rug_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Tailing/DA_Tailing_Rug_Recipe.DA_Tailing_Rug_Recipe"
+
+[[recipe_modify]]
+id = "Name_Tailing_Rug_Recipe"
+name = "Tailing Rug"
+
+[[recipe_register]]
+id = "Name_BeaconRecipe"
+path = "/Game/Data/CraftingRecipes/Fabricator/DA_BeaconRecipe.DA_BeaconRecipe"
+
+[[recipe_modify]]
+id = "Name_BeaconRecipe"
+name = "Beacon"
+
+[[recipe_register]]
+id = "Name_ModificationStationRecipe"
+path = "/Game/Data/CraftingRecipes/Builder/DA_ModificationStationRecipe.DA_ModificationStationRecipe"
+
+[[recipe_modify]]
+id = "Name_ModificationStationRecipe"
+name = "Modification Station"
+
+[[recipe_register]]
+id = "Name_BeaconCarryable_Recipe"
+path = "/Game/Data/CraftingRecipes/Builder/Gameplay/Carryables/DA_BeaconCarryable_Recipe.DA_BeaconCarryable_Recipe"
+
+[[recipe_modify]]
+id = "Name_BeaconCarryable_Recipe"
+name = "Beacon"

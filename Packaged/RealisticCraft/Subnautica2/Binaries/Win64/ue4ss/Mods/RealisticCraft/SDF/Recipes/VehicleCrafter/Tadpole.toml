@@ -1,10 +1,8 @@
 [[recipe_modify]]
 id = "Tadpole"
-name = "Tadpole"
-description = "TadpoleDescription"
 category = "Vehicles"
 crafting_time = 10.0
-
+# Keep vanilla wreck-fragment lock (DA_Tadpole_Fragment_ScanData).
 [[recipe_modify.ingredients]]
 TitaniumIngot = 2
 Glass = 2
@@ -12,6 +10,5 @@ Grease = 2
 PowerCell = 1
 ComputerChip = 1
 CopperWire = 1
-
 [[recipe_modify.outputs]]
 Tadpole = 1

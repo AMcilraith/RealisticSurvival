@@ -1,0 +1,6 @@
+[[item_type_modify]]
+id = "CookedPneumo"
+path = "/Game/Data/ItemType/DA_CookedPneumo_ItemType.DA_CookedPneumo_ItemType"
+
+[[item_type_modify.tunable_data]]
+Food = 30.0

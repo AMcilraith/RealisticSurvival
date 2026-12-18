@@ -1,0 +1,24 @@
+# New vehicle-bay recipe. Output ItemType ActorClass is BP_Seafrog; chassis
+# stats come from cooked /Game/Data/VehicleChassis/DA_Seafrog_TadpoleChassis.
+
+[[recipe]]
+id = "Tadpole_Seafrog_Chassis"
+name = "Seafrog Frame"
+description = "Bipedal mechsuit for walking the seafloor and exploring deep underwater caverns at crush depth."
+category = "Vehicles"
+published = true
+icon = "ITEM Seafrog"
+ordering_index = 5
+crafting_time = 8.0
+
+[[recipe.ingredients]]
+AxumAlloyIngot = 2
+PlasteelIngot = 2
+FiberMesh = 2
+Atacamite = 4
+ComputerChipMk2 = 1
+WiringKit = 1
+Grease = 2
+
+[[recipe.outputs]]
+Seafrog = 1
