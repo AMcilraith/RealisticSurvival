@@ -73,20 +73,23 @@ jobs:
 
       - name: Configure and build
         if: env.UE4SS_DEPS_TOKEN != ''
-        shell: bash
+        # Not bash: Git Bash puts its coreutils /usr/bin/link.exe ahead of MSVC's link.exe,
+        # which breaks the Rust (patternsleuth) build inside UE4SS.
+        shell: pwsh
         run: |
-          cmake -S SDF -B build -G Ninja \
-            -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 \
-            -DUE4SS_ROOT="$GITHUB_WORKSPACE/third_party/RE-UE4SS-v4" \
-            -DSDF_USE_PREBUILT_UE4SS=OFF
+          $ErrorActionPreference = 'Stop'
+          $ue4ss = "$env:GITHUB_WORKSPACE/third_party/RE-UE4SS-v4"
+          cmake -S SDF -B build -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 "-DUE4SS_ROOT=$ue4ss" -DSDF_USE_PREBUILT_UE4SS=OFF
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cmake --build build --target SDF
-          cmake -S ProximityVoice -B build-pv -G Ninja \
-            -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 \
-            -DUE4SS_ROOT="$GITHUB_WORKSPACE/third_party/RE-UE4SS-v4"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake -S ProximityVoice -B build-pv -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 "-DUE4SS_ROOT=$ue4ss"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           cmake --build build-pv --target ProximityVoice
-          mkdir -p out/sdf out/proximity_voice
-          cp build/bin/main.dll out/sdf/main.dll
-          cp build-pv/bin/main.dll out/proximity_voice/main.dll
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force out/sdf, out/proximity_voice | Out-Null
+          Copy-Item build/bin/main.dll out/sdf/main.dll
+          Copy-Item build-pv/bin/main.dll out/proximity_voice/main.dll
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: env.UE4SS_DEPS_TOKEN != ''
