@@ -105,11 +105,14 @@ python Tools/package.py --out dist
 
 1. **Build**: compiles SDF and ProximityVoice on `windows-2022` with pinned Rust, Ninja and UE4SS. This step
    runs only when the `UE4SS_DEPS_TOKEN` secret is set. Without it, CI ships the pinned DLLs in `Packaged/`.
+   UE4SS and both DLLs are cached, encrypted with a key derived from that secret. Release tags can only
+   read caches saved on `master`, so push there first to get a fast release.
 2. **Validate and package**: parses every shipped TOML file, checks `release.json` against Nexus's rules, and builds all
    seven zips. They are uploaded as the `release-zips` artifact.
-3. **On a `v*` tag**: creates a GitHub release with the zips and `CHANGELOG.md`, then uploads each zip whose version in `release.json` changed since the previous tag
-   to Nexus as a new version of its existing file (the old version is archived). The full changelog is
-   posted for the primary file's version. Uploads run in the `nexus` environment, so you can require
+3. **On a `v*` tag**: creates a GitHub release with the zips and `CHANGELOG.md`, then uploads each zip
+   whose version in `release.json` changed since the last published release to Nexus, as a new version of
+   its existing file (the old version is archived). The changelog of those mods is posted as plain text,
+   one line per entry, because Nexus renders no Markdown. Uploads run in the `nexus` environment, so you can require
    approval first.
 
 Every third-party action is pinned to a commit SHA.

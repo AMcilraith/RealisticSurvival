@@ -10,5 +10,11 @@ if(NOT EXISTS "${UE4SS_ROOT}/CMakeLists.txt")
   message(FATAL_ERROR "RE-UE4SS not found at ${UE4SS_ROOT}. Clone: git clone --recurse-submodules git@github.com:UE4SS-RE/RE-UE4SS.git third_party/RE-UE4SS")
 endif()
 
-add_subdirectory("${UE4SS_ROOT}" "${CMAKE_BINARY_DIR}/RE-UE4SS")
+# -DUE4SS_PREBUILT_DIR=<dir> links an already-built UE4SS instead of compiling it.
+if(UE4SS_PREBUILT_DIR)
+  include("${CMAKE_CURRENT_SOURCE_DIR}/../SDF/cmake/PrebuiltUE4SS.cmake")
+  sdf_import_prebuilt_ue4ss()
+else()
+  add_subdirectory("${UE4SS_ROOT}" "${CMAKE_BINARY_DIR}/RE-UE4SS")
+endif()
 add_subdirectory(ue4ss_mod)

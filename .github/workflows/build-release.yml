@@ -10,6 +10,13 @@
 #   UE4SS_DEPS_TOKEN   - optional. A GitHub token for an account linked to Epic Games, needed to
 #                        clone RE-UE4SS's private UEPseudo submodule. Without it, CI ships the
 #                        pinned main.dll files under Packaged/ instead of compiling them.
+#                        It also encrypts the build cache.
+#
+# Build cache: compiling UE4SS takes about 12 minutes, so its build and both mod DLLs are cached,
+# each under a key made from the sources and tools that produced it. Caches of a public repo are not
+# private and UE4SS contains Epic's code, so Tools/ue4ss-cache.ps1 encrypts everything first.
+# A tag can only read caches saved by the default branch, and GitHub deletes caches unused for 7 days:
+# runs on master fill the cache for releases, and the schedule below keeps it alive.
 name: Build and release
 
 on:
@@ -17,6 +24,8 @@ on:
     branches: ["**"]
     tags: ["v*"]
   pull_request:
+  schedule:
+    - cron: "17 5 */5 * *" # keeps the build cache from expiring; runs on the default branch only
   workflow_dispatch:
     inputs:
       publish:
@@ -40,6 +49,7 @@ jobs:
   build-native:
     name: Build SDF + ProximityVoice (UE4SS C++)
     runs-on: windows-2022
+    timeout-minutes: 60
     env:
       UE4SS_DEPS_TOKEN: ${{ secrets.UE4SS_DEPS_TOKEN }}
     outputs:
@@ -50,46 +60,137 @@ jobs:
         with:
           submodules: false
 
-      - name: Fetch pinned submodules (UE4SS needs the Epic-linked token)
-        if: env.UE4SS_DEPS_TOKEN != ''
-        shell: bash
-        run: |
-          git config --global url."https://x-access-token:${UE4SS_DEPS_TOKEN}@github.com/".insteadOf "git@github.com:"
-          git config --global --add url."https://x-access-token:${UE4SS_DEPS_TOKEN}@github.com/".insteadOf "https://github.com/"
-          git submodule update --init --recursive --depth 1 SDF/libs/UTF-N SDF/libs/tomlplusplus third_party/RE-UE4SS-v4
-
-      - name: Install pinned toolchain
-        if: env.UE4SS_DEPS_TOKEN != ''
-        shell: bash
-        run: |
-          rustup toolchain install "$RUST_VERSION" --profile minimal
-          rustup default "$RUST_VERSION"
-          python -m pip install "ninja==$NINJA_VERSION"
-
       - uses: ilammy/msvc-dev-cmd@a102174a2b586eec2ea151a69e6fd14404a8ce7c # v1.13.0
         if: env.UE4SS_DEPS_TOKEN != ''
         with:
           arch: x64
 
-      - name: Configure and build
+      # Submodule commits are part of the trees hashed here, so a new pin is a new key.
+      - name: Compute cache keys
+        id: keys
         if: env.UE4SS_DEPS_TOKEN != ''
+        shell: bash
+        run: |
+          hash() { for p in "$@"; do git rev-parse "HEAD:$p"; done | sha256sum | cut -c1-16; }
+          token=$(pwsh -NoProfile -File Tools/ue4ss-cache.ps1 id)
+          ue4ss="ue4ss-$token-msvc$VCToolsVersion-rust$RUST_VERSION-$(hash third_party/RE-UE4SS-v4 Tools/ue4ss-cache.ps1)"
+          {
+            echo "ue4ss=$ue4ss"
+            echo "sdf=sdf-$(hash SDF/CMakeLists.txt SDF/cmake SDF/include SDF/libs SDF/src .github/workflows/build-release.yml)-$ue4ss"
+            echo "pv=pv-$(hash ProximityVoice/CMakeLists.txt ProximityVoice/ue4ss_mod ProximityVoice/native SDF/cmake .github/workflows/build-release.yml)-$ue4ss"
+          } | tee -a "$GITHUB_OUTPUT"
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache-ue4ss
+        if: env.UE4SS_DEPS_TOKEN != ''
+        with:
+          path: cache/ue4ss.7z
+          key: ${{ steps.keys.outputs.ue4ss }}
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache-sdf
+        if: env.UE4SS_DEPS_TOKEN != ''
+        with:
+          path: cache/sdf.7z
+          key: ${{ steps.keys.outputs.sdf }}
+
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache-proximity_voice
+        if: env.UE4SS_DEPS_TOKEN != ''
+        with:
+          path: cache/proximity_voice.7z
+          key: ${{ steps.keys.outputs.pv }}
+
+      - name: Decrypt cached builds
+        id: unpack
+        if: env.UE4SS_DEPS_TOKEN != ''
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force cache | Out-Null
+          foreach ($c in @(
+              ('ue4ss', 'cache/ue4ss.7z', 'ue4ss', 'ue4ss/Game__Shipping__Win64/lib/UE4SS.lib'),
+              ('sdf', 'cache/sdf.7z', 'out/sdf', 'out/sdf/main.dll'),
+              ('pv', 'cache/proximity_voice.7z', 'out/proximity_voice', 'out/proximity_voice/main.dll'))) {
+            $hit = $false
+            if (Test-Path $c[1]) {
+              ./Tools/ue4ss-cache.ps1 unpack -Path $c[1] -Out $c[2]
+              $hit = $LASTEXITCODE -eq 0 -and (Test-Path $c[3])
+            }
+            Write-Host "$($c[0]) cached: $hit"
+            "$($c[0])=$("$hit".ToLower())" >> $env:GITHUB_OUTPUT
+          }
+          exit 0
+
+      - name: Fetch pinned submodules (UE4SS needs the Epic-linked token)
+        if: env.UE4SS_DEPS_TOKEN != '' && (steps.unpack.outputs.sdf != 'true' || steps.unpack.outputs.pv != 'true')
+        shell: bash
+        run: |
+          git config --global url."https://x-access-token:${UE4SS_DEPS_TOKEN}@github.com/".insteadOf "git@github.com:"
+          git config --global --add url."https://x-access-token:${UE4SS_DEPS_TOKEN}@github.com/".insteadOf "https://github.com/"
+          git submodule update --init --recursive --depth 1 SDF/libs/UTF-N SDF/libs/tomlplusplus third_party/RE-UE4SS-v4
+          python -m pip install "ninja==$NINJA_VERSION"
+
+      - name: Build UE4SS
+        if: env.UE4SS_DEPS_TOKEN != '' && steps.unpack.outputs.ue4ss != 'true' && (steps.unpack.outputs.sdf != 'true' || steps.unpack.outputs.pv != 'true')
         # Not bash: Git Bash puts its coreutils /usr/bin/link.exe ahead of MSVC's link.exe,
         # which breaks the Rust (patternsleuth) build inside UE4SS.
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $ue4ss = "$env:GITHUB_WORKSPACE/third_party/RE-UE4SS-v4"
-          cmake -S SDF -B build -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 "-DUE4SS_ROOT=$ue4ss" -DSDF_USE_PREBUILT_UE4SS=OFF
+          rustup toolchain install $env:RUST_VERSION --profile minimal
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cmake --build build --target SDF
+          rustup default $env:RUST_VERSION
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cmake -S ProximityVoice -B build-pv -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 "-DUE4SS_ROOT=$ue4ss"
+          cmake -S SDF -B build-ue4ss -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 "-DUE4SS_ROOT=$env:GITHUB_WORKSPACE/third_party/RE-UE4SS-v4" -DSDF_USE_PREBUILT_UE4SS=OFF
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cmake --build build-pv --target ProximityVoice
+          cmake --build build-ue4ss --target UE4SS
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          New-Item -ItemType Directory -Force out/sdf, out/proximity_voice | Out-Null
-          Copy-Item build/bin/main.dll out/sdf/main.dll
-          Copy-Item build-pv/bin/main.dll out/proximity_voice/main.dll
+          ./Tools/ue4ss-cache.ps1 stage -Path build-ue4ss -Out ue4ss
+          ./Tools/ue4ss-cache.ps1 pack -Path ue4ss -Out cache/ue4ss.7z
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: env.UE4SS_DEPS_TOKEN != '' && steps.unpack.outputs.ue4ss != 'true' && (steps.unpack.outputs.sdf != 'true' || steps.unpack.outputs.pv != 'true') && !startsWith(github.ref, 'refs/tags/')
+        with:
+          path: cache/ue4ss.7z
+          key: ${{ steps.keys.outputs.ue4ss }}
+
+      - name: Build SDF
+        if: env.UE4SS_DEPS_TOKEN != '' && steps.unpack.outputs.sdf != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          cmake -S SDF -B build-sdf -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 "-DUE4SS_ROOT=$env:GITHUB_WORKSPACE/third_party/RE-UE4SS-v4" "-DUE4SS_PREBUILT_DIR=$env:GITHUB_WORKSPACE/ue4ss"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build-sdf --target SDF
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force out/sdf | Out-Null
+          Copy-Item build-sdf/bin/main.dll out/sdf/main.dll
+          ./Tools/ue4ss-cache.ps1 pack -Path out/sdf -Out cache/sdf.7z
+
+      - name: Build ProximityVoice
+        if: env.UE4SS_DEPS_TOKEN != '' && steps.unpack.outputs.pv != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          cmake -S ProximityVoice -B build-proximity_voice -G Ninja -DCMAKE_BUILD_TYPE=Game__Shipping__Win64 "-DUE4SS_ROOT=$env:GITHUB_WORKSPACE/third_party/RE-UE4SS-v4" "-DUE4SS_PREBUILT_DIR=$env:GITHUB_WORKSPACE/ue4ss"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build build-proximity_voice --target ProximityVoice
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force out/proximity_voice | Out-Null
+          Copy-Item build-proximity_voice/bin/main.dll out/proximity_voice/main.dll
+          ./Tools/ue4ss-cache.ps1 pack -Path out/proximity_voice -Out cache/proximity_voice.7z
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: env.UE4SS_DEPS_TOKEN != '' && steps.unpack.outputs.sdf != 'true' && !startsWith(github.ref, 'refs/tags/')
+        with:
+          path: cache/sdf.7z
+          key: ${{ steps.keys.outputs.sdf }}
+
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: env.UE4SS_DEPS_TOKEN != '' && steps.unpack.outputs.pv != 'true' && !startsWith(github.ref, 'refs/tags/')
+        with:
+          path: cache/proximity_voice.7z
+          key: ${{ steps.keys.outputs.pv }}
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: env.UE4SS_DEPS_TOKEN != ''
@@ -110,6 +211,7 @@ jobs:
   package:
     name: Validate and package
     needs: build-native
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -143,11 +245,16 @@ jobs:
           path: native
 
       - name: Package zips
+        env:
+          BUILT: ${{ needs.build-native.outputs.built }}
         run: |
           args=()
-          for key in sdf proximity_voice; do
-            if [ -f "native/$key/main.dll" ]; then args+=(--dll "$key=native/$key/main.dll"); fi
-          done
+          if [ "$BUILT" = true ]; then
+            for key in sdf proximity_voice; do
+              test -f "native/$key/main.dll" || { echo "::error::The build has no $key/main.dll"; exit 1; }
+              args+=(--dll "$key=native/$key/main.dll")
+            done
+          fi
           python3 Tools/package.py --out dist "${args[@]}"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -187,20 +294,29 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       mods: ${{ steps.m.outputs.mods }}
+      changelog: ${{ steps.m.outputs.changelog }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      # Only mods whose version changed since the previous tag, so unchanged files are not re-uploaded.
+      # Only mods whose version changed since the last published release, so unchanged files are not
+      # re-uploaded. Not the last tag: its run may have failed or been cancelled.
       - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          prev=$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_SHA^")
+          prev=$(gh release list --exclude-drafts --limit 20 --json tagName \
+            --jq "[.[].tagName | select(. != \"$GITHUB_REF_NAME\")][0]")
+          echo "Previous release: $prev"
           git show "$prev:release.json" > "$RUNNER_TEMP/prev.json"
-          mods=$(jq -c --slurpfile prev "$RUNNER_TEMP/prev.json" '
-            ($prev[0].mods | map({(.key): .version}) | add) as $old
-            | [.mods[] | select(.nexus_file_version_id != "" and .version != $old[.key])]' release.json)
-          echo "Uploading: $(jq -r 'map(.key + " " + .version) | join(", ")' <<< "$mods")"
-          echo "mods=$mods" >> "$GITHUB_OUTPUT"
+          mods=$(python3 Tools/package.py --nexus-mods "$RUNNER_TEMP/prev.json")
+          echo "Uploading: $mods"
+          {
+            echo "mods=$mods"
+            echo "changelog<<__CHANGELOG__"
+            python3 Tools/package.py --nexus-changelog "$RUNNER_TEMP/prev.json"
+            echo "__CHANGELOG__"
+          } >> "$GITHUB_OUTPUT"
 
   nexus:
     name: Nexus upload (${{ matrix.mod.display_name }})
@@ -240,16 +356,6 @@ jobs:
             "https://api.nexusmods.com/v3/games/$GAME/mod-file-versions/$FILE_VERSION" | jq -er '.data.file.id')
           echo "id=$id" >> "$GITHUB_OUTPUT"
 
-      - name: Changelog for the primary file
-        id: notes
-        if: matrix.mod.nexus_primary
-        run: |
-          {
-            echo "text<<__CHANGELOG__"
-            cat CHANGELOG.md
-            echo "__CHANGELOG__"
-          } >> "$GITHUB_OUTPUT"
-
       - uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
         with:
           api_key: ${{ secrets.NEXUSMODS_API_KEY }}
@@ -262,5 +368,5 @@ jobs:
           archive_existing_version: true
           primary_mod_manager_download: ${{ matrix.mod.nexus_primary }}
           update_mod_version: ${{ matrix.mod.nexus_primary }}
-          mod_id: ${{ matrix.mod.nexus_primary && '39505109188824' || '' }}
-          changelog: ${{ steps.notes.outputs.text }}
+          mod_id: ${{ (matrix.mod.nexus_primary || matrix.mod.post_changelog) && '39505109188824' || '' }}
+          changelog: ${{ matrix.mod.post_changelog && needs.nexus-matrix.outputs.changelog || '' }}

@@ -1,9 +1,13 @@
-# Import a previously built UE4SS.dll/.lib so SDF does not add_subdirectory(RE-UE4SS).
-# Requires one bootstrap build in this CMAKE_BINARY_DIR (UE4SS.lib + FetchContent _deps).
+# Import a previously built UE4SS.dll/.lib so a mod does not add_subdirectory(RE-UE4SS).
+# UE4SS_PREBUILT_DIR holds UE4SS.lib and the FetchContent _deps headers: a bootstrap build dir
+# (the default is this CMAKE_BINARY_DIR), or the output of "Tools/ue4ss-cache.ps1 stage".
 
 function(sdf_import_prebuilt_ue4ss)
-    set(_implib "${CMAKE_BINARY_DIR}/Game__Shipping__Win64/lib/UE4SS.lib")
-    set(_dll "${CMAKE_BINARY_DIR}/Game__Shipping__Win64/bin/UE4SS.dll")
+    if(NOT UE4SS_PREBUILT_DIR)
+        set(UE4SS_PREBUILT_DIR "${CMAKE_BINARY_DIR}")
+    endif()
+    set(_implib "${UE4SS_PREBUILT_DIR}/Game__Shipping__Win64/lib/UE4SS.lib")
+    set(_dll "${UE4SS_PREBUILT_DIR}/Game__Shipping__Win64/bin/UE4SS.dll")
     if(NOT EXISTS "${_implib}")
         message(FATAL_ERROR "Missing ${_implib}. Run SDF/build.sh --bootstrap once.")
     endif()
@@ -92,26 +96,26 @@ function(sdf_import_prebuilt_ue4ss)
             "${UE4SS_ROOT}/deps/first/MProgram/include"
             "${UE4SS_ROOT}/deps/first/ScopedTimer/include"
             "${UE4SS_ROOT}/deps/first/Profiler/include"
-            "${CMAKE_BINARY_DIR}/_deps/fmt-src/include"
-            "${CMAKE_BINARY_DIR}/_deps/glaze-src/include"
-            "${CMAKE_BINARY_DIR}/_deps/imgui-src"
-            "${CMAKE_BINARY_DIR}/_deps/imguitextedit-src"
-            "${CMAKE_BINARY_DIR}/_deps/iconfontcppheaders-src"
-            "${CMAKE_BINARY_DIR}/_deps/glfw-src/include"
-            "${CMAKE_BINARY_DIR}/_deps/polyhook2-src"
-            "${CMAKE_BINARY_DIR}/_deps/zydis-src/include"
-            "${CMAKE_BINARY_DIR}/_deps/zydis-build"
-            "${CMAKE_BINARY_DIR}/_deps/zydis-src/src"
-            "${CMAKE_BINARY_DIR}/_deps/zydis-src/dependencies/zycore/include"
-            "${CMAKE_BINARY_DIR}/_deps/zydis-build/zycore"
-            "${CMAKE_BINARY_DIR}/_deps/zydis-src/dependencies/zycore/src"
-            "${CMAKE_BINARY_DIR}/_deps/polyhook2-src/asmtk/src"
-            "${CMAKE_BINARY_DIR}/_deps/polyhook2-src/asmjit/src"
+            "${UE4SS_PREBUILT_DIR}/_deps/fmt-src/include"
+            "${UE4SS_PREBUILT_DIR}/_deps/glaze-src/include"
+            "${UE4SS_PREBUILT_DIR}/_deps/imgui-src"
+            "${UE4SS_PREBUILT_DIR}/_deps/imguitextedit-src"
+            "${UE4SS_PREBUILT_DIR}/_deps/iconfontcppheaders-src"
+            "${UE4SS_PREBUILT_DIR}/_deps/glfw-src/include"
+            "${UE4SS_PREBUILT_DIR}/_deps/polyhook2-src"
+            "${UE4SS_PREBUILT_DIR}/_deps/zydis-src/include"
+            "${UE4SS_PREBUILT_DIR}/_deps/zydis-build"
+            "${UE4SS_PREBUILT_DIR}/_deps/zydis-src/src"
+            "${UE4SS_PREBUILT_DIR}/_deps/zydis-src/dependencies/zycore/include"
+            "${UE4SS_PREBUILT_DIR}/_deps/zydis-build/zycore"
+            "${UE4SS_PREBUILT_DIR}/_deps/zydis-src/dependencies/zycore/src"
+            "${UE4SS_PREBUILT_DIR}/_deps/polyhook2-src/asmtk/src"
+            "${UE4SS_PREBUILT_DIR}/_deps/polyhook2-src/asmjit/src"
     )
     target_include_directories(UE4SS INTERFACE ${_incs})
 
     # UE4SS.lib is an import lib; static deps used by SDF objs are not re-exported.
-    set(_libdir "${CMAKE_BINARY_DIR}/Game__Shipping__Win64/lib")
+    set(_libdir "${UE4SS_PREBUILT_DIR}/Game__Shipping__Win64/lib")
     foreach(_dep LuaRaw fmt PolyHook_2 Zydis Zycore asmjit asmtk DynamicOutput Helpers File Input)
         set(_p "${_libdir}/${_dep}.lib")
         if(NOT EXISTS "${_p}")
@@ -119,6 +123,17 @@ function(sdf_import_prebuilt_ue4ss)
         endif()
         target_link_libraries(UE4SS INTERFACE "${_p}")
     endforeach()
+
+    # A source build passes all of this on through UE4SS's PUBLIC options (its CompilerOptions modules).
+    target_compile_features(UE4SS INTERFACE cxx_std_23)
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+        target_compile_options(UE4SS INTERFACE
+                /utf-8 /permissive- /Zc:lambda /Zc:preprocessor /Zc:inline /Zc:strictStrings
+                /Gy /O2 /Ob2 /DNDEBUG /D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR)
+        target_link_options(UE4SS INTERFACE /INCREMENTAL:NO /OPT:REF /OPT:ICF)
+        target_link_libraries(UE4SS INTERFACE
+                d3dcompiler dxgi d3d11 dbghelp psapi ws2_32 ntdll userenv)
+    endif()
 
     set(SDF_UE4SS_HEADER_INCS
             "${UE4SS_ROOT}/UE4SS/include"
