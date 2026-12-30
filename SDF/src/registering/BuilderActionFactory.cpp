@@ -25,6 +25,10 @@ BuilderActionFactory::BuilderActionFactory(std::string id, const bool modifyMode
     : id(std::move(id)), modifyMode(modifyMode) {
 }
 
+void BuilderActionFactory::setLookupPath(const std::string& path) {
+    lookupPath = path;
+}
+
 void BuilderActionFactory::setRemovePowerText(const bool removePowerText) {
     this->removePowerText = removePowerText;
 }
@@ -112,8 +116,27 @@ USN2BuilderConstructActionData* BuilderActionFactory::registerBuilderAction() co
     if (base == nullptr)
         return nullptr;
 
+    // Actions of cooked plugins are often not resident yet, so a path loads them.
+    USN2BuilderConstructActionData* existing = nullptr;
+    if (modifyMode && !lookupPath.empty()) {
+        const auto path = UtfN::StringToWString(lookupPath);
+        auto* found = UObjectGlobals::StaticFindObject(nullptr, nullptr, path.c_str());
+        if (found == nullptr)
+            found = SoftObjectHelpers::LoadBySoftPath(path);
+        // The setters below assume this class; anything else has no such properties.
+        auto* actionClass = UObjectGlobals::StaticFindObject<UClass*>(
+            nullptr, nullptr, STR("/Script/Subnautica2.SN2BuilderConstructActionData"));
+        if (found != nullptr && (actionClass == nullptr || !found->IsA(actionClass))) {
+            Log::Warning("Builder action {}: {} is not a construct action", id, UtfN::WStringToString(found->GetFullName()));
+            return nullptr;
+        }
+        existing = reinterpret_cast<USN2BuilderConstructActionData*>(found);
+    } else if (modifyMode) {
+        existing = Finders::searchBuilderAction(id);
+    }
+
     const auto action = modifyMode
-        ? Finders::searchBuilderAction(id)
+        ? existing
         : RegistryHelper::FindOrConstructPersistent(base, std::format("DA_{}_ConstructData", id), "BuilderActions");
     if (action == nullptr)
         return nullptr;
@@ -124,15 +147,21 @@ USN2BuilderConstructActionData* BuilderActionFactory::registerBuilderAction() co
         action->SetName_0(*recipe->GetName_0());
         action->SetDescription(*recipe->GetDescription());
         SoftObjectHelpers::CopyObjectProperty(action, L"Thumbnail", recipe);
-        SoftObjectHelpers::CopyValue(action->GetRecipeCategoryProperty(), action->GetRecipeCategoryRaw(), recipe->GetCategoryRaw());
+        if (action->GetRecipeCategoryProperty() != nullptr)
+            SoftObjectHelpers::CopyValue(action->GetRecipeCategoryProperty(), action->GetRecipeCategoryRaw(), recipe->GetCategoryRaw());
+        else
+            Log::Warning("Builder action {}: {} has no RecipeCategory", id, UtfN::WStringToString(action->GetFullName()));
         action->SetRecipe(recipe);
 
-        action->SetDefaultUnlockState(*recipe->GetDefaultRecipeState() == ERecipeState::Unlocked ? EUnlockState::Unlocked : EUnlockState::Locked);
-        action->SetUpdatedUnlockingRequirements(*recipe->GetUpdatedUnlockingRequirements());
+        // An existing action keeps its own unlock rules.
+        if (!modifyMode) {
+            action->SetDefaultUnlockState(*recipe->GetDefaultRecipeState() == ERecipeState::Unlocked ? EUnlockState::Unlocked : EUnlockState::Locked);
+            action->SetUpdatedUnlockingRequirements(*recipe->GetUpdatedUnlockingRequirements());
+        }
     }
 
-    if (modifyMode || secondaryDescription.has_value())
-        action->SetSecondaryDescription(FText(UtfN::StringToWString(secondaryDescription.value_or("Empty")).c_str()));
+    if (secondaryDescription.has_value())
+        action->SetSecondaryDescription(FText(UtfN::StringToWString(*secondaryDescription).c_str()));
 
     if (removePowerText) {
         action->SetPowerDrainText(FText(L""));
@@ -145,9 +174,10 @@ USN2BuilderConstructActionData* BuilderActionFactory::registerBuilderAction() co
 
     if (menuCategory.has_value())
         action->SetCategory(*menuCategory);
-    else
+    else if (!modifyMode)
         action->SetCategory(*base->GetCategory());
-    action->SetEventTag(*base->GetEventTag());
+    if (!modifyMode)
+        action->SetEventTag(*base->GetEventTag());
 
     if (ghostMeshModified) {
         if (ghostMesh != nullptr)
@@ -158,7 +188,7 @@ USN2BuilderConstructActionData* BuilderActionFactory::registerBuilderAction() co
         SoftObjectHelpers::CopyObjectProperty(action, L"GhostMeshOverride", base);
     }
 
-    auto params = *base->GetPlacementParams();
+    auto params = modifyMode ? *action->GetPlacementParams() : *base->GetPlacementParams();
     if (locationSnapSize.has_value()) {
         params.OverrideLocationSnapSize = true;
         params.LocationSnapSize = *locationSnapSize;
@@ -180,11 +210,13 @@ USN2BuilderConstructActionData* BuilderActionFactory::registerBuilderAction() co
     if (ghostCameraOffsetOverride.has_value())
         action->SetGhostCameraOffsetOverride(*ghostCameraOffsetOverride);
 
-    action->SetbSpawnAsDynamicItem(spawnAsDynamic.value_or(true));
+    if (!modifyMode || spawnAsDynamic.has_value())
+        action->SetbSpawnAsDynamicItem(spawnAsDynamic.value_or(true));
     if (deconstructOnly.has_value())
         action->SetbDeconstructOnly(*deconstructOnly);
 
-    if (std::ranges::find(registeredActions, action) == registeredActions.end())
+    // Existing actions already reach the menu; appending them would list them twice.
+    if (!modifyMode && std::ranges::find(registeredActions, action) == registeredActions.end())
         registeredActions.push_back(action);
     RegistryHelper::AddToRegistry(action, "SN2BuilderConstructActionData");
 

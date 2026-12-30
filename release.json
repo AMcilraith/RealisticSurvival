@@ -11,7 +11,7 @@
       "display_name": "SDF Repack",
       "zip": "SDF.zip",
       "source": "Packaged/SN2-DF",
-      "version": "2.0",
+      "version": "2.1",
       "changelog_heading": "SDF Repack",
       "nexus_category": "main",
       "nexus_primary": false,
@@ -24,12 +24,12 @@
       "display_name": "RealisticCraft",
       "zip": "RealisticCraft.zip",
       "source": "Packaged/RealisticCraft",
-      "version": "2.0",
+      "version": "2.1",
       "changelog_heading": "RealisticCraft",
       "nexus_category": "main",
       "nexus_primary": true,
       "nexus_file_version_id": "1303",
-      "description": "Full realistic recipe overhaul. Requires SDF Repack. Delete old ~mods/RealisticCraft paks before updating."
+      "description": "Full realistic recipe overhaul. Requires SDF Repack 2.1. Delete old ~mods/RealisticCraft paks before updating."
     },
     {
       "key": "craft_lite",
@@ -48,12 +48,12 @@
       "display_name": "RealisticCraft Plus",
       "zip": "RealisticCraft_Plus.zip",
       "source": "Packaged/RealisticCraft_Plus",
-      "version": "2.0",
+      "version": "2.1",
       "changelog_heading": "RealisticCraft Plus",
       "nexus_category": "optional",
       "nexus_primary": false,
       "nexus_file_version_id": "1305",
-      "description": "Extra consumables (Oxy-Candle, PFC Emulsion, Cherimoya Smoothie) and Strong Acid recipes. Requires SDF Repack."
+      "description": "Extra consumables (Oxy-Candle Mk II, Thermal Gel, Night-Dive Drops, Expedition Ration and more) and Processor recipes. Requires SDF Repack 2.1."
     },
     {
       "key": "scans",

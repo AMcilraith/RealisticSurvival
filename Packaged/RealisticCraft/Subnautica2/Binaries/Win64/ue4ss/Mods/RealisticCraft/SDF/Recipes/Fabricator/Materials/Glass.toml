@@ -1,4 +1,5 @@
 [[recipe_modify]]
 id = "Glass"
+description = "Aligned Quartz Crystal, pressure-fused. Hard, clear, and structurally tough. Required for optical components and viewports."
 category = "ResourcesRawMaterials"
 ordering_index = 15

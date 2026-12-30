@@ -1,0 +1,17 @@
+# Fabricator / Consumables: the vanilla category split into headings.
+
+[[category]]
+id = "ConsumablesOxygen"
+name = "Oxygen"
+description = "Emergency oxygen sources for long dives."
+crafted_by = "Fabricator"
+parent_category = "Consumables"
+ordering_index = 2
+
+[[category]]
+id = "ConsumablesUtility"
+name = "Utility"
+description = "Single-use field supplies for light, vision and heat protection."
+crafted_by = "Fabricator"
+parent_category = "Consumables"
+ordering_index = 3

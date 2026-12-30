@@ -8,3 +8,8 @@ Titanium = 2
 Celestine = 1
 [[recipe_modify.outputs]]
 AxumWallLamp = 1
+
+# Restores the vanilla scan unlock that the RealisticCraft_P copy of this recipe lost.
+[[recipe_modify.unlocking_rule]]
+set_id = "DefaultRuleSet"
+scan_data = ["AxumWallLamp"]

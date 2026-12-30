@@ -1,5 +1,8 @@
 [[recipe_modify]]
 id = "Pents_To_Biofuel_Block_Processor"
+# Unlock rule in RealisticCraft_P points at a missing asset; Processor-only recipe, so always unlocked.
+DefaultRecipeState = "Unlocked"
+remove_unlocking_rules = true
 category = "ProcessorBiofuel"
 ordering_index = 5
 crafting_time = 120.0

@@ -189,12 +189,23 @@ jobs:
       mods: ${{ steps.m.outputs.mods }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # Only mods whose version changed since the previous tag, so unchanged files are not re-uploaded.
       - id: m
-        run: echo "mods=$(jq -c '[.mods[] | select(.nexus_file_version_id != "")]' release.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          prev=$(git describe --tags --abbrev=0 --match 'v*' "$GITHUB_SHA^")
+          git show "$prev:release.json" > "$RUNNER_TEMP/prev.json"
+          mods=$(jq -c --slurpfile prev "$RUNNER_TEMP/prev.json" '
+            ($prev[0].mods | map({(.key): .version}) | add) as $old
+            | [.mods[] | select(.nexus_file_version_id != "" and .version != $old[.key])]' release.json)
+          echo "Uploading: $(jq -r 'map(.key + " " + .version) | join(", ")' <<< "$mods")"
+          echo "mods=$mods" >> "$GITHUB_OUTPUT"
 
   nexus:
     name: Nexus upload (${{ matrix.mod.display_name }})
     needs: nexus-matrix
+    if: needs.nexus-matrix.outputs.mods != '[]'
     runs-on: ubuntu-24.04
     environment: nexus
     strategy:

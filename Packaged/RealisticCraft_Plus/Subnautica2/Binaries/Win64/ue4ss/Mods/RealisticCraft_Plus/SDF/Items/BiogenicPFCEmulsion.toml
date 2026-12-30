@@ -3,14 +3,14 @@
 [[item_type]]
 id = "BiogenicPFCEmulsion"
 name = "Biogenic PFC Emulsion"
-description = "A liquid-breathing emulsion made from local bio-proteins that damages tissue, but provides a critical burst of emergency oxygen. Inhale through nose for maximum effect."
+description = "A liquid-breathing emulsion cultured from local bio-proteins. Floods the lungs with dissolved oxygen for a critical emergency supply. Damages tissue in the process. Inhale through the nose for maximum effect."
 template = "Water"
 published = true
 use_from_inventory = true
 equipment_slot = "Character.Slot.Tool"
 pickup_cue_tag = "GameplayCue.Pickup.Liquid"
 drop_cue_tag = "GameplayCue.Drop.Liquid"
-icon = "FILE MOD Icons/T_Alcohol_Icon.png"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_PFCEmulsion_Ic.T_PFCEmulsion_Ic"
 
 [[item_type.adaptation]]
 tag = "Stomach.RequiredToConsume"

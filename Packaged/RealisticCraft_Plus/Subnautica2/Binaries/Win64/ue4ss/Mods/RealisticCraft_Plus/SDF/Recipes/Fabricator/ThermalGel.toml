@@ -1,0 +1,17 @@
+[[recipe]]
+id = "ThermalGel"
+name = "Thermal Gel"
+description = "Mineral-loaded Medigel spread over the suit. Reflects extreme heat for a short time."
+category = "ConsumablesUtility"
+DefaultRecipeState = "Unlocked"
+published = true
+ordering_index = 5002
+icon = "ITEM ThermalGel"
+
+[[recipe.ingredients]]
+AcidAnemone_Medigel = 2
+Quartz = 1
+Salt = 1
+
+[[recipe.outputs]]
+ThermalGel = 1

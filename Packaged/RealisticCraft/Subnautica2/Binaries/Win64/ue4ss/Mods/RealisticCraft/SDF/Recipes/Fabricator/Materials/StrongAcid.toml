@@ -1,5 +1,6 @@
 [[recipe_modify]]
 id = "StrongAcid"
+description = "Concentrated acid pressed from the acidic nodules of Necrolei Buds. Catalysed with Lead. Dangerous and toxic. Useful for metal stripping, etching electronics and advanced fabrication."
 name = "Strong Acid \n(from Necrolei Bud, Lead)"
 category = "ResourcesBasicMaterials"
 ordering_index = 1

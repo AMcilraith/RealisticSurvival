@@ -1,6 +1,7 @@
 [[recipe_modify]]
 id = "Pavlova"
-category = "SustenanceSalads"
+description = "Deepwing roe whipped with Sugar Analog, set with Medigel and topped with Cherimoya. Excellent nutrition and hydration. Lead content within recommended limits."
+category = "SustenanceMeals"
 ordering_index = 1000
 crafting_time = 5.0
 [[recipe_modify.ingredients]]

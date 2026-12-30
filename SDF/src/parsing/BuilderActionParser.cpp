@@ -79,6 +79,9 @@ void BuilderActionParser::parseFile(const std::string &mod, const std::string &f
         return;
     }
 
+    if (table.contains("path") && table["path"].is_string())
+        factory.setLookupPath(table["path"].as_string()->get());
+
     if (table.contains("secondary_description") && table["secondary_description"].is_string())
         factory.setSecondaryDescription(table["secondary_description"].as_string()->get());
 

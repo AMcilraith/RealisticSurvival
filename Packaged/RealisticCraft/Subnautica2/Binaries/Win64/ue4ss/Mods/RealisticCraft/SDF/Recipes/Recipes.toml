@@ -26,11 +26,11 @@ category = "PersonalTool"
 
 [[recipe_modify]]
 id = "FirstAidKit_Enhanced"
-category = "Consumables"
+category = "ConsumablesHealth"
 
 [[recipe_modify]]
 id = "BasicFirstAidKit"
-category = "Consumables"
+category = "ConsumablesHealth"
 
 [[recipe_modify]]
 id = "BuilderTool"
@@ -59,7 +59,7 @@ category = "SustenanceProcessedFood"
 
 [[recipe_modify]]
 id = "EnameledGlass"
-category = "ResourcesRawMaterials"
+category = "ResourcesAdvancedMaterials"
 
 [[recipe_modify]]
 id = "Fiber"
@@ -124,7 +124,7 @@ category = "SustenanceSalads"
 
 [[recipe_modify]]
 id = "Pavlova"
-category = "SustenanceSalads"
+category = "SustenanceMeals"
 
 [[recipe_modify]]
 id = "PowerCell"
@@ -425,7 +425,7 @@ category = "BuilderBaseObject_Power"
 
 [[recipe_modify]]
 id = "PowerTransmitter"
-category = "BuilderTool_Carryable_Category"
+category = "BuilderPowerExternalCategory"
 
 [[recipe_modify]]
 id = "Processor"
@@ -477,7 +477,7 @@ category = "BuilderFurniture_Tailing_Category"
 
 [[recipe_modify]]
 id = "Tailing_Chest"
-category = "BuilderFurniture_Tailing_Category"
+category = "BuilderBaseObject_Storage"
 
 [[recipe_modify]]
 id = "Tailing_Jar"
@@ -583,7 +583,7 @@ category = "ProcessorAlternateRecipes"
 
 [[recipe_modify]]
 id = "PlasteelIngot_Processor"
-category = "Processor_ValuableIngots"
+category = "Processor_SpecialisedIngots"
 
 [[recipe_modify]]
 id = "Salt_To_Glass_Processor"
@@ -661,3 +661,6 @@ category = "Vehicles"
 id = "Tadpole_ScoutRay_Chassis"
 category = "Vehicles"
 
+[[recipe_modify]]
+id = "Flare"
+category = "ConsumablesUtility"

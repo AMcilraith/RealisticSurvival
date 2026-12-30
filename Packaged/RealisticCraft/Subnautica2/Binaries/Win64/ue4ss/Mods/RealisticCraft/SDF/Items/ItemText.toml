@@ -429,7 +429,7 @@ description = "Edible though insubstantial fish. The specimen's charge crystal i
 [[item_type_modify]]
 id = "StrongAcid"
 path = "/Game/Data/ItemType/DA_StrongAcid_ItemType.DA_StrongAcid_ItemType"
-description = "Concentrated acid derived from Necrolei Cysts, or synthesized from sulfur and gold. Catalysed with Lead. Dangerous and Toxic. Useful for metal stripping and advanced fabrication."
+description = "Concentrated acid derived from Necrolei Buds or Pents, or synthesized from Sulfur and Gold. Catalysed with Lead. Dangerous and toxic. Useful for metal stripping, etching electronics and advanced fabrication."
 
 [[item_type_modify]]
 id = "Strontium"
@@ -551,6 +551,7 @@ name = "Tailing Barrel"
 
 [[item_type_modify]]
 id = "Tailing_Chest"
+description = "Large Titanium storage chest in the Tailing style common across Proteus. Can be constructed in water. Contents remain your own problem."
 path = "/Game/Data/ItemType/BaseBuilding/BaseObjects/Tailing/DA_Tailing_Chest_ItemType.DA_Tailing_Chest_ItemType"
 name = "Tailing Chest"
 

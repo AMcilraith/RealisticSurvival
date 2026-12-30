@@ -7,3 +7,8 @@ DuplicatesBuilderActionData = true
 Fiber = 2
 [[recipe_modify.outputs]]
 Tailing_Rug = 1
+
+# Restores the vanilla scan unlock that the RealisticCraft_P copy of this recipe lost.
+[[recipe_modify.unlocking_rule]]
+set_id = "DefaultRuleSet"
+scan_data = ["Tailing_Rug"]

@@ -1,0 +1,15 @@
+[[item_type]]
+id = "OxyCandleMk2"
+name = "Oxy-Candle Mk II"
+description = "An Oxy-Candle rebuilt around a denser Lithium and Sulfur core with an electronic igniter. Single use. Releases far more O2 than the standard model."
+template = "FirstAidKit_Basic"
+published = true
+use_from_inventory = true
+tool = true
+equipment_slot = "Character.Slot.Tool"
+pickup_cue_tag = "GameplayCue.Pickup.Plastic"
+drop_cue_tag = "GameplayCue.Drop.Plastic"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_OxyCandle2_Ico.T_OxyCandle2_Ico"
+
+[[item_type.replace_tunable_data]]
+Oxygen = 150.0

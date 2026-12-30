@@ -408,6 +408,7 @@ New and modified entries are added to `registeredDatabankEntries`, which the `Ge
 | `template` | string item id | Create: the base class. Modify: copies consume/gameplay data from it (`ItemTypeFactory.cpp:143-147,231-234`). Note that the Transient clone is `Template=nullptr`; specific fields are copied explicitly (`:208-230`) |
 | `type_tag`, `equipment_slot`, `pickup_cue_tag`, `drop_cue_tag` | string (gameplay tag) | Create default `type_tag` = `ItemType.Custom.<id>` (`:244-247`) |
 | `use_from_inventory`, `tool`, `published` | bool | |
+| `consume_effects` | string array | GameplayEffect class paths applied on use, for example `"/Game/X/GE_Y.GE_Y_C"`. Replaces the list copied from `template`; `[]` clears it. A path that does not load is skipped with a warning |
 | `icon` | string (§8) | |
 | `actor_path` | string class path | `ActorClass` |
 | `tunable_data` | inline table `{Food = 20.0}` or array of tables | **Merges** keys in modify mode. Create mode replaces (`MapHelpers::ApplyTunableData`, `ItemTypeFactory.cpp:265-273`) |
@@ -420,13 +421,10 @@ New and modified entries are added to `registeredDatabankEntries`, which the `Ge
 
 ### 7.3 Builder actions: `[[builder_action]]`, `[[builder_action_modify]]` (`parsing/BuilderActionParser.cpp`)
 
-Keys: `id` (req), `recipe` (req on create; copies the recipe's name, description, thumbnail, category, `DefaultRecipeState` and **unlock rules**, `BuilderActionFactory.cpp:123-132`), `secondary_description`, `power_drain`, `power_generation` (alias `power_gain`), `remove_power_text` (bool), `ghost_mesh` (soft path), `category` (`sculpt`, `base`, `world`, `interior`, `predefined`), `spawn_as_dynamic`, `deconstruct_only`, `render_ghost_overlay_separately`, `use_ghost_camera_offset_override` (bools), `ghost_camera_offset`, `location_snap_size`, `interact_distance` (**floats**), `snapping` (`freeform`, `base`, `none`).
+Keys: `id` (req), `path` (modify only: explicit object path to find or soft-load), `recipe` (req on create; on modify copies everything here except the unlock state and rules; copies the recipe's name, description, thumbnail, category, `DefaultRecipeState` and **unlock rules**, `BuilderActionFactory.cpp:123-132`), `secondary_description`, `power_drain`, `power_generation` (alias `power_gain`), `remove_power_text` (bool), `ghost_mesh` (soft path), `category` (`sculpt`, `base`, `world`, `interior`, `predefined`), `spawn_as_dynamic`, `deconstruct_only`, `render_ghost_overlay_separately`, `use_ghost_camera_offset_override` (bools), `ghost_camera_offset`, `location_snap_size`, `interact_distance` (**floats**), `snapping` (`freeform`, `base`, `none`).
 
 Modify-mode caveats (`registering/BuilderActionFactory.cpp`):
-* Without `secondary_description`, it is set to `"Empty"` (`:134-135`).
-* Without `category`, the menu category is reset to the template's (`:146-149`).
-* Placement params are rebuilt from the template (`:161`).
-* `bSpawnAsDynamicItem` defaults to `true` (`:183`).
+* Changes only the keys you give, on top of the existing action. Unlock rules, menu category, event tag, placement params and `bSpawnAsDynamicItem` are kept.
 * `power_drain` wins over `power_generation` (`:137-144`).
 
 ---
@@ -438,9 +436,10 @@ Modify-mode caveats (`registering/BuilderActionFactory.cpp`):
 | `DEFAULT` | `T_DefaultImage` |
 | `ITEM <itemId>` | The item's already-loaded Thumbnail. Recipes handle `ITEM` themselves (§3.1) |
 | `PATH <object path>` | `StaticFindObject`, then a soft-load |
-| `FILE MOD <rel>` | Prefers a cooked `/Game/Mods/<Mod>/…/T_<stem>`. Otherwise imports the PNG from `ue4ss/Mods/<Mod>/<rel>` |
-| `FILE SDF <rel>` | Imports from `ue4ss/Mods/<Mod>/SDF/<rel>` |
-| `FILE UE4SS <rel>` | Imports from `ue4ss/<rel>` |
+| `FILE <rel>` | Imports the PNG from `ue4ss/Mods/<Mod>/<rel>`. **Not recommended:** the texture lives on `/Engine/Transient`, which the UI cannot load, and this is the likely cause of a crash when the inventory opens. Use a cooked texture with `PATH`. Uses a cooked `/Game/Mods/<Mod>/Icons/T_<stem>` only if the PNG is missing |
+| `FILE MOD <rel>` | Same as `FILE <rel>` |
+| `FILE SDF <rel>` | Imports from `ue4ss/Mods/<Mod>/SDF/<rel>`. Same crash risk as `FILE <rel>` |
+| `FILE UE4SS <rel>` | Imports from `ue4ss/<rel>`. Same crash risk as `FILE <rel>` |
 
 ---
 

@@ -3,6 +3,7 @@
 
 [[item_modify]]
 id = "HalfmoonJerky"
+description = "Halfmoon and Geordie strips cured in Salt and Lucifer Rotsac oils. Dry, dense and shelf-stable. Chew thoroughly. Then keep chewing."
 path = "/Game/Data/ItemType/DA_HalfmoonJerky_ItemType.DA_HalfmoonJerky_ItemType"
 
 [[item_modify.tunable_data]]

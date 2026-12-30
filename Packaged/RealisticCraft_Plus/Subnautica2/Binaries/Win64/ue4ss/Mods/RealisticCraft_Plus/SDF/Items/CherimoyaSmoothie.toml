@@ -10,7 +10,7 @@ use_from_inventory = true
 equipment_slot = "Character.Slot.Tool"
 pickup_cue_tag = "GameplayCue.Pickup.Liquid"
 drop_cue_tag = "GameplayCue.Drop.Liquid"
-icon = "FILE MOD Icons/T_Smoothie_Icon.png"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_Smoothie_Icon2.T_Smoothie_Icon2"
 
 [[item_type.adaptation]]
 tag = "Stomach.RequiredToConsume"

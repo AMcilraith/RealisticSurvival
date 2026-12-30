@@ -1,6 +1,7 @@
 [[recipe_modify]]
 id = "EnameledGlass"
-category = "ResourcesRawMaterials"
+description = "Celestine Glass fused with crushed Enamel. Structural reinforcement increases barometric tolerance. Required for deep-water viewports."
+category = "ResourcesAdvancedMaterials"
 ordering_index = 25
 [[recipe_modify.ingredients]]
 Celestine = 4

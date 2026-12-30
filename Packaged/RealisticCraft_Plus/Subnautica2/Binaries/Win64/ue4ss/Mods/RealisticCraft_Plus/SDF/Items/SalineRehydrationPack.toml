@@ -1,0 +1,15 @@
+[[item_type]]
+id = "SalineRehydrationPack"
+name = "Saline Rehydration Pack"
+description = "Balanced water, salt and sugar solution in a sealed field pouch. Restores fluids far faster than water alone and eases minor injuries."
+template = "IsotonicDrink"
+published = true
+use_from_inventory = true
+equipment_slot = "Character.Slot.Tool"
+pickup_cue_tag = "GameplayCue.Pickup.Liquid"
+drop_cue_tag = "GameplayCue.Drop.Liquid"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_Saline_Pack_Ic.T_Saline_Pack_Ic"
+
+[[item_type.replace_tunable_data]]
+Water = 90.0
+Health = 10.0

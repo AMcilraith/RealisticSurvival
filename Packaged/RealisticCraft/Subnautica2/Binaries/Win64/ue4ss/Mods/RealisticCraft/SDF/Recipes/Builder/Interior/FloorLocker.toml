@@ -9,3 +9,8 @@ Titanium = 4
 Quartz = 1
 [[recipe_modify.outputs]]
 FloorLocker = 1
+
+# Restores the vanilla scan unlock that the RealisticCraft_P copy of this recipe lost.
+[[recipe_modify.unlocking_rule]]
+set_id = "DefaultRuleSet"
+scan_data = ["BasePiece_FloorLocker"]

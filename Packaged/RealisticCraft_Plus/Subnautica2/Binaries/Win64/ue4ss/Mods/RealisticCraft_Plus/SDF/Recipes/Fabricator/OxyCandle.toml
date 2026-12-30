@@ -2,7 +2,7 @@
 id = "OxyCandle"
 name = "Oxy-Candle"
 description = "A portable, single-use chemical oxygen generator. Rapidly produces a concentrated stream of breathable O2 directly into your reserves without using a thermal flame."
-category = "Consumables"
+category = "ConsumablesOxygen"
 DefaultRecipeState = "Unlocked"
 published = true
 remove_unlocking_rules = true
@@ -12,9 +12,8 @@ ordering_index = 5000
 [[recipe.ingredients]]
 Titanium = 1
 Quartz = 1
-Lithium = 1
+Gold = 1
 FiberMesh = 1
-WiringKit = 1
 FalseOysterRaion_Nodule = 1
 
 [[recipe.outputs]]

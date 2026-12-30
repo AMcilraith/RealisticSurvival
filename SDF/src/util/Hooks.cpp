@@ -10,8 +10,10 @@
 #include "Log.hpp"
 #include "registering/BuilderActionFactory.hpp"
 #include "registering/DatabankEntryFactory.hpp"
+#include "registering/ItemTypeFactory.hpp"
 #include "registering/RecipeFactory.hpp"
 #include "registering/ScanDataFactory.hpp"
+#include "sdk/ScriptArrayHelpers.hpp"
 #include "UObjectGlobals.hpp"
 #include "UFunctionStructs.hpp"
 #include "CoreUObject/UObject/UnrealType.hpp"
@@ -217,6 +219,8 @@ void Hooks::RegisterHooks() {
         reinterpret_cast<uint64_t>(&GetScanDataHook),
         reinterpret_cast<uint64_t*>(&originalGetScanData),
         getScanDataHook, "ScanData", moduleBase);
+
+    RegisterDataAssetHook();
 }
 
 void Hooks::UnregisterHooks() {
@@ -224,185 +228,266 @@ void Hooks::UnregisterHooks() {
     SafeUnhook(getBuilderActionsHook, "BuilderActions");
     SafeUnhook(getDatabankEntriesHook, "DatabankEntries");
     SafeUnhook(getScanDataHook, "ScanData");
-    UnregisterBlueprintUIHooks();
+    UnregisterDataAssetHook();
+    UnregisterIconHooks();
 }
 
 namespace {
 
-struct BlueprintHookEntry {
-    UFunction* Function;
-    std::pair<int, int> HookIds;
+UFunction* g_DataAssetFunction = nullptr;
+std::pair<int, int> g_DataAssetHookIds{};
+
+/** Reflected FName fields of FAssetData that identify an asset. */
+struct AssetDataFields {
+    FProperty* PackageName = nullptr;
+    FProperty* PackagePath = nullptr;
+    FProperty* AssetName = nullptr;
+    FProperty* ClassPath = nullptr;
+    FProperty* ClassPackageName = nullptr;
+    FProperty* ClassAssetName = nullptr;
+
+    explicit AssetDataFields(FProperty* element) {
+        auto* assetData = CastField<FStructProperty>(element);
+        if (!assetData || !assetData->GetStruct().Get())
+            return;
+        auto* assetStruct = assetData->GetStruct().Get();
+        PackageName = assetStruct->GetPropertyByName(L"PackageName");
+        PackagePath = assetStruct->GetPropertyByName(L"PackagePath");
+        AssetName = assetStruct->GetPropertyByName(L"AssetName");
+        ClassPath = assetStruct->GetPropertyByName(L"AssetClassPath");
+        auto* classPath = CastField<FStructProperty>(ClassPath);
+        if (!classPath || !classPath->GetStruct().Get())
+            return;
+        ClassPackageName = classPath->GetStruct().Get()->GetPropertyByName(L"PackageName");
+        ClassAssetName = classPath->GetStruct().Get()->GetPropertyByName(L"AssetName");
+    }
+
+    [[nodiscard]] bool IsComplete() const {
+        return PackageName && PackagePath && AssetName && ClassPackageName && ClassAssetName;
+    }
 };
 
-static std::vector<BlueprintHookEntry> g_BlueprintUIHooks;
-
-static void NoOpCallback(UnrealScriptFunctionCallableContext&, void*) {}
-
-static void ApplyTextureToImageWidget(UObject* widget, UTexture2D* targetTex) {
-    if (!widget || !targetTex)
-        return;
-
-    try {
-        // 1. Check if widget has MaterialTextureParamName (e.g. UWELazyImage on inventory entry)
-        auto* matParamProp = widget->GetClassPrivate()->FindProperty(FName(STR("MaterialTextureParamName"), FNAME_Find));
-        FName paramName{};
-        if (matParamProp) {
-            if (auto* namePtr = matParamProp->ContainerPtrToValuePtr<FName>(widget))
-                paramName = *namePtr;
-        }
-
-        const auto paramStr = paramName.ToString();
-        if (!paramStr.empty() && paramStr != STR("None")) {
-            static auto* getDynMatFunc = UObjectGlobals::StaticFindObject<UFunction*>(
-                nullptr, nullptr, STR("/Script/UMG.Image:GetDynamicMaterial"));
-            if (getDynMatFunc) {
-                struct { UObject* ReturnValue; } getParams{};
-                widget->ProcessEvent(getDynMatFunc, &getParams);
-                if (getParams.ReturnValue) {
-                    static auto* setTexParamFunc = UObjectGlobals::StaticFindObject<UFunction*>(
-                        nullptr, nullptr, STR("/Script/Engine.MaterialInstanceDynamic:SetTextureParameterValue"));
-                    if (setTexParamFunc) {
-                        struct { FName ParameterName; UTexture2D* Value; } setParams{ paramName, targetTex };
-                        getParams.ReturnValue->ProcessEvent(setTexParamFunc, &setParams);
-                        Log::Verbose("Applied custom icon {} to material param {} on widget {}",
-                            UtfN::WStringToString(targetTex->GetName()),
-                            UtfN::WStringToString(paramStr),
-                            UtfN::WStringToString(widget->GetName()));
-                        return;
-                    }
-                }
-            }
-        }
-
-        // 2. Fallback: Direct image brush (e.g. WBP_PDA_RecipeEntry.Thumbnail in Fabricator)
-        static auto* setBrushFunc = UObjectGlobals::StaticFindObject<UFunction*>(
-            nullptr, nullptr, STR("/Script/UMG.Image:SetBrushFromTexture"));
-        if (setBrushFunc) {
-            struct { UTexture2D* Texture; bool bMatchSize; uint8 Padding[7]; } params{ targetTex, false, {} };
-            widget->ProcessEvent(setBrushFunc, &params);
-            Log::Verbose("Applied custom icon {} via SetBrushFromTexture to widget {}",
-                UtfN::WStringToString(targetTex->GetName()),
-                UtfN::WStringToString(widget->GetName()));
-        }
-    } catch (...) {
-    }
-}
-
-static void HandleRefreshThumbnail(UnrealScriptFunctionCallableContext& Context, void*) {
-    if (!Context.Context)
-        return;
-
-    try {
-        UTexture2D* tex = nullptr;
-
-        // Try extracting soft path from Image parameter in Locals
-        if (void* locals = Context.TheStack.Locals()) {
-            if (auto* func = Context.TheStack.Node()) {
-                if (auto* imgProp = func->FindProperty(FName(STR("Image"), FNAME_Find))) {
-                    void* softValuePtr = imgProp->ContainerPtrToValuePtr<void>(locals);
-                    tex = RegistryHelper::FindCustomIcon(softValuePtr, imgProp);
-                }
-            }
-        }
-
-        // Fallback: Check ViewModel on widget
-        if (!tex && Context.Context->GetClassPrivate()) {
-            if (auto* vmProp = Context.Context->GetClassPrivate()->FindProperty(FName(STR("ViewModel"), FNAME_Find))) {
-                if (auto* vm = *vmProp->ContainerPtrToValuePtr<UObject*>(Context.Context)) {
-                    if (vm->GetClassPrivate()) {
-                        if (auto* recipeProp = vm->GetClassPrivate()->FindProperty(FName(STR("Recipe"), FNAME_Find))) {
-                            if (auto* rec = *recipeProp->ContainerPtrToValuePtr<UObject*>(vm)) {
-                                tex = RegistryHelper::FindCustomIcon(rec->GetName().c_str());
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        if (!tex)
-            return;
-
-        auto* thumbProp = Context.Context->GetClassPrivate()->FindProperty(FName(STR("Thumbnail"), FNAME_Find));
-        if (!thumbProp)
-            thumbProp = Context.Context->GetClassPrivate()->FindProperty(FName(STR("Image"), FNAME_Find));
-        if (!thumbProp)
-            return;
-
-        auto* thumbWidget = *thumbProp->ContainerPtrToValuePtr<UObject*>(Context.Context);
-        if (thumbWidget)
-            ApplyTextureToImageWidget(thumbWidget, tex);
-    } catch (...) {
-    }
-}
-
-static void HandleInventorySetViewModel(UnrealScriptFunctionCallableContext& Context, void*) {
-    if (!Context.Context)
-        return;
-
-    try {
-        void* locals = Context.TheStack.Locals();
-        if (!locals)
-            return;
-        auto* func = Context.TheStack.Node();
-        if (!func)
-            return;
-        auto* vmProp = func->FindProperty(FName(STR("ViewModel"), FNAME_Find));
-        if (!vmProp)
-            return;
-
-        auto* vm = *vmProp->ContainerPtrToValuePtr<UObject*>(locals);
-        if (!vm || !vm->GetClassPrivate())
-            return;
-
-        UTexture2D* tex = nullptr;
-        if (auto* vmThumbProp = vm->GetClassPrivate()->FindProperty(FName(STR("Thumbnail"), FNAME_Find))) {
-            void* softVal = vmThumbProp->ContainerPtrToValuePtr<void>(vm);
-            tex = RegistryHelper::FindCustomIcon(softVal, vmThumbProp);
-        }
-
-        if (!tex) {
-            static auto* getItemTypeFunc = vm->GetFunctionByNameInChain(FName(STR("GetItemType"), FNAME_Find));
-            if (getItemTypeFunc) {
-                struct { UObject* ReturnValue; } ret{};
-                vm->ProcessEvent(getItemTypeFunc, &ret);
-                if (ret.ReturnValue) {
-                    tex = RegistryHelper::FindCustomIcon(ret.ReturnValue->GetName().c_str());
-                }
-            }
-        }
-
-        if (!tex)
-            return;
-
-        auto* iconProp = Context.Context->GetClassPrivate()->FindProperty(FName(STR("Icon"), FNAME_Find));
-        if (!iconProp)
-            return;
-        auto* iconWidget = *iconProp->ContainerPtrToValuePtr<UObject*>(Context.Context);
-        if (iconWidget)
-            ApplyTextureToImageWidget(iconWidget, tex);
-    } catch (...) {
-    }
-}
-
-static void RegisterBlueprintFuncHook(const wchar_t* path, UnrealScriptFunctionCallable callback) {
-    if (auto* func = UObjectGlobals::StaticFindObject<UFunction*>(nullptr, nullptr, path)) {
-        auto hookIds = UObjectGlobals::RegisterHook(func, NoOpCallback, callback, nullptr);
-        g_BlueprintUIHooks.push_back({func, hookIds});
-        Log::Verbose("Registered Blueprint hook for {}", UtfN::WStringToString(std::wstring(path)));
-    }
+FName& NameField(FProperty* field, void* container) {
+    return *field->ContainerPtrToValuePtr<FName>(container);
 }
 
 } // namespace
 
-void Hooks::RegisterBlueprintUIHooks() {
-    // Disabled: Cooked .pak / .ucas / .utoc containers handle native UI streaming.
+/**
+ * Mods list items through this function, which only returns assets in the asset registry. Items
+ * SDF constructs live in /Engine/Transient and never get there, so append an entry for each.
+ * AssetRegistryHelpers:CreateAssetData cannot make one: it rejects objects in that package.
+ */
+void Hooks::AppendItemTypeAssets(UFunction* function, UnrealScriptFunctionCallableContext& context) {
+    auto* arrayProp = CastField<FArrayProperty>(function->GetReturnProperty());
+    auto* classProp = function->FindProperty(FName(STR("AssetClass"), FNAME_Find));
+    if (!arrayProp || !classProp || !context.RESULT_DECL || !context.TheStack.Locals())
+        return;
+
+    auto* wantedClass = *classProp->ContainerPtrToValuePtr<UClass*>(context.TheStack.Locals());
+    auto* element = arrayProp->GetInner();
+    const AssetDataFields fields(element);
+    if (!wantedClass || !fields.IsComplete())
+        return;
+
+    static const FName transientPath(STR("/Engine"), FNAME_Add);
+    void* result = context.RESULT_DECL;
+    const int32 originalCount = ScriptArrayHelpers::Num(result);
+    int32 added = 0;
+    for (auto* item : ItemTypeFactory::registeredItemTypes) {
+        if (!item->IsA(wantedClass) || !RegistryHelper::LivesOnEngineTransient(item))
+            continue;
+
+        const FName packageName = item->GetOutermost()->GetNamePrivate();
+        const FName assetName = item->GetNamePrivate();
+        bool listed = false;
+        for (int32 i = 0; i < originalCount && !listed; ++i) {
+            auto* entry = ScriptArrayHelpers::GetRawPtr(result, element, i);
+            listed = NameField(fields.AssetName, entry) == assetName &&
+                     NameField(fields.PackageName, entry) == packageName;
+        }
+        if (listed)
+            continue;
+
+        const int32 index = ScriptArrayHelpers::AddConstructed(result, element);
+        auto* entry = ScriptArrayHelpers::GetRawPtr(result, element, index);
+        if (!entry)
+            return;
+        NameField(fields.PackageName, entry) = packageName;
+        NameField(fields.PackagePath, entry) = transientPath;
+        NameField(fields.AssetName, entry) = assetName;
+        auto* itemClass = item->GetClassPrivate();
+        void* classPath = fields.ClassPath->ContainerPtrToValuePtr<void>(entry);
+        NameField(fields.ClassPackageName, classPath) = itemClass->GetOutermost()->GetNamePrivate();
+        NameField(fields.ClassAssetName, classPath) = itemClass->GetNamePrivate();
+        ++added;
+    }
+    if (added > 0)
+        Log::Verbose("Added {} SDF item types to a data asset query ({} found by the game)", added, originalCount);
 }
 
-void Hooks::UnregisterBlueprintUIHooks() {
-    for (const auto& entry : g_BlueprintUIHooks) {
-        if (entry.Function)
-            UObjectGlobals::UnregisterHook(entry.Function, entry.HookIds);
+void Hooks::RegisterDataAssetHook() {
+    if (g_DataAssetFunction)
+        return;
+    auto* function = UObjectGlobals::StaticFindObject<UFunction*>(
+        nullptr, nullptr, STR("/Script/UWEAssetRegistry.UWEAssetRegistryStatics:GetAllDataAssetsOfClass"));
+    if (!function) {
+        Log::Warning("GetAllDataAssetsOfClass is missing; other mods will not list SDF items");
+        return;
     }
-    g_BlueprintUIHooks.clear();
+    g_DataAssetHookIds = UObjectGlobals::RegisterHook(
+        function,
+        [](UnrealScriptFunctionCallableContext&, void*) {},
+        [function](UnrealScriptFunctionCallableContext& context, void*) {
+            AppendItemTypeAssets(function, context);
+        },
+        nullptr);
+    g_DataAssetFunction = function;
+    Log::Normal("Data asset query hook registered");
+}
+
+void Hooks::UnregisterDataAssetHook() {
+    if (!g_DataAssetFunction)
+        return;
+    UObjectGlobals::UnregisterHook(g_DataAssetFunction, g_DataAssetHookIds);
+    g_DataAssetFunction = nullptr;
+}
+
+namespace {
+
+/** Texture slot of M_FabricatorRecipe_Icon; its default value is the scanner icon. */
+constexpr auto kIconMaterialParam = STR("Icon");
+
+struct NativeHookEntry {
+    UFunction* Function;
+    std::pair<int, int> HookIds;
+};
+
+std::vector<NativeHookEntry> g_LazyImageHooks;
+Hook::GlobalCallbackId g_RefreshThumbnailCallback = Hook::ERROR_ID;
+bool g_IconHooksRegistered = false;
+
+void SetMaterialTexture(UObject* material, FName paramName, UTexture2D* texture) {
+    static auto* setTexture = UObjectGlobals::StaticFindObject<UFunction*>(
+        nullptr, nullptr, STR("/Script/Engine.MaterialInstanceDynamic:SetTextureParameterValue"));
+    if (!material || !setTexture)
+        return;
+    struct { FName ParameterName; UTexture2D* Value; } params{ paramName, texture };
+    material->ProcessEvent(setTexture, &params);
+}
+
+UObject* GetObjectPropertyValue(UObject* container, const wchar_t* name) {
+    auto* prop = CastField<FObjectProperty>(container->GetPropertyByNameInChain(name));
+    return prop ? *prop->ContainerPtrToValuePtr<UObject*>(container) : nullptr;
+}
+
+/** Draw the texture through the image's material when it has one, otherwise as a plain brush. */
+void SetImageTexture(UObject* image, UTexture2D* texture) {
+    static auto* getMaterial = UObjectGlobals::StaticFindObject<UFunction*>(
+        nullptr, nullptr, STR("/Script/UMG.Image:GetDynamicMaterial"));
+    static auto* setBrush = UObjectGlobals::StaticFindObject<UFunction*>(
+        nullptr, nullptr, STR("/Script/UMG.Image:SetBrushFromTexture"));
+    if (!getMaterial || !setBrush)
+        return;
+
+    struct { UObject* ReturnValue; } material{};
+    image->ProcessEvent(getMaterial, &material);
+    if (material.ReturnValue) {
+        FName paramName(kIconMaterialParam, FNAME_Add);
+        if (auto* prop = image->GetPropertyByNameInChain(L"MaterialTextureParamName")) {
+            const FName lazyParam = *prop->ContainerPtrToValuePtr<FName>(image);
+            if (lazyParam != FName())
+                paramName = lazyParam;
+        }
+        SetMaterialTexture(material.ReturnValue, paramName, texture);
+        return;
+    }
+
+    struct { UTexture2D* Texture; bool bMatchSize; } params{ texture, false };
+    image->ProcessEvent(setBrush, &params);
+}
+
+/** SDF texture referenced by a soft-object parameter of the function being executed, or null. */
+UTexture2D* FindCustomIconParam(FFrame& stack, UFunction* function, const wchar_t* paramName) {
+    auto* prop = function->FindProperty(FName(paramName, FNAME_Find));
+    if (!prop)
+        return nullptr;
+    // By-reference parameters live in the out-parameter list, not in Locals.
+    for (auto* out = stack.OutParms(); out; out = out->NextOutParm) {
+        if (out->Property == prop)
+            return RegistryHelper::FindCustomIcon(out->PropAddr, prop);
+    }
+    if (!stack.Locals())
+        return nullptr;
+    return RegistryHelper::FindCustomIcon(prop->ContainerPtrToValuePtr<void>(stack.Locals()), prop);
+}
+
+/** Recipe widgets: "Refresh Thumbnail"(Image) loads by path, which never yields a runtime texture. */
+void OnRefreshThumbnail(UObject* widget, FFrame& stack) {
+    auto* texture = FindCustomIconParam(stack, stack.Node(), STR("Image"));
+    if (!texture)
+        return;
+
+    for (const auto* name : { L"DMI_Icon", L"DMI_RecipeIcon" })
+        SetMaterialTexture(
+            GetObjectPropertyValue(widget, name), FName(kIconMaterialParam, FNAME_Add), texture);
+    if (auto* image = GetObjectPropertyValue(widget, L"Thumbnail"))
+        SetImageTexture(image, texture);
+    Log::Verbose("Applied icon {} to {}",
+        UtfN::WStringToString(texture->GetName()), UtfN::WStringToString(widget->GetName()));
+}
+
+void HookLazyImageSetter(const wchar_t* path, const wchar_t* paramName) {
+    auto* function = UObjectGlobals::StaticFindObject<UFunction*>(nullptr, nullptr, path);
+    if (!function) {
+        Log::Warning("Icon hook target missing: {}", UtfN::WStringToString(std::wstring(path)));
+        return;
+    }
+    const auto ids = UObjectGlobals::RegisterHook(
+        function,
+        [](UnrealScriptFunctionCallableContext&, void*) {},
+        [function, paramName](UnrealScriptFunctionCallableContext& context, void*) {
+            if (!context.Context)
+                return;
+            if (auto* texture = FindCustomIconParam(context.TheStack, function, paramName)) {
+                SetImageTexture(context.Context, texture);
+                Log::Verbose("Applied icon {} to {}",
+                    UtfN::WStringToString(texture->GetName()),
+                    UtfN::WStringToString(context.Context->GetName()));
+            }
+        },
+        nullptr);
+    g_LazyImageHooks.push_back({function, ids});
+}
+
+} // namespace
+
+void Hooks::RegisterIconHooks() {
+    if (g_IconHooksRegistered)
+        return;
+    g_IconHooksRegistered = true;
+
+    // Matched by name so widgets that load after this call are covered too.
+    g_RefreshThumbnailCallback = Hook::RegisterProcessLocalScriptFunctionPostCallback(
+        [](Hook::TCallbackIterationData<void>&, UObject* context, FFrame& stack, void*) {
+            static const FName refreshThumbnail(STR("Refresh Thumbnail"), FNAME_Add);
+            if (!context || !stack.Node() || stack.Node()->GetNamePrivate() != refreshThumbnail)
+                return;
+            OnRefreshThumbnail(context, stack);
+        },
+        {false, false, STR("SDF"), STR("SDF_RefreshThumbnail")});
+
+    HookLazyImageSetter(STR("/Script/CommonUI.CommonLazyImage:SetBrushFromLazyTexture"), STR("LazyTexture"));
+    HookLazyImageSetter(STR("/Script/CommonUI.CommonLazyImage:SetBrushFromLazyDisplayAsset"), STR("LazyObject"));
+    HookLazyImageSetter(STR("/Script/UWECommonUI.UWELazyImage:SetBrushFromLazyTextureMatchingSize"), STR("LazyTexture"));
+    HookLazyImageSetter(STR("/Script/UWECommonUI.UWELazyImage:SetBrushFromLazyTextureKeepingSize"), STR("LazyTexture"));
+    Log::Normal("Icon hooks registered ({} lazy image setters)", g_LazyImageHooks.size());
+}
+
+void Hooks::UnregisterIconHooks() {
+    if (g_RefreshThumbnailCallback != Hook::ERROR_ID)
+        Hook::UnregisterCallback(g_RefreshThumbnailCallback);
+    for (const auto& entry : g_LazyImageHooks)
+        UObjectGlobals::UnregisterHook(entry.Function, entry.HookIds);
+    g_LazyImageHooks.clear();
 }

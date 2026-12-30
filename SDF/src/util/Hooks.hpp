@@ -6,6 +6,7 @@
 
 #include "sdk/Types.hpp"
 #include "polyhook2/Detour/x64Detour.hpp"
+#include "UFunctionStructs.hpp"
 
 #define HookDefHeader(type, name) \
     using get##name##T = TArray<type*>(*)(); \
@@ -19,12 +20,17 @@ class Hooks {
     HookDefHeader(UUWEDatabankEntry, DatabankEntries)
     HookDefHeader(UUWEScanData, ScanData)
 
+    /** Post-hook of UWEAssetRegistryStatics:GetAllDataAssetsOfClass. */
+    static void AppendItemTypeAssets(RC::Unreal::UFunction* function, RC::Unreal::UnrealScriptFunctionCallableContext& context);
+    static void RegisterDataAssetHook();
+    static void UnregisterDataAssetHook();
+
     static uintptr_t ScanCall(uintptr_t address, int ordinal);
     static uintptr_t ScanCallMultiPass(uintptr_t address, const std::vector<int>& ordinals);
 
 public:
     static void RegisterHooks();
     static void UnregisterHooks();
-    static void RegisterBlueprintUIHooks();
-    static void UnregisterBlueprintUIHooks();
+    static void RegisterIconHooks();
+    static void UnregisterIconHooks();
 };

@@ -1,0 +1,9 @@
+# Sulfur-based flares burn for 3 minutes (vanilla: 60 seconds).
+[[item_modify]]
+id = "Flares"
+path = "/Game/Data/ItemType/Tools/DA_Flares_ItemType.DA_Flares_ItemType"
+
+[[item_modify.tunable_data]]
+BurnDuration = 180.0
+EnergyLevel = 180.0
+MaxEnergyLevel = 180.0

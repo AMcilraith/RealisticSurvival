@@ -1,0 +1,9 @@
+[[recipe_modify]]
+id = "Flare"
+category = "ConsumablesUtility"
+[[recipe_modify.ingredients]]
+Titanium = 1
+Quartz = 1
+Sulfur = 1
+[[recipe_modify.outputs]]
+Flares = 1

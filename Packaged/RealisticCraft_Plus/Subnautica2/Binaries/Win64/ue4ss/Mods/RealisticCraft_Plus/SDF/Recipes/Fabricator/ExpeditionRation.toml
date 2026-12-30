@@ -1,0 +1,20 @@
+[[recipe]]
+id = "ExpeditionRation"
+name = "Expedition Ration"
+description = "Compressed nutrient block packed with salted Halfmoon Jerky. A full meal for a long dive."
+category = "SustenanceProcessedFood"
+published = true
+ordering_index = 100
+icon = "ITEM ExpeditionRation"
+
+[[recipe.unlocking_rule]]
+set_id = "DefaultRuleSet"
+pickup_items = ["HalfmoonJerky"]
+
+[[recipe.ingredients]]
+NutrientBlock = 1
+HalfmoonJerky = 1
+Salt = 1
+
+[[recipe.outputs]]
+ExpeditionRation = 1

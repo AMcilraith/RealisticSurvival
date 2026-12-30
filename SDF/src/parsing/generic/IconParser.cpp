@@ -134,27 +134,11 @@ void IconParser::parseInternal(std::string content, const std::string &modName) 
             rel = content.substr(6);
             kind = BaseKind::Ue4ss;
         } else {
-            errorMessage = "File has invalid base location identifier. Available: MOD, SDF, UE4SS";
-            result = FailedMessage;
-            return;
+            rel = content;
+            kind = BaseKind::Mod;
         }
 
         const fs::path relPath = NormalizeRel(rel);
-
-        // Prefer the cooked icon from the mod's pak (/Game/Mods/<Mod>/Icons/T_*): the inventory
-        // UI streams it by soft path like any vanilla icon. PNG import below is the fallback.
-        if (kind == BaseKind::Mod) {
-            if (auto* cooked = RegistryHelper::TryLoadCookedModIcon(modName, IconObjectNameFromPath(relPath))) {
-                texture = cooked;
-                result = Success;
-                RegistryHelper::RegisterCustomIcon(cooked, IconObjectNameFromPath(relPath));
-                Log::Normal(
-                    "Using cooked icon {} soft={}",
-                    IconObjectNameFromPath(relPath),
-                    UtfN::WStringToString(texture->GetPathName()));
-                return;
-            }
-        }
 
         auto& program = UE4SSProgram::get_program();
         const fs::path modsDir = to_string(program.get_mods_directory());
@@ -189,6 +173,15 @@ void IconParser::parseInternal(std::string content, const std::string &modName) 
 
         const fs::path actualPath = ResolveExistingFile(candidates);
         if (actualPath.empty()) {
+            // No PNG: a mod may ship only the cooked texture (/Game/Mods/<Mod>/Icons/T_*).
+            if (kind == BaseKind::Mod) {
+                if (auto* cooked = RegistryHelper::TryLoadCookedModIcon(modName, IconObjectNameFromPath(relPath))) {
+                    texture = cooked;
+                    result = Success;
+                    Log::Normal("Using cooked icon {}", UtfN::WStringToString(texture->GetPathName()));
+                    return;
+                }
+            }
             errorMessage = "Could not find file: " + (candidates.empty() ? rel : candidates.front().string());
             result = FailedMessage;
             return;
@@ -203,9 +196,8 @@ void IconParser::parseInternal(std::string content, const std::string &modName) 
             return;
         }
 
-        // Inventory slots load Thumbnail by soft path; /Engine/Transient can't be loaded by
-        // path, so the slot drew white. Rename under a loaded /Game package (stable name,
-        // reused on LoadMap re-apply) and root it so GC keeps it.
+        // Stable name, reused on LoadMap re-apply, and rooted so GC keeps it. The UI cannot load
+        // this path, so Hooks::RegisterIconHooks hands the texture to the widgets directly.
         const std::string nameFromFile = IconObjectNameFromPath(actualPath);
         texture = RegistryHelper::MakePersistentIconTexture(imported, nameFromFile);
         result = Success;

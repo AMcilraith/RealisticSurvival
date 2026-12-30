@@ -15,7 +15,7 @@ to the 5.7 game.
 | **SDF Repack** | Subnautica Data Framework, a UE4SS C++ mod that loads custom items, recipes, categories and scans from TOML at runtime | UE4SS v4 |
 | **RealisticCraft** | Full realistic recipe overhaul, with more varied ingredients, longer craft times and realistic item text | SDF |
 | **RealisticCraft Lite** | RealisticCraft's categories and text with vanilla ingredients. Install it *instead of* RealisticCraft | SDF |
-| **RealisticCraft Plus** | Extra consumables (Oxy-Candle, Biogenic PFC Emulsion, Cherimoya Smoothie) and Strong Acid recipes | SDF + RealisticCraft or Lite |
+| **RealisticCraft Plus** | Extra consumables (Oxy-Candle and Mk II, Biogenic PFC Emulsion, Cherimoya Smoothie, Saline Rehydration Pack, Expedition Ration, Thermal Gel, Night-Dive Drops) and Processor recipes | SDF + RealisticCraft or Lite |
 | **RealisticScans** | Longer scan times and more fragments per blueprint, covering all UE 5.7 content | SDF |
 | **RealisticStorage** | Realistic inventory, hotbar and container sizes, plus container panels that scroll | UE4SS v4 |
 | **ProximityVoice** | Proximity voice with underwater, base, vehicle-cabin and radio acoustics, built on the game's own voice chat | UE4SS v4 |
@@ -107,7 +107,7 @@ python Tools/package.py --out dist
    runs only when the `UE4SS_DEPS_TOKEN` secret is set. Without it, CI ships the pinned DLLs in `Packaged/`.
 2. **Validate and package**: parses every shipped TOML file, checks `release.json` against Nexus's rules, and builds all
    seven zips. They are uploaded as the `release-zips` artifact.
-3. **On a `v*` tag**: creates a GitHub release with the zips and `CHANGELOG.md`, then uploads each zip
+3. **On a `v*` tag**: creates a GitHub release with the zips and `CHANGELOG.md`, then uploads each zip whose version in `release.json` changed since the previous tag
    to Nexus as a new version of its existing file (the old version is archived). The full changelog is
    posted for the primary file's version. Uploads run in the `nexus` environment, so you can require
    approval first.

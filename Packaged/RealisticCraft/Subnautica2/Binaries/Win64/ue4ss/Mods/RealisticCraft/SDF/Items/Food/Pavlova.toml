@@ -3,6 +3,7 @@
 
 [[item_modify]]
 id = "Pavlova"
+description = "Deepwing roe whipped with Sugar Analog, set with Medigel and topped with Cherimoya. Excellent nutrition and hydration. Lead content within recommended limits."
 path = "/Game/Data/ItemType/DA_Pavlova_ItemType.DA_Pavlova_ItemType"
 
 [[item_modify.tunable_data]]

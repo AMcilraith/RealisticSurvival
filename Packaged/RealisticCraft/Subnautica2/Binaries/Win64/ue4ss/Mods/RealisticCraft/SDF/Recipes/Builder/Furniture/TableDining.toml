@@ -8,3 +8,8 @@ Titanium = 2
 Glass = 1
 [[recipe_modify.outputs]]
 TableDining = 1
+
+# Restores the vanilla scan unlock that the RealisticCraft_P copy of this recipe lost.
+[[recipe_modify.unlocking_rule]]
+set_id = "DefaultRuleSet"
+scan_data = ["DiningTable"]

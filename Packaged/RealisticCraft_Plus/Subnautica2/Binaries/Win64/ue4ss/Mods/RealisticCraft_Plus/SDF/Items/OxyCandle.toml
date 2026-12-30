@@ -11,7 +11,7 @@ tool = true
 equipment_slot = "Character.Slot.Tool"
 pickup_cue_tag = "GameplayCue.Pickup.Plastic"
 drop_cue_tag = "GameplayCue.Drop.Plastic"
-icon = "FILE MOD Icons/T_OxyCandle_Icon.png"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_OxyCandle_Ico2.T_OxyCandle_Ico2"
 
 [[item_type.replace_tunable_data]]
 Oxygen = 60.0

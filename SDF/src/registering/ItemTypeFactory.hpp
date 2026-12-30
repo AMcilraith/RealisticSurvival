@@ -12,6 +12,9 @@
 #include <vector>
 
 class ItemTypeFactory {
+    /** Item types SDF constructed at runtime; the asset registry does not know about them. */
+    static std::vector<UUWEItemType*> registeredItemTypes;
+
     std::string itemId, itemName, itemDescription;
     UTexture2D* itemTexture = nullptr;
     bool itemTextureModified = false;
@@ -33,6 +36,7 @@ class ItemTypeFactory {
     bool replaceTunableData = false;
     std::vector<std::string> gameplayTags;
     bool replaceGameplayTags = false;
+    std::optional<std::vector<std::string>> consumeEffects;
 
     bool modifyMode = false;
     bool publishedModify = false;
@@ -56,6 +60,7 @@ public:
     void setTunableData(std::map<std::string, float> data, bool replaceAll);
     void addGameplayTag(const std::string &tag);
     void setReplaceGameplayTags(bool replace);
+    void setConsumeEffects(std::vector<std::string> classPaths);
 
     void setLookupPath(const std::string &path);
     bool setActor(const std::string& actorPath);

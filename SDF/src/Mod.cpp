@@ -168,8 +168,8 @@ void SDF_Mod::applyContent(const char* reason) {
         SoftPathRemapper::RemapInventoryItemTypes();
         SoftPathRemapper::ScheduleFollowUpRemaps(6);
 
-        // Hook Blueprint UI events for custom icon rendering
-        Hooks::RegisterBlueprintUIHooks();
+        // Draws PNG icons, which the UI cannot load by soft path.
+        Hooks::RegisterIconHooks();
 
 #ifdef DEVELOPMENT
         BioModFactory bmf("CustomBioMod", false);

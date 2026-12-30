@@ -1,7 +1,7 @@
 # RealisticSurvival — Subnautica 2 UE 5.7 update
 
 These changes follow Subnautica 2's December update, which moved the game to Unreal Engine 5.7.
-Every file needs **SDF Repack 2.0 or newer**, because the old SDF build does not load on the updated game.
+RealisticCraft 2.1 and RealisticCraft Plus 2.1 need **SDF Repack 2.1**. Every other SDF mod needs **SDF Repack 2.0 or newer**, because the old SDF build does not load on the updated game.
 
 ## Upgrading from an earlier version (read this first)
 
@@ -12,9 +12,42 @@ before you install the update:
 - `Subnautica2/Content/Paks/~mods/RealisticCraft/` (the `RealisticCraft_P` and `Descriptions_P` `.pak/.ucas/.utoc` files)
 - `Subnautica2/Content/Paks/~mods/RealisticCraft_Plus/` (the `ExtraItems_P` `.pak/.ucas/.utoc` files)
 
-All three mods are now made entirely of SDF TOML files. They no longer use paks or replace any vanilla files.
+The mods are now made of SDF TOML files and no longer replace any vanilla files. RealisticCraft and RealisticCraft Plus 2.1
+add one small icon pak, `~mods/RealisticCraft_Plus/RealisticCraft_Icons_P`, which only adds new textures. Delete the old files first,
+then install, so that you keep it. Both mods ship the same copy, so you can overwrite it.
 
 ---
+
+## SDF Repack 2.1
+
+- New item key `consume_effects`: gameplay effects to apply when the item is used.
+- Builder actions can be modified by asset path, and modifying one no longer resets the settings you leave out.
+- Items added by SDF now show up in mods that list every item, such as the filter picker of Bergs Better Auto Sorting.
+- `icon = "FILE Icons/Name.png"` imports a PNG from the mod's own folder, like `FILE MOD`. Both now prefer the PNG over a cooked texture.
+- **Known issue:** imported PNG icons are the likely cause of a crash when the inventory opens. Mods should use a cooked texture with `PATH` instead.
+
+## RealisticCraft 2.1
+
+Needs SDF Repack 2.1. If you also use RealisticCraft Plus, update it at the same time.
+
+- The Isotonic Drink icon is now a real game texture instead of an imported PNG, which was the likely cause of a crash when the inventory opened.
+- Flares now need 1 Sulfur as well and burn for 180 seconds instead of 60.
+- The Fabricator's Consumables tab now has Health and Utility headings.
+- Several items moved to better-fitting categories, including the Power Transmitter, Tailing Chest, Enameled Glass, Pavlova and Plasteel Ingot.
+- Restored the scan unlocks of 18 furniture and storage recipes and of Strong Acid from Sulfur and Gold.
+- Processor recipes with broken unlock rules, such as the ingot and biofuel recipes, are now always available. So is the second Tadpole depth upgrade.
+- First Aid Kits, the Beacon and the Tadpole engine efficiency upgrade use the game's own unlocks again.
+- New and corrected descriptions for several items.
+
+## RealisticCraft Plus 2.1
+
+Needs SDF Repack 2.1.
+
+- New items: Saline Rehydration Pack, Expedition Ration, Oxy-Candle Mk II, Thermal Gel (short heat resistance) and Night-Dive Drops (short night vision).
+- New Processor recipes: Fiber (x5) and Grease (x3) from Caustic Lye, and Advanced Wiring Kit (x2) from Gold Ingot.
+- The Oxy-Candle now needs Gold instead of Lithium, and no Wiring Kit. It also has a new icon.
+- Item icons are now real game textures instead of imported PNGs, which were the likely cause of a crash when the inventory opened.
+- New Oxygen and Utility headings in the Fabricator's Consumables tab.
 
 ## SDF Repack 2.0
 

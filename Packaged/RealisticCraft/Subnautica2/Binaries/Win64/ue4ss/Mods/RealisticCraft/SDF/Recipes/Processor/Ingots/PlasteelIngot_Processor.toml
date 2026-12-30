@@ -1,6 +1,10 @@
 [[recipe_modify]]
 id = "PlasteelIngot_Processor"
-category = "Processor_ValuableIngots"
+description = "Bonelike matrix of Titanium and Ceramic. Self-healing. Stronger than strong."
+# Unlock rule in RealisticCraft_P points at a missing asset; Processor-only recipe, so always unlocked.
+DefaultRecipeState = "Unlocked"
+remove_unlocking_rules = true
+category = "Processor_SpecialisedIngots"
 ordering_index = 90
 crafting_time = 120.0
 [[recipe_modify.ingredients]]

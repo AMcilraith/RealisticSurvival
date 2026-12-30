@@ -1,0 +1,17 @@
+[[item_type]]
+id = "NightDiveDrops"
+name = "Night-Dive Drops"
+description = "Bioluminescent eye drops drawn from Flash Slugs. Briefly sharpens vision in the dark."
+template = "FirstAidKit_Basic"
+published = true
+use_from_inventory = true
+tool = true
+equipment_slot = "Character.Slot.Tool"
+pickup_cue_tag = "GameplayCue.Pickup.Plastic"
+drop_cue_tag = "GameplayCue.Drop.Plastic"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_NightDive_Icon.T_NightDive_Icon"
+consume_effects = ["/Game/Blueprints/AbilitySystem/Effects/Biomods/BioEffects/GE_NightVision_ShortTerm.GE_NightVision_ShortTerm_C"]
+
+# Listed so the first aid template's healing is not inherited.
+[[item_type.replace_tunable_data]]
+Health = 0.0

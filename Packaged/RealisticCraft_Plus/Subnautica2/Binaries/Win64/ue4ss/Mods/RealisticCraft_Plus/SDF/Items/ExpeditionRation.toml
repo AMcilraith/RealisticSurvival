@@ -1,0 +1,15 @@
+[[item_type]]
+id = "ExpeditionRation"
+name = "Expedition Ration"
+description = "Compressed nutrient block packed with salted Halfmoon Jerky. A full meal for a long dive."
+template = "NutrientBlock"
+published = true
+use_from_inventory = true
+equipment_slot = "Character.Slot.Tool"
+pickup_cue_tag = "GameplayCue.Pickup.Food"
+drop_cue_tag = "GameplayCue.Drop.Food"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_Expedition_Ico.T_Expedition_Ico"
+
+[[item_type.replace_tunable_data]]
+Food = 90.0
+"BioFuelConsumption.Medium" = 0.0

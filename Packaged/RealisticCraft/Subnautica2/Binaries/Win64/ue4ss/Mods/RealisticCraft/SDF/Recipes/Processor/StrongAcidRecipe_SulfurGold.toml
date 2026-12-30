@@ -1,5 +1,6 @@
 [[recipe_modify]]
 id = "StrongAcidRecipe_SulfurGold"
+description = "Concentrated acid synthesized from Sulfur over a Gold contact bed. Catalysed with Lead. Dangerous and toxic. Useful for metal stripping, etching electronics and advanced fabrication."
 name = "Strong Acid \n(from Gold, Sulfur, Lead)"
 category = "ProcessorExtraction"
 ordering_index = 2
@@ -10,3 +11,8 @@ Gold = 1
 Lead = 1
 [[recipe_modify.outputs]]
 StrongAcid = 1
+
+# Restores the vanilla scan unlock that the RealisticCraft_P copy of this recipe lost.
+[[recipe_modify.unlocking_rule]]
+set_id = "DefaultRuleSet"
+scan_data = ["Gold"]

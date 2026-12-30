@@ -1,0 +1,17 @@
+[[item_type]]
+id = "ThermalGel"
+name = "Thermal Gel"
+description = "Mineral-loaded Medigel spread over the suit. Reflects extreme heat for a short time."
+template = "FirstAidKit_Basic"
+published = true
+use_from_inventory = true
+tool = true
+equipment_slot = "Character.Slot.Tool"
+pickup_cue_tag = "GameplayCue.Pickup.Plastic"
+drop_cue_tag = "GameplayCue.Drop.Plastic"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_ThermalGel_Ico.T_ThermalGel_Ico"
+consume_effects = ["/Game/Blueprints/AbilitySystem/Effects/Biomods/BioEffects/GE_HeatResistanceMedium_ShortTerm.GE_HeatResistanceMedium_ShortTerm_C"]
+
+# Listed so the first aid template's healing is not inherited.
+[[item_type.replace_tunable_data]]
+Health = 0.0

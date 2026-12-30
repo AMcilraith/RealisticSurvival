@@ -1,8 +1,8 @@
 [[recipe]]
 id = "BiogenicPFCEmulsion"
 name = "Biogenic PFC Emulsion"
-description = "A liquid-breathing emulsion made from local bio-proteins that damages tissue, but provides a critical burst of emergency oxygen. Inhale through nose for maximum effect."
-category = "SustenanceWater"
+description = "A liquid-breathing emulsion cultured from local bio-proteins. Floods the lungs with dissolved oxygen for a critical emergency supply. Damages tissue in the process. Inhale through the nose for maximum effect."
+category = "ConsumablesOxygen"
 DefaultRecipeState = "Unlocked"
 published = true
 remove_unlocking_rules = true

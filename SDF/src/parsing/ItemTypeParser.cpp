@@ -157,6 +157,22 @@ void ItemTypeParser::parseFile(const std::string &mod, const std::string &file, 
     if (table.contains("adaptation") || table.contains("adaptations"))
         ParseTagArray(factory, table, itemId, table.contains("adaptations") ? "adaptations" : "adaptation");
 
+    // Replaces the ConsumeEffects list copied from the template. An empty array clears it.
+    if (table.contains("consume_effects")) {
+        if (const auto* arr = table["consume_effects"].as_array()) {
+            std::vector<std::string> paths;
+            for (const auto& node : *arr) {
+                if (node.is_string())
+                    paths.push_back(node.as_string()->get());
+                else
+                    Log::Warning("Item type {} has a consume_effects entry that is not a string", itemId);
+            }
+            factory.setConsumeEffects(std::move(paths));
+        } else {
+            Log::Warning("Item type {} has malformed consume_effects", itemId);
+        }
+    }
+
     if (table.contains("published") && table["published"].is_boolean())
         factory.setPublished(table["published"].as_boolean()->get());
 

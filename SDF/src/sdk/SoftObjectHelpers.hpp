@@ -359,4 +359,21 @@ inline bool ArrayAddSoftObject(UObject* Container, const wchar_t* ArrayPropertyN
         return false;
     return AssignFromObject(Inner, ScriptArrayHelpers::GetRawPtr(ArrayPtr, Inner, Index), Value);
 }
+
+/**
+ * Append a class to a TArray<TSoftClassPtr> property from its path ("/Game/X/GE_Y.GE_Y_C").
+ * Loads the class first so a mistyped path fails here instead of when the item is used.
+ */
+inline bool ArrayAddSoftClassPath(UObject* Container, const wchar_t* ArrayPropertyName, const std::wstring& ClassPath)
+{
+    if (!Container || ClassPath.empty())
+        return false;
+    auto* ArrProp = static_cast<FArrayProperty*>(Container->GetPropertyByName(ArrayPropertyName));
+    if (!ArrProp || !ArrProp->GetInner()->IsA<FSoftClassProperty>())
+        return false;
+    auto* Class = LoadBySoftPath(ClassPath);
+    if (!Class || !Class->IsA<UClass>())
+        return false;
+    return ArrayAddSoftObject(Container, ArrayPropertyName, Class);
+}
 } // namespace SoftObjectHelpers

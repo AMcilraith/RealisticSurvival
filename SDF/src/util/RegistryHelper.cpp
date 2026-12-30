@@ -520,6 +520,13 @@ UTexture2D* RegistryHelper::FindCustomIcon(const void* softValuePtr, FProperty* 
     if (!softValuePtr)
         return nullptr;
 
+    // Runs for every icon the UI sets: do nothing unless a PNG icon was imported.
+    {
+        std::lock_guard<std::mutex> lock(g_CustomIconsMutex);
+        if (g_KnownCustomIcons.empty())
+            return nullptr;
+    }
+
     // 1. Try to resolve if already resident in memory
     try {
         if (auto* resolved = SoftObjectHelpers::LoadSynchronous(softValuePtr)) {

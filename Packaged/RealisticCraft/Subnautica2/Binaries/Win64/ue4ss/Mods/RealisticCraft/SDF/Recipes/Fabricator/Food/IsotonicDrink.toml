@@ -1,7 +1,7 @@
 [[recipe_modify]]
 id = "IsotonicDrink"
 category = "SustenanceWater"
-icon = "FILE MOD Icons/IsoWater.png"
+icon = "PATH /Game/Mods/RealisticCraft_Plus/Icons/T_IsoWater_Icon2.T_IsoWater_Icon2"
 ordering_index = -98
 [[recipe_modify.ingredients]]
 FlashSlug = 1

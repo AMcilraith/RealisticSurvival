@@ -1,0 +1,17 @@
+# Fabricator / Consumables: the vanilla category split into headings.
+
+[[category]]
+id = "ConsumablesHealth"
+name = "Health"
+description = "Medical supplies for treating injuries."
+crafted_by = "Fabricator"
+parent_category = "Consumables"
+ordering_index = 1
+
+[[category]]
+id = "ConsumablesUtility"
+name = "Utility"
+description = "Single-use field supplies for light, vision and heat protection."
+crafted_by = "Fabricator"
+parent_category = "Consumables"
+ordering_index = 3

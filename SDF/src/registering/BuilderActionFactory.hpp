@@ -14,6 +14,7 @@ class BuilderActionFactory {
     static std::vector<USN2BuilderActionData*> registeredActions;
 
     std::string id;
+    std::string lookupPath;
     std::optional<std::string> secondaryDescription;
 
     std::optional<std::string> powerDrainText, powerGenerationText;
@@ -41,6 +42,7 @@ class BuilderActionFactory {
 public:
     explicit BuilderActionFactory(std::string id, bool modifyMode);
 
+    void setLookupPath(const std::string& path);
     void setRemovePowerText(bool removePowerText);
     void setSecondaryDescription(const std::string& secondaryDescription);
 

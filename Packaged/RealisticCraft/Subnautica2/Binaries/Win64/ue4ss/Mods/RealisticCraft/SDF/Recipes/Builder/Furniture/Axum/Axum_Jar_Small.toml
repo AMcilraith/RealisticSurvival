@@ -6,3 +6,8 @@ DuplicatesBuilderActionData = true
 Copper = 1
 [[recipe_modify.outputs]]
 Axum_Jar_Small = 1
+
+# Restores the vanilla scan unlock that the RealisticCraft_P copy of this recipe lost.
+[[recipe_modify.unlocking_rule]]
+set_id = "DefaultRuleSet"
+scan_data = ["Axum_Jar_Small"]

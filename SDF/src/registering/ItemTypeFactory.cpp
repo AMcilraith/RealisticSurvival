@@ -4,8 +4,11 @@
 
 #include "registering/ItemTypeFactory.hpp"
 
+#include <algorithm>
+
 #include "FText.hpp"
 #include "sdk/MapHelpers.hpp"
+#include "sdk/RecipeStructHelpers.hpp"
 #include "sdk/SoftObjectHelpers.hpp"
 #include "util/Finders.hpp"
 #include "util/Log.hpp"
@@ -15,6 +18,8 @@
 
 using namespace RC;
 using namespace Unreal;
+
+std::vector<UUWEItemType*> ItemTypeFactory::registeredItemTypes;
 
 ItemTypeFactory::ItemTypeFactory(std::string itemId, const bool modifyMode)
     : itemId(std::move(itemId)), modifyMode(modifyMode) {
@@ -69,6 +74,10 @@ void ItemTypeFactory::addGameplayTag(const std::string &tag) {
 
 void ItemTypeFactory::setReplaceGameplayTags(const bool replace) {
     replaceGameplayTags = replace;
+}
+
+void ItemTypeFactory::setConsumeEffects(std::vector<std::string> classPaths) {
+    consumeEffects = std::move(classPaths);
 }
 
 void ItemTypeFactory::setLookupPath(const std::string &path) {
@@ -272,6 +281,19 @@ UUWEItemType* ItemTypeFactory::registerItemType() const {
             tunableData.size());
     }
 
+    if (consumeEffects.has_value()) {
+        RecipeStructHelpers::ClearArray(itemType, L"ConsumeEffects");
+        for (const auto& path : *consumeEffects) {
+            if (SoftObjectHelpers::ArrayAddSoftClassPath(
+                    itemType, L"ConsumeEffects", UtfN::StringToWString(path)))
+                Log::Normal("ItemType {} ConsumeEffect {}", itemId, path);
+            else
+                Log::Warning("Item type {} failed to add consume effect {}", itemId, path);
+        }
+    }
+
+    if (!modifyMode && std::ranges::find(registeredItemTypes, itemType) == registeredItemTypes.end())
+        registeredItemTypes.push_back(itemType);
     RegistryHelper::AddToRegistry(itemType, "UWEItemType");
     Finders::rememberItem(itemId, itemType);
 

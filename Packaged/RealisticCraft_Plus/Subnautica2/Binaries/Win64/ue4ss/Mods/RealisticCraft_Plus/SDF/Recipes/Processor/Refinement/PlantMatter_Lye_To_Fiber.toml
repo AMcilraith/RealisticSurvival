@@ -1,0 +1,19 @@
+[[recipe]]
+id = "PlantMatter_Lye_To_Fiber"
+name = "Fiber (x5)"
+description = "Plant-like biomass pulped in Caustic Lye. Frees more Fiber than acid extrusion."
+category = "ProcessorRefinement"
+ordering_index = 8
+crafting_time = 60.0
+icon = "ITEM Fiber"
+
+[[recipe.unlocking_rule]]
+set_id = "DefaultRuleSet"
+pickup_items = ["CausticLye"]
+
+[[recipe.ingredients]]
+CausticLye = 1
+PlantMatter = 6
+
+[[recipe.outputs]]
+Fiber = 5

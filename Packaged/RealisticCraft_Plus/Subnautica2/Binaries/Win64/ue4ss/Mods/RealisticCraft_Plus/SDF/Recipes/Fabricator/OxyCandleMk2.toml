@@ -1,0 +1,22 @@
+[[recipe]]
+id = "OxyCandleMk2"
+name = "Oxy-Candle Mk II"
+description = "An Oxy-Candle rebuilt around a denser Lithium and Sulfur core with an electronic igniter. Single use. Releases far more O2 than the standard model."
+category = "ConsumablesOxygen"
+published = true
+ordering_index = 5001
+icon = "ITEM OxyCandleMk2"
+
+[[recipe.unlocking_rule]]
+set_id = "DefaultRuleSet"
+pickup_items = ["Lithium"]
+
+[[recipe.ingredients]]
+OxyCandle = 1
+Sulfur = 2
+Lithium = 2
+EnameledGlass = 1
+AdvancedWiringKit = 1
+
+[[recipe.outputs]]
+OxyCandleMk2 = 1

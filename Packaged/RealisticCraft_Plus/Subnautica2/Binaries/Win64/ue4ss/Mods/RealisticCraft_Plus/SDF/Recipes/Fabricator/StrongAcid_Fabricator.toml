@@ -1,7 +1,7 @@
 [[recipe]]
 id = "StrongAcid_Fab"
-name = "Strong Acid"
-description = "Traditional Sulfuric Acid reduction using Pent, Sulfur, and Lead reduction creating Strong Acids capable for use in etching electronic components and other useful industrial tasks."
+name = "Strong Acid \n(from Pent, Sulfur, Lead)"
+description = "Concentrated acid drawn from Pent sulfuric extract and enriched with Sulfur. Catalysed with Lead. Dangerous and toxic. Useful for metal stripping, etching electronics and advanced fabrication."
 category = "ResourcesBasicMaterials"
 DefaultRecipeState = "Unlocked"
 icon = "ITEM StrongAcid"

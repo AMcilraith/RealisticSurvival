@@ -1,5 +1,8 @@
 [[recipe_modify]]
 id = "SilverToSIlverIngot"
+# Unlock rule in RealisticCraft_P points at a missing asset; Processor-only recipe, so always unlocked.
+DefaultRecipeState = "Unlocked"
+remove_unlocking_rules = true
 category = "Processor_Ingots"
 ordering_index = 31
 crafting_time = 60.0
